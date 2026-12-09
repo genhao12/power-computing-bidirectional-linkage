@@ -1109,6 +1109,22 @@ def wp5_report(cfg, args):
         L.append("（尚未运行 `verify_solution.py --round3`）")
         L.append("")
 
+    cp = common.path(r3["root"], "backward_compat_r2.json")
+    if os.path.exists(cp):
+        cc = common.load_json(cp)
+        L.append("**Round 1/2 向后兼容**：`python code/check_backward_compat.py` 用当前代码按 "
+                 "Round 2 同口径（A 组自由解 → 成本/排放上限 → 六组重解）复跑规范六组，"
+                 "与 `results/round2/canonical/groups.csv` 逐值比对，"
+                 "**%d/%d 一致**（弃电与排放容差 %s）。"
+                 % (cc["n_match"], cc["n_groups"], cc["tol"]))
+        L.append("")
+        L.append(_md_table(
+            ["工况", "策略", "弃电 MWh", "存档弃电", "排放 t", "存档排放", "一致"],
+            [[r["scenario"], r["strategy"], _f(r["curtail_mwh"], 4), _f(r["curtail_ref"], 4),
+              _f(r["emissions_tco2"], 4), _f(r["emissions_ref"], 4),
+              "✓" if r["match"] else "✗"] for r in cc["rows"]]))
+        L.append("")
+
     # ---------------------------------------------------------------- 异常
     L.append("## 6. 异常与诚实记录")
     L.append("")
@@ -1226,7 +1242,7 @@ def _ees_equivalent(df, strategy, target):
 
 # ==================================================================== 入口
 ALL_WP = ["windows", "forecast", "realistic", "ees", "sensitivity",
-          "baseline", "case118", "verify", "figures", "report"]
+          "baseline", "case118", "compat", "verify", "figures", "report"]
 
 
 def main():
@@ -1267,6 +1283,10 @@ def main():
 
     if "case118" in todo:
         wp4_case118(cfg3, args)
+
+    if "compat" in todo:
+        import check_backward_compat
+        check_backward_compat.main()
 
     if "verify" in todo:
         import verify_solution

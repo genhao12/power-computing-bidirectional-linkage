@@ -238,6 +238,7 @@ cd code
 | 外部单向基线 + IEEE 118 节点（WP4） | `results/round3/{baselines,case118}/summary.csv` |
 | 图（300 dpi PNG + 矢量 PDF） | `results/round3/figures/fig_r3_1..5_{png,pdf}` |
 | 独立复核 | `python code/verify_solution.py --round3` → `results/round3/verify_round3.json` |
+| Round 1/2 向后兼容自检 | `python code/check_backward_compat.py` → `results/round3/backward_compat_r2.json` |
 | 复跑命令 | `code/round3.py --what all`（或分工作包 `forecast/realistic,ees/sensitivity/baseline,case118`） |
 
 风/光预测误差用 AR(1)（ρ=0.7）生成并按装机容量精确匹配 NRMSE 5%/10%/15%；
@@ -275,6 +276,10 @@ A/B-Linear/B-AC 分别为 3.87/2.53/67.32 MWh；压力工况 C 仍为 0.00 MWh�
 - `verify_solution.py --round3` 对 6 个结果文件做逐行一致性检查，并对 11 组执行点
   **独立重算**功率平衡、任务守恒、截止期、站点容量、迁移上限、锁定份额与交流潮流，
   **11/11 全部通过**（`results/round3/verify_round3.json`）。
+- `check_backward_compat.py` 用当前代码按 Round 2 同口径复跑规范六组，与
+  `results/round2/canonical/groups.csv` **逐值一致（6/6，容差 1e-4）**，证明 Round 3 对
+  `model.py`/`experiment.py` 的扩展（迁移代价、EES、滚动锁定、求解参数兜底）默认关闭时
+  不改变第一/二轮任何数值（`results/round3/backward_compat_r2.json`）。
 - 复算同时暴露了**求解路径依赖**：退化 LP 上 barrier 与对偶单纯形会给出不同的并列最优解，
   进而改变冻结计划在交流反馈中的可行性判定（实测同一窗口可由可行变为不可行）。
   因此本批结果统一使用默认 barrier 参数；若改用其他求解参数需**整批重跑**，
