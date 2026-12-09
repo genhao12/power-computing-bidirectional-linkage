@@ -1,0 +1,62 @@
+{
+  "n_branch_hours": 4464,
+  "floor_hits": 0,
+  "floor_ratio_pct": 0.0,
+  "ratio_min": 0.8753,
+  "ratio_mean": 0.9729,
+  "ratio_median": 0.9785,
+  "ratio_p05": 0.9497,
+  "candidate_max_loading": 1.1717,
+  "candidate_branch_violations": 23,
+  "overloaded_branch_hours": 24,
+  "worst_branches": [
+    {
+      "branch": 127,
+      "rate_mva": 180.0,
+      "worst_ratio": 0.8753,
+      "hour": 23,
+      "q_mvar": 80.957,
+      "s_mva": 177.68
+    },
+    {
+      "branch": 126,
+      "rate_mva": 180.0,
+      "worst_ratio": 0.8753,
+      "hour": 23,
+      "q_mvar": 80.957,
+      "s_mva": 183.814
+    },
+    {
+      "branch": 37,
+      "rate_mva": 180.0,
+      "worst_ratio": 0.8765,
+      "hour": 3,
+      "q_mvar": 80.504,
+      "s_mva": 93.854
+    },
+    {
+      "branch": 107,
+      "rate_mva": 287.268,
+      "worst_ratio": 0.8799,
+      "hour": 17,
+      "q_mvar": 126.491,
+      "s_mva": 336.586
+    },
+    {
+      "branch": 102,
+      "rate_mva": 180.0,
+      "worst_ratio": 0.8949,
+      "hour": 3,
+      "q_mvar": 73.366,
+      "s_mva": 110.753
+    },
+    {
+      "branch": 54,
+      "rate_mva": 180.0,
+      "worst_ratio": 0.9163,
+      "hour": 3,
+      "q_mvar": 63.857,
+      "s_mva": 78.994
+    }
+  ]
+}

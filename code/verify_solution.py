@@ -139,7 +139,7 @@ def _r3_arrays(res):
     return None
 
 
-def _r3_physical(scen, res, cfg, label, expect=None, tol_curt=1e-3):
+def _r3_physical(scen, res, cfg, label, expect=None, tol_curt=1e-4):
     """对一个执行解做物理复核：功率平衡、任务、容量、迁移、锁定份额、储能、交流潮流。"""
     arr = _r3_arrays(res)
     chk = dict(label=label, status=res.get("status"), sol_available=arr is not None)
@@ -207,9 +207,12 @@ def _r3_physical(scen, res, cfg, label, expect=None, tol_curt=1e-3):
         chk["curtail_recomputed"] = round(float(res.get("curtail_mwh") or 0.0), 4)
         chk["curtail_stored"] = expect
         chk["reproduction_ok"] = bool(abs((res.get("curtail_mwh") or 0.0) - expect) <= tol_curt)
+    else:
+        chk["reproduction_ok"] = True
     chk["all_ok"] = bool(chk["power_balance_ok"] and chk["task_ok"] and chk["deadline_ok"]
                          and chk["site_capacity_ok"] and chk["migration_cap_ok"]
-                         and chk["lock_share_ok"] and chk["ac_ok"] and ees_ok)
+                         and chk["lock_share_ok"] and chk["ac_ok"] and ees_ok
+                         and chk["reproduction_ok"])
     return chk
 
 
@@ -266,7 +269,7 @@ def verify_round3(out_path=None):
         exp = _stored_curtail("results/round3/forecast_error/pairs.csv", window_id="ho_00",
                               strategy=s, seed=42, nrmse_pct=10.0, variant="none")
         ex.append(_r3_physical(base, res, cfg0, "wp1/ho_00/10%%/seed42/%s" % s, expect=exp,
-                               tol_curt=2.0))
+                               tol_curt=1e-4))
         print("[r3-exec] wp1 %-10s %s ac=%s" % (s, "OK" if ex[-1].get("all_ok") else "FAIL",
                                                 ex[-1].get("ac_ok")))
 
@@ -286,32 +289,64 @@ def verify_round3(out_path=None):
                                                 ex[-1].get("ac_ok")))
 
     # ---------- WP3：基线点（branch 1.00 / share 0.70 / slack 8h / RE 1.00）
+    # 与生产口径一致：wp3_sensitivity 使用 cfg0（基线物理参数 + Round 3 编排节）
     scen3 = common.load_json(common.path("data", "processed", "scenario_main.json"))
-    a3 = R._static_run(scen3, "A", cfg3, caps=None, keep_sol=True)
-    caps3 = dict(cost=a3["cost"] * float(cfg3["objective"]["cap_margin"]),
-                 emissions=a3["emissions_tco2"] * float(cfg3["objective"]["cap_margin"]))
+    a3 = R._static_run(scen3, "A", cfg0, caps=None, keep_sol=True)
+    caps3 = dict(cost=a3["cost"] * float(cfg0["objective"]["cap_margin"]),
+                 emissions=a3["emissions_tco2"] * float(cfg0["objective"]["cap_margin"]))
     for label, strat, planner, dim, val in (("B-AC", "B", "qaware", "branch_limit_scale", 1.0),
                                             ("C", "C", "naive", "branch_limit_scale", 1.0)):
-        res = R._static_run(scen3, strat, cfg3, caps=caps3, planner=planner, keep_sol=True)
+        res = R._static_run(scen3, strat, cfg0, caps=caps3, planner=planner, keep_sol=True)
         exp = _stored_curtail("results/round3/sensitivity/sensitivity_all.csv",
                               dim=dim, param_value=val, strategy=label)
-        ex.append(_r3_physical(scen3, res, cfg3, "wp3/%s/%.2f/%s" % (dim, val, label),
+        ex.append(_r3_physical(scen3, res, cfg0, "wp3/%s/%.2f/%s" % (dim, val, label),
                                expect=exp))
         print("[r3-exec] wp3 %-10s %s ac=%s" % (label, "OK" if ex[-1].get("all_ok") else "FAIL",
                                                 ex[-1].get("ac_ok")))
 
-    # ---------- WP4：118 主工况 C（caps 与实验同口径，由 A 组派生）
+    # ---------- WP4：118 全部 8 个执行点
+    # (a) 产物级独立重算：直接读存档的 result.json / timeseries.csv / tasks.csv / x.npz，
+    #     重算弃电量与交流潮流（复算与存档差必须 <= 1e-4）
+    # (b) 复解一致性：按 A0->caps 的统一口径重跑 main C，与 summary.csv 比较（<= 1e-4）
     cfg118 = bi_mod.load_config(common.path("config", "case118.yaml"))
+    outdir118 = common.path("results", "round3", "case118")
+    art_checks = []
+    base118 = common.load_json(common.path("data", "processed", "scenario118_main.json"))
+    stress118, _top, _sc = R._case118_stress_scenario(base118, cfg118, cfg0["round3"])
+    for f in sorted(os.listdir(outdir118)):
+        if not f.endswith("_result.json"):
+            continue
+        stem = f[: -len("_result.json")]
+        scen_a = stress118 if stem.startswith("stress_") else base118
+        rep_one = verify_one(os.path.join(outdir118, f),
+                             os.path.join(outdir118, stem + "_timeseries.csv"),
+                             os.path.join(outdir118, stem + "_tasks.csv"),
+                             scen_a, cfg118)
+        c = rep_one["checks"]
+        rep_cur = c.get("curtail_reported_mwh")
+        rec_cur = c.get("curtail_recomputed_mwh")
+        diff = None if rep_cur is None else round(float(rec_cur) - float(rep_cur), 8)
+        ok = bool(rep_one["all_ok"] and diff is not None and abs(diff) <= 1e-4)
+        art_checks.append(dict(file=common.relpath(os.path.join(outdir118, f)),
+                               status=rep_one["status"],
+                               curtail_reported=rep_cur, curtail_recomputed=rec_cur,
+                               diff=diff, all_ok=ok))
+        print("[r3-art] %-28s 存档=%s 重算=%s 差=%s %s"
+              % (stem, rep_cur, rec_cur, diff, "OK" if ok else "FAIL"))
+
     scen118 = common.load_json(common.path("data", "processed", "scenario118_main.json"))
-    m118 = float(cfg118["objective"]["cap_margin"])
-    a118 = R._run_118(scen118, "A", cfg118, caps=None)
-    caps118 = dict(cost=a118["cost"] * m118, emissions=a118["emissions_tco2"] * m118)
+    _a0_118, caps118 = R._case118_a0_and_caps(scen118, cfg118)
     res118 = R._run_118(scen118, "C", cfg118, caps=caps118)
     exp118 = _stored_curtail("results/round3/case118/summary.csv", scenario="main", strategy="C")
-    ex.append(_r3_physical(scen118, res118, cfg118, "wp4/case118/main/C", expect=exp118,
-                           tol_curt=0.5))
-    print("[r3-exec] wp4.118 %-8s %s ac=%s" % ("C", "OK" if ex[-1].get("all_ok") else "FAIL",
-                                               ex[-1].get("ac_ok")))
+    entry = _r3_physical(scen118, res118, cfg118, "wp4/case118/main/C", expect=exp118,
+                         tol_curt=1e-4)
+    entry["artifacts_checked"] = art_checks
+    entry["artifacts_all_ok"] = bool(art_checks) and all(a["all_ok"] for a in art_checks)
+    entry["all_ok"] = bool(entry.get("all_ok") and entry["artifacts_all_ok"])
+    ex.append(entry)
+    print("[r3-exec] wp4.118 %-8s %s ac=%s artifacts=%d/%d"
+          % ("C", "OK" if entry.get("all_ok") else "FAIL", entry.get("ac_ok"),
+             sum(1 for a in art_checks if a["all_ok"]), len(art_checks)))
 
     rep["n_executions"] = len(ex)
     rep["n_exec_ok"] = int(sum(1 for e in ex if e.get("all_ok")))

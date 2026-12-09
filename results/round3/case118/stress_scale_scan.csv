@@ -1,0 +1,5 @@
+﻿scale,a0_curtail_mwh,a0_curtail_rate_pct,a0_rounds,ac_ok
+0.85,4.9799,0.06,8,True
+0.75,5.1599,0.0621,8,True
+0.65,5.4027,0.065,8,True
+0.35,70.4317,0.8479,42,False

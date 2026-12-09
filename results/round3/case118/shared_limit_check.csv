@@ -1,0 +1,9 @@
+﻿scenario,strategy,rounds,curtail_mwh,curtail_rate_pct,ac_ok,ac_max_loading,basis
+main,A,5,9.163,0.1103,True,0.997676,shared_limits
+main,B-Linear,5,9.1631,0.1103,True,0.997982,shared_limits
+main,B-AC,5,9.163,0.1103,True,0.997943,shared_limits
+main,C,5,9.163,0.1103,True,1.004224,shared_limits
+stress,A,5,7.3909,0.089,True,0.999166,shared_limits
+stress,B-Linear,5,7.3909,0.089,True,0.997678,shared_limits
+stress,B-AC,5,7.3909,0.089,True,0.997683,shared_limits
+stress,C,5,7.3909,0.089,True,1.004398,shared_limits

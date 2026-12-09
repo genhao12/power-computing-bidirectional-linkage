@@ -23,11 +23,11 @@ stress & C (bidirectional) & 0.0001 & 0.000 & 2938.23 & 287173.6 & 3 \\
 \multicolumn{7}{l}{\textit{Panel B: Round 3 realistic setting (base load = 25\% of peak, migration cost = 0)}} \\
 main & A (fixed tasks) & 38.6293 & 4.651 & 3157.47 & 302257.4 & 5 \\
 main & B-Linear & 55.8615 & 6.725 & 3166.89 & 302964.2 & 2 \\
-main & B-AC aware & 4.9444 & 0.595 & 3135.84 & 300852.1 & 2 \\
+main & B-AC aware & 4.7754 & 0.575 & 3135.74 & 300841.1 & 2 \\
 main & C (bidirectional) & 0.0001 & 0.000 & 3132.87 & 300618.2 & 4 \\
-stress & A (fixed tasks) & -- & 0.000 & -- & -- & 13 \\
+stress & A (fixed tasks) & -- & 0.000 & -- & -- & 1 \\
 stress & B-Linear & 123.0091 & 14.809 & 3235.36 & 304519.6 & 14 \\
-stress & B-AC aware & 8.6034 & 1.036 & 3138.04 & 301031.9 & 2 \\
+stress & B-AC aware & 8.7303 & 1.051 & 3138.11 & 301004.5 & 2 \\
 stress & C (bidirectional) & 0.0001 & 0.000 & 3132.87 & 300630.6 & 4 \\
 \bottomrule
 \end{tabular}
@@ -74,9 +74,9 @@ All & C (rolling) & 126 & 100.0 & 0 & 0 & 126 & 12.029 & 61.063 & -- \\
 \toprule
 Migration cost (USD/GPU$\cdot$h) & A & B-Linear & B-AC & C \\
 \midrule
-0.000 & 38.629 & 55.861 & 4.944 & 0.000 \\
-0.005 & 38.629 & 55.999 & 4.923 & 0.000 \\
-0.020 & 38.629 & 55.983 & 4.923 & 0.000 \\
+0.000 & 38.629 & 55.861 & 4.775 & 0.000 \\
+0.005 & 38.629 & 55.999 & 4.766 & 0.000 \\
+0.020 & 38.629 & 55.983 & 4.762 & 0.000 \\
 \midrule
 \multicolumn{5}{l}{\textit{Storage equivalent of bidirectional coupling (main scenario)}} \\
 \multicolumn{2}{l}{Curtailment of C without storage: 0.000 MWh/day} & \multicolumn{3}{r}{} \\
@@ -100,14 +100,14 @@ stress & B-TOU & 32.557 & 3.920 & 3162.24 & 301591.9 & no & -- \\
 stress & B-Carbon & 58.099 & 6.995 & 3167.73 & 303015.2 & yes & -- \\
 \midrule
 \multicolumn{8}{l}{\textit{IEEE 118-bus scale-up}} \\
-main & A (fixed tasks) & 3.866 & 0.046 & 41372.99 & 3242417.2 & yes & 3.18 \\
-main & B-Linear & 2.531 & 0.030 & 41372.42 & 3230576.8 & yes & 2.14 \\
-main & B-AC aware & 67.324 & 0.810 & 41399.90 & 3235046.1 & yes & 2.87 \\
-main & C (bidirectional) & 0.000 & 0.000 & 41371.35 & 3233305.0 & yes & 10.49 \\
-stress & A (fixed tasks) & 4.007 & 0.048 & 41373.05 & 3244586.7 & yes & 1.38 \\
-stress & B-Linear & 2.441 & 0.029 & 41372.39 & 3232892.3 & yes & 0.94 \\
-stress & B-AC aware & 66.832 & 0.805 & 41399.69 & 3238417.4 & yes & 1.15 \\
-stress & C (bidirectional) & 0.000 & 0.000 & 41371.35 & 3235735.3 & yes & 4.44 \\
+main & A (fixed tasks) & 3.781 & 0.045 & 41372.95 & 3214532.4 & yes & 1.06 \\
+main & B-Linear & 2.768 & 0.033 & 41372.52 & 3200360.3 & yes & 0.83 \\
+main & B-AC aware & 2.696 & 0.033 & 41372.49 & 3200356.5 & yes & 0.81 \\
+main & C (bidirectional) & 4.450 & 0.054 & 41373.24 & 3200728.7 & yes & 3.19 \\
+stress & A (fixed tasks) & 3.923 & 0.047 & 41373.01 & 3216309.5 & yes & 1.06 \\
+stress & B-Linear & 2.602 & 0.031 & 41372.45 & 3202373.4 & yes & 0.79 \\
+stress & B-AC aware & 2.587 & 0.031 & 41372.45 & 3202370.0 & yes & 0.75 \\
+stress & C (bidirectional) & 0.000 & 0.000 & 41371.35 & 3202181.3 & yes & 2.97 \\
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}\footnotesize Baselines are evaluated under the same realistic setting; a missing AC-feasible dispatch is marked ``no''.

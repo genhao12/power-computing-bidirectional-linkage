@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-09T23:09:24+0800",
+  "created": "2026-12-10T00:01:35+0800",
   "mode": "round3",
   "executions": [
     {
@@ -150,9 +150,9 @@
       "label": "wp2/realistic/main/mc0/B-AC",
       "status": "AC_PASS",
       "sol_available": true,
-      "power_balance_max_abs": 6.30961949354969e-12,
+      "power_balance_max_abs": 2.3874235921539366e-12,
       "power_balance_ok": true,
-      "task_relative_err": 3.877568387776462e-16,
+      "task_relative_err": 2.063074591576694e-14,
       "task_ok": true,
       "tasks_late": 0,
       "deadline_ok": true,
@@ -162,11 +162,11 @@
       "lock_share_ok": true,
       "ees_soc_ok": true,
       "ac_ok": true,
-      "ac_max_loading": 1.000778,
+      "ac_max_loading": 1.003346,
       "ac_branch_violations": 0,
       "ac_voltage_violations": 0,
-      "curtail_recomputed": 4.9444,
-      "curtail_stored": 4.9444,
+      "curtail_recomputed": 4.7754,
+      "curtail_stored": 4.7754,
       "reproduction_ok": true,
       "all_ok": true
     },
@@ -198,9 +198,9 @@
       "label": "wp3/branch_limit_scale/1.00/B-AC",
       "status": "AC_PASS",
       "sol_available": true,
-      "power_balance_max_abs": 6.707523425575346e-12,
+      "power_balance_max_abs": 2.7284841053187847e-12,
       "power_balance_ok": true,
-      "task_relative_err": 4.276417479398022e-16,
+      "task_relative_err": 2.3293641377109322e-14,
       "task_ok": true,
       "tasks_late": 0,
       "deadline_ok": true,
@@ -210,12 +210,12 @@
       "lock_share_ok": true,
       "ees_soc_ok": true,
       "ac_ok": true,
-      "ac_max_loading": 0.99946,
+      "ac_max_loading": 0.999839,
       "ac_branch_violations": 0,
       "ac_voltage_violations": 0,
-      "curtail_recomputed": 4.74,
-      "curtail_stored": 4.7369,
-      "reproduction_ok": false,
+      "curtail_recomputed": 4.9645,
+      "curtail_stored": 4.9645,
+      "reproduction_ok": true,
       "all_ok": true
     },
     {
@@ -262,9 +262,76 @@
       "ac_branch_violations": 0,
       "ac_voltage_violations": 0,
       "curtail_recomputed": 4.4502,
-      "curtail_stored": 0.0,
-      "reproduction_ok": false,
-      "all_ok": true
+      "curtail_stored": 4.4502,
+      "reproduction_ok": true,
+      "all_ok": true,
+      "artifacts_checked": [
+        {
+          "file": "results/round3/case118/main_a_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 3.780625,
+          "curtail_recomputed": 3.780611,
+          "diff": -1.4e-05,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/main_bac_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 2.695937,
+          "curtail_recomputed": 2.695935,
+          "diff": -2e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/main_blinear_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 2.768283,
+          "curtail_recomputed": 2.768281,
+          "diff": -2e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/main_c_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 4.450181,
+          "curtail_recomputed": 4.45018,
+          "diff": -1e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/stress_a_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 3.922985,
+          "curtail_recomputed": 3.92297,
+          "diff": -1.5e-05,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/stress_bac_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 2.587028,
+          "curtail_recomputed": 2.587026,
+          "diff": -2e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/stress_blinear_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 2.601702,
+          "curtail_recomputed": 2.6017,
+          "diff": -2e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118/stress_c_result.json",
+          "status": "AC_PASS",
+          "curtail_reported": 1e-06,
+          "curtail_recomputed": 0.0,
+          "diff": -1e-06,
+          "all_ok": true
+        }
+      ],
+      "artifacts_all_ok": true
     }
   ],
   "coverage_note": "全部结果行做一致性检查；物理复核按工作包分层抽样并全部重算（守恒/任务/容量/迁移/锁定/AC），不依赖求解器内部状态。",
