@@ -13,6 +13,13 @@ runtime:
   time_limit_s: 300
   threads: 8
 
+# 求解器路径锁定（Round 3 新增；case14.yaml 无此节，故 Round 1/2 不受影响）：
+# Method=2 固定 Barrier，Seed=42 固定随机扰动，避免退化 LP 在不同算法间切换造成
+# 同批次内结果漂移。其余 Gurobi 参数可按原名追加（如 NumericFocus、BarConvTol）。
+solver:
+  method: 2        # 2 = Barrier
+  seed: 42
+
 network:
   case_m: "data/raw/matpower/case14.m"
   branch_rating:

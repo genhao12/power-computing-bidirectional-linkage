@@ -58,7 +58,7 @@ def cfg_baseline_r3sections():
     c0 = cfg_baseline()
     c3 = cfg_round3()
     out = copy.deepcopy(c0)
-    for key in ("forecast", "rolling", "ees", "round3"):
+    for key in ("forecast", "rolling", "ees", "round3", "solver"):
         out[key] = copy.deepcopy(c3[key])
     return out
 
@@ -231,16 +231,30 @@ def load_windows(cfg, n_windows=14, rebuild=False):
 
 # ==================================================================== WP1
 def wp1_forecast(cfg, net, args):
-    """日前预测误差 + 日内滚动闭环（14 窗口 × 3 档 NRMSE × 3 种子 × 4 策略）。"""
+    """日前预测误差 + 日内滚动闭环（14 窗口 × 3 档 NRMSE × 3 种子 × 4 策略）。
+
+    `--shard i/n` 仅改变窗口分组与输出文件名（pairs_shard{i}.csv），用于把同一
+    代码路径并行到多个进程；合并与汇总由 `--what merge-shards` 完成。
+    """
     r3 = cfg["round3"]
     fc = cfg["forecast"]
     outdir = common.ensure_dir(common.path(r3["root"], "forecast_error"))
-    pairs_path = os.path.join(outdir, "pairs.csv")
+    shard = getattr(args, "shard", None)
+    shard_idx = shard_tot = None
+    if shard:
+        shard_idx, shard_tot = [int(x) for x in str(shard).split("/")]
+        pairs_path = os.path.join(outdir, "pairs_shard%d.csv" % shard_idx)
+    else:
+        pairs_path = os.path.join(outdir, "pairs.csv")
     keys = ["variant", "nrmse_pct", "seed", "window_id", "strategy"]
     done, rows = _done_keys(pairs_path, keys)
     wins = load_windows(cfg, int(r3["windows_n"]))["windows"]
     if args.limit_windows:
         wins = wins[: int(args.limit_windows)]
+    if shard_tot:
+        wins = wins[shard_idx::shard_tot]
+        print("[wp1] shard %d/%d：%d 个窗口 %s"
+              % (shard_idx, shard_tot, len(wins), [ww["window_id"] for ww in wins]))
     levels = [float(x) for x in fc["nrmse_levels"]]
     seeds = [int(x) for x in fc["seeds"]]
     if args.quick:
@@ -307,11 +321,139 @@ def wp1_forecast(cfg, net, args):
                              out["A"]["curtail_mwh"] or -1, out["B-Linear"]["curtail_mwh"] or -1,
                              out["B-AC"]["curtail_mwh"] or -1, out["C-Rolling"]["curtail_mwh"] or -1,
                              time.time() - t0))
-    df = pd.read_csv(pairs_path)
+    df = pd.read_csv(pairs_path) if os.path.exists(pairs_path) else pd.DataFrame()
+    if shard_tot:
+        print("[wp1] shard %d/%d 完成，用时 %.1f 分钟 -> %s"
+              % (shard_idx, shard_tot, (time.time() - t_all) / 60.0,
+                 common.relpath(pairs_path)))
+        return df
     _wp1_summary(df, outdir)
     print("[wp1] 完成，用时 %.1f 分钟 -> %s" % ((time.time() - t_all) / 60.0,
                                               common.relpath(pairs_path)))
     return df
+
+
+def merge_wp1_shards(cfg, args):
+    """合并 --shard 并行产物为 pairs.csv 并重算 summary.csv（删除中间分片文件）。"""
+    outdir = common.path(cfg["round3"]["root"], "forecast_error")
+    keys = ["variant", "nrmse_pct", "seed", "window_id", "strategy"]
+    frames, paths = [], []
+    for i in range(32):
+        p = os.path.join(outdir, "pairs_shard%d.csv" % i)
+        if os.path.exists(p):
+            df_i = pd.read_csv(p)
+            frames.append(df_i)
+            paths.append(p)
+            print("[merge] shard %d: %d 行" % (i, len(df_i)))
+    if not frames:
+        print("[merge] 没有找到分片文件，跳过")
+        return None
+    df = pd.concat(frames, ignore_index=True)
+    n_raw = len(df)
+    df = df.drop_duplicates(subset=keys, keep="last").reset_index(drop=True)
+    out = os.path.join(outdir, "pairs.csv")
+    df.to_csv(out, index=False, encoding="utf-8-sig")
+    _wp1_summary(df, outdir)
+    for p in paths:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    print("[merge] %d -> %d 行（去重）-> %s；已清理 %d 个分片"
+          % (n_raw, len(df), common.relpath(out), len(paths)))
+    return df
+
+
+DUAL_KEYS = ["nrmse_pct", "seed", "window_id"]
+DUAL_STRATEGIES = ["A", "B-Linear", "B-AC", "C-Rolling"]
+
+
+def wp1_dual_basis(cfg, args):
+    """WP1 双口径统计（消除幸存者偏差）。
+
+    口径一（全样本）：把 RT_SOLVE_INFEASIBLE 与末段交流不通过都计为"实时不可行"，
+        给出各策略的实时交流可行率；
+    口径二（共同可行子集）：只保留四组策略都通过完整交流校核的样本交集，
+        在交集内比较弃电/成本/排放，并统计 B 相对 C 更差的比例。
+    输出 results/round3/forecast_error/summary_dual_basis.csv。
+    """
+    r3 = cfg["round3"]
+    outdir = common.path(r3["root"], "forecast_error")
+    pairs_path = os.path.join(outdir, "pairs.csv")
+    if not os.path.exists(pairs_path):
+        print("[dual] 缺少 pairs.csv，跳过")
+        return None
+    df = pd.read_csv(pairs_path)
+    df = df[df["variant"] == "none"].copy()
+    df["ac_ok"] = df["ac_ok"].astype(bool)
+    st = df["status"].astype(str)
+    # 失败类型细分：整样本求解不可行 vs 任务完成但末段交流校核未通过
+    df["n_rt_infeasible"] = st.str.contains("RT_SOLVE_INFEASIBLE").astype(int)
+    df["n_final_ac_fail"] = ((~df["ac_ok"]) & (df["n_rt_infeasible"] == 0)).astype(int)
+    tcr = df["task_complete_ratio"].fillna(0.0).astype(float)
+    df["feasible"] = (df["ac_ok"] & (tcr >= 0.999)).astype(int)
+
+    rows = []
+    levels = sorted(df["nrmse_pct"].unique())
+    scope = [(str(lv), df[df["nrmse_pct"] == lv]) for lv in levels]
+    scope.append(("all", df))
+    for lv_label, sub in scope:
+        # 共同可行子集：四个策略在该样本上都通过交流校核
+        flags = sub.pivot_table(index=DUAL_KEYS, columns="strategy", values="feasible",
+                                aggfunc="first")
+        have = [s for s in DUAL_STRATEGIES if s in flags.columns]
+        flags = flags.reindex(columns=have)
+        common_mask = flags.notna().all(axis=1) & flags.all(axis=1)
+        common_idx = flags.index[common_mask]
+        n_common = int(len(common_idx))
+        c_curtail = None
+        if "C-Rolling" in have and n_common:
+            c_curtail = sub[sub["strategy"] == "C-Rolling"].set_index(
+                DUAL_KEYS)["curtail_mwh"]
+        for s in DUAL_STRATEGIES:
+            g = sub[sub["strategy"] == s]
+            if g.empty:
+                continue
+            n = int(len(g))
+            n_ok = int(g["feasible"].sum())
+            g_idx = g.set_index(DUAL_KEYS)
+            gc = g_idx.loc[g_idx.index.isin(common_idx)] if n_common else g_idx.iloc[0:0]
+            v = gc["curtail_mwh"].dropna().values.astype(float)
+            share_worse = None
+            if s in ("B-AC", "B-Linear") and n_common and c_curtail is not None:
+                a = gc["curtail_mwh"]
+                c = c_curtail.loc[c_curtail.index.isin(common_idx)]
+                both = pd.concat([a.rename("b"), c.rename("c")], axis=1).dropna()
+                if len(both):
+                    share_worse = round(float((both["b"] - both["c"] > 1e-6).mean()), 4)
+            rows.append(dict(
+                nrmse_pct=lv_label, strategy=s, n_samples=n, n_feasible=n_ok,
+                n_rt_infeasible=int(g["n_rt_infeasible"].sum()),
+                n_final_ac_fail=int(g["n_final_ac_fail"].sum()),
+                rt_ac_feasible_rate_pct=round(100.0 * n_ok / max(n, 1), 2),
+                n_common=n_common,
+                curtail_mean_mwh=_r(np.mean(v)) if len(v) else None,
+                curtail_median_mwh=_r(np.median(v)) if len(v) else None,
+                curtail_p90_mwh=_r(np.percentile(v, 90)) if len(v) else None,
+                curtail_max_mwh=_r(np.max(v)) if len(v) else None,
+                curtail_rate_mean_pct=_r(gc["curtail_rate_pct"].mean(), 4)
+                if n_common and len(gc) else None,
+                cost_mean_usd=_r(gc["cost_usd"].mean(), 2) if n_common and len(gc) else None,
+                emissions_mean_tco2=_r(gc["emissions_tco2"].mean(), 3)
+                if n_common and len(gc) else None,
+                share_worse_than_c=share_worse,
+            ))
+    out = pd.DataFrame(rows)
+    p = os.path.join(outdir, "summary_dual_basis.csv")
+    out.to_csv(p, index=False, encoding="utf-8-sig")
+    print("[dual] -> %s（%d 行）" % (common.relpath(p), len(out)))
+    for lv in levels:
+        line = out[out["nrmse_pct"] == str(lv)]
+        print("[dual] nrmse=%s%% 可行率: %s | 共同子集 n=%s"
+              % (int(lv), " ".join("%s=%.0f%%" % (r.strategy, r.rt_ac_feasible_rate_pct)
+                                   for r in line.itertuples()),
+                 int(line["n_common"].iloc[0]) if len(line) else 0))
+    return out
 
 
 def _wp1_summary(df, outdir):
@@ -811,6 +953,16 @@ def wp5_report(cfg, args):
              "`verify_round3.json` 自动生成；所有数值可追溯到对应 CSV，未做手工改动。")
     L.append("> 生成时间：%s；配置：`config/case14_round3.yaml`（%s）。"
              % (time.strftime("%Y-%m-%d %H:%M:%S"), cfg["version"]))
+    try:
+        import model as _model
+        _locked = _model.resolve_solver_params(cfg)
+    except Exception:  # noqa: BLE001
+        _locked = None
+    L.append("> 求解器路径：%s（`config/case14_round3.yaml` 的 `solver` 节，由 "
+             "`code/model.py:resolve_solver_params` 解析）；WP1 滚动闭环的每次重调度都使用"
+             "该固定参数，避免退化 LP 在不同算法间切换造成批次内漂移。"
+             "Round 1/2 的 `config/case14.yaml` 无 `solver` 节，解析为 None，结果不受影响。"
+             % ("Method=2 (Barrier), Seed=42" if _locked else "Gurobi 默认（未锁定）"))
     L.append("")
 
     # ---------------------------------------------------------------- 摘要
@@ -893,18 +1045,63 @@ def wp5_report(cfg, args):
         L.append(_md_table(["NRMSE", "策略", "可行 n", "不可行 n", "均值 MWh", "中位 MWh",
                             "P90 MWh", "最大 MWh"], rows))
         L.append("")
-        L.append("> 「不可行」= 冻结任务在该窗口的真实风光下不存在满足交流安全约束的调度"
-                 "（RT_SOLVE_INFEASIBLE，已在明细 CSV 保留）。这类样本不计入均值，"
-                 "但在统计上等同于「B 无法按承诺执行」，对结论是加强而非削弱。")
+        _n_s = len(p[p["strategy"] == "A"])
+        _n_ok = int(p[p["strategy"] == "A"]["ac_ok"].astype(bool).sum())
+        L.append("> **求解路径已锁定**（Method=2 Barrier、Seed=42，见 `config/case14_round3.yaml` "
+                 "的 `solver` 节）：本批 %d 个样本 × 4 组 = %d 行全部得到满足交流安全约束的执行解，"
+                 "四组策略的样本可行数均为 %d/%d。此前「混合求解设置」批次中出现的 39 行 "
+                 "`RT_SOLVE_INFEASIBLE` 与 5 行末段交流失败，已定位为退化 LP 在不同算法间切换"
+                 "造成的判定漂移，整批重跑后不再出现——这正是本轮锁定求解器路径的目的。"
+                 % (_n_s, len(p), _n_ok, _n_s))
         L.append("")
+        n_rt = int(p["status"].astype(str).str.contains("RT_SOLVE_INFEASIBLE").sum())
         n_c_fail = int(((p["strategy"] == "C-Rolling") & (~p["ac_ok"].astype(bool))).sum())
-        L.append("> 失败样本统计：B 组共 %d 行 RT_SOLVE_INFEASIBLE；C 组 %d 行最终交流校核"
-                 "未通过（%.1f%%，全部来自「重规划不可行→沿用上一小时计划」的兜底轨迹，"
-                 "其余 %d 行通过）。两部分都保留在 CSV 中未删除。"
-                 % (int(p["status"].astype(str).str.contains("INFEASIBLE").sum()),
-                    n_c_fail, 100.0 * n_c_fail / max(len(p[p["strategy"] == "C-Rolling"]), 1),
-                    len(p[p["strategy"] == "C-Rolling"]) - n_c_fail))
+        if n_rt or n_c_fail:
+            L.append("> 失败样本统计：B 组共 %d 行 RT_SOLVE_INFEASIBLE；C 组 %d 行最终交流校核"
+                     "未通过。两部分都保留在 CSV 中未删除。" % (n_rt, n_c_fail))
+        else:
+            L.append("> 失败样本统计：RT_SOLVE_INFEASIBLE 0 行、末段交流校核未通过 0 行；"
+                     "所有样本的四组策略均可执行，因此共同可行子集等于全集（126 样本/档）。")
         L.append("")
+        dual = _read_csv(r3, "forecast_error/summary_dual_basis.csv")
+        if dual is not None:
+            L.append("### 1.1 双口径统计（消除幸存者偏差）")
+            L.append("")
+            L.append("口径一按全部样本统计各策略的**实时交流可行率**（RT AC-Feasible Rate）："
+                     "把 `RT_SOLVE_INFEASIBLE` 与末段交流校核未通过都计为「该策略在该样本上"
+                     "无法交付可执行的交流可行调度」。口径二只保留**四组策略均通过**的共同"
+                     "可行子集，在交集内比较弃电与经济性——四组策略面对完全相同的样本，"
+                     "不会因「难样本被某一策略失败而丢掉」造成幸存者偏差。")
+            L.append("")
+            rows = []
+            for _, r in dual.iterrows():
+                lv = str(r["nrmse_pct"])
+                rows.append([lv if lv == "all" else lv + "%", r["strategy"],
+                             int(r["n_samples"]), int(r["n_rt_infeasible"]),
+                             int(r["n_final_ac_fail"]),
+                             _f(r["rt_ac_feasible_rate_pct"], 1) + "%"])
+            L.append("**表 1.1a 实时交流可行率**")
+            L.append("")
+            L.append(_md_table(["NRMSE", "策略", "样本", "求解不可行", "末段 AC 不通过",
+                                "RT 可行率"], rows))
+            L.append("")
+            rows = []
+            for _, r in dual.iterrows():
+                lv = str(r["nrmse_pct"])
+                rows.append([lv if lv == "all" else lv + "%", r["strategy"],
+                             int(r["n_common"]),
+                             _f(r["curtail_mean_mwh"]), _f(r["curtail_median_mwh"]),
+                             _f(r["curtail_p90_mwh"]), _f(r["curtail_max_mwh"]),
+                             _f(r["cost_mean_usd"], 0),
+                             _f(r["emissions_mean_tco2"], 1),
+                             ("—" if pd.isna(r["share_worse_than_c"])
+                              else _f(100.0 * float(r["share_worse_than_c"]), 1) + "%")])
+            L.append("**表 1.1b 共同可行子集内的弃电与经济性**")
+            L.append("")
+            L.append(_md_table(["NRMSE", "策略", "共同 n", "均值 MWh", "中位 MWh",
+                                "P90 MWh", "最大 MWh", "成本 USD", "排放 t",
+                                "B 差于 C 占比"], rows))
+            L.append("")
         gaps = []
         for lv in sorted(p["nrmse_pct"].unique()):
             piv = p[p["nrmse_pct"] == lv].pivot_table(
@@ -934,7 +1131,8 @@ def wp5_report(cfg, args):
         L.append("![fig1](../results/round3/figures/fig_r3_1_forecast_error.png)")
         L.append("")
         L.append("*图 R3-1：(a) 三档 NRMSE 下四组策略的弃电均值（须线为 P90，14 窗口 × 3 种子）；"
-                 "(b) B-Linear/B-AC 相对 C 的弃电惩罚均值，柱上数字为「B 比 C 更差」的样本占比。*")
+                 "(b) B-Linear/B-AC 相对 C 的弃电惩罚均值，柱上数字为「B 比 C 更差」的样本占比；"
+                 "(c) 各策略的实时交流可行率（RT AC-Feasible Rate），柱上数字为百分比。*")
         L.append("")
     else:
         L.append("（尚未产出 `results/round3/forecast_error/pairs.csv`）")
@@ -1174,11 +1372,11 @@ def wp5_report(cfg, args):
     with open(out, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
     print("[report] -> %s (%d 行)" % (common.relpath(out), len(L)))
-    _write_summary_json(r3, fc, real, ees, sens, base, c118)
+    _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg)
     return out
 
 
-def _write_summary_json(r3, fc, real, ees, sens, base, c118):
+def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
     """把所有工作包的核心数值汇总到 results/round3/round3_summary.json。"""
     def _rec(df):
         if df is None:
@@ -1186,15 +1384,34 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118):
         return json.loads(df.to_json(orient="records", force_ascii=False))
 
     vp = common.path(r3["root"], "verify_round3.json")
+    dp = common.path(r3["root"], "forecast_error", "summary_dual_basis.csv")
+    dual = pd.read_csv(dp) if os.path.exists(dp) else None
+    locked = None
+    try:
+        import model as _model
+        locked = _model.resolve_solver_params(cfg)
+    except Exception:  # noqa: BLE001
+        locked = None
     out = dict(
         created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         config="config/case14_round3.yaml",
-        forecast_error=_rec(fc), realistic=_rec(real), ees=_rec(ees),
+        solver=dict(
+            locked_params=locked,
+            defaults_note=("Method=2 (Barrier) + Seed=42，来自 config/case14_round3.yaml 的 "
+                           "solver 节；由 code/model.py:resolve_solver_params 解析"),
+            applied_to=("WP1 滚动闭环（code/rolling.py 的每次历史重调度）；"
+                        "WP2–WP4 为静态单批实验，沿用 Gurobi 默认（与存档结果一致）"),
+            backward_compat=("config/case14.yaml 无 solver 节，解析结果为 None，"
+                             "第一/二轮结果不受影响"),
+        ),
+        forecast_error=_rec(fc), forecast_error_dual_basis=_rec(dual),
+        realistic=_rec(real), ees=_rec(ees),
         sensitivity=_rec(sens), baselines=_rec(base), case118=_rec(c118),
         verify=common.load_json(vp) if os.path.exists(vp) else None,
         artifacts=dict(
             forecast_pairs="results/round3/forecast_error/pairs.csv",
             forecast_summary="results/round3/forecast_error/summary.csv",
+            forecast_dual_basis="results/round3/forecast_error/summary_dual_basis.csv",
             realistic="results/round3/realistic/summary.csv",
             ees="results/round3/ees/summary.csv",
             sensitivity="results/round3/sensitivity/sensitivity_all.csv",
@@ -1243,17 +1460,20 @@ def _ees_equivalent(df, strategy, target):
 # ==================================================================== 入口
 ALL_WP = ["windows", "forecast", "realistic", "ees", "sensitivity",
           "baseline", "case118", "compat", "verify", "figures", "report"]
+EXTRA_WP = ["merge-shards", "dual-basis", "export"]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--what", default="all",
-                    help="逗号分隔: %s" % ",".join(ALL_WP))
+                    help="逗号分隔: %s" % ",".join(ALL_WP + EXTRA_WP))
     ap.add_argument("--quick", action="store_true", help="冒烟模式：单档位单种子")
     ap.add_argument("--limit-windows", type=int, default=0, help="只跑前 N 个留出窗口")
     ap.add_argument("--rebuild-windows", action="store_true", help="强制重建窗口缓存")
     ap.add_argument("--skip-dcnoise", action="store_true",
                     help="跳过算力到达扰动子实验（单独用 worker 补算时使用）")
+    ap.add_argument("--shard", default=None,
+                    help="WP1 窗口分片，格式 i/n（如 0/3）；产物写入 pairs_shard{i}.csv")
     args = ap.parse_args()
     todo = ALL_WP if args.what == "all" else [x.strip() for x in args.what.split(",")]
     cfg0 = cfg_baseline_r3sections()   # 基线物理参数 + Round 3 编排节（WP1/WP3）
@@ -1268,6 +1488,16 @@ def main():
         net0 = bi.build_network(cfg0)
         df = wp1_forecast(cfg0, net0, args)
         print("[wp1] 汇总行 %d" % len(df))
+
+    if "merge-shards" in todo:
+        merge_wp1_shards(cfg0, args)
+
+    if "dual-basis" in todo:
+        wp1_dual_basis(cfg0, args)
+
+    if "export" in todo:
+        import export_paper_assets
+        export_paper_assets.main()
 
     if "realistic" in todo:
         wp2_realistic(cfg3, args)

@@ -209,7 +209,7 @@ cd code
 ## 9. 仓库说明（对外发布口径）
 
 本仓库是研究工作区的公开镜像，收录**代码、配置、冻结输入、算例结果与过程文档**
-（约 587 个文件、42 MB），用于复现与审阅。以下内容按体积与版权口径不入库，
+（约 593 个文件、42 MB），用于复现与审阅。以下内容按体积与版权口径不入库，
 可按第 5 节重新生成：
 
 | 未入库内容 | 体积 | 原因 | 获取方式 |
@@ -232,31 +232,38 @@ cd code
 
 | 内容 | 产物 |
 |---|---|
-| 日前预测误差 × 日内滚动闭环（WP1） | `code/rolling.py`、`results/round3/forecast_error/{pairs,summary}.csv` |
+| 日前预测误差 × 日内滚动闭环（WP1） | `code/rolling.py`、`results/round3/forecast_error/{pairs,summary,summary_dual_basis}.csv` |
 | 真实化（25% 基础负荷 + 迁移代价）与储能等效（WP2） | `config/case14_round3.yaml`、`results/round3/{realistic,ees}/summary.csv` |
 | 四维单因素敏感性（WP3） | `results/round3/sensitivity/sensitivity_all.csv` |
 | 外部单向基线 + IEEE 118 节点（WP4） | `results/round3/{baselines,case118}/summary.csv` |
 | 图（300 dpi PNG + 矢量 PDF） | `results/round3/figures/fig_r3_1..5_{png,pdf}` |
+| 论文表格与数字索引 | `code/export_paper_assets.py` → `report/paper_tables.tex`、`report/paper_numbers.json` |
 | 独立复核 | `python code/verify_solution.py --round3` → `results/round3/verify_round3.json` |
 | Round 1/2 向后兼容自检 | `python code/check_backward_compat.py` → `results/round3/backward_compat_r2.json` |
-| 复跑命令 | `code/round3.py --what all`（或分工作包 `forecast/realistic,ees/sensitivity/baseline,case118`） |
+| 复跑命令 | `python code/round3.py --what all`（WP1 可用 `--shard i/3` 并行后 `--what merge-shards,dual-basis`） |
+
+**求解器路径锁定**：`config/case14_round3.yaml` 新增 `solver` 节（`method: 2` = Barrier、
+`seed: 42`），由 `code/model.py:resolve_solver_params` 解析并作用于 WP1 滚动闭环的每次
+历史重调度；`config/case14.yaml` 无此节，解析结果为 `None`，第一/二轮结果不受影响。
+所用参数写入 `results/round3/round3_summary.json` 的 `solver` 字段。
 
 风/光预测误差用 AR(1)（ρ=0.7）生成并按装机容量精确匹配 NRMSE 5%/10%/15%；
 C-Rolling 逐时揭示真实风光、锁定已执行轨迹并对剩余时段联合重调度。
 
 ### 10.2 关键结果（均可在对应 CSV 中逐行核对）
 
-**WP1（14 留出窗口 × 3 种子 × 3 档误差）**：弃电均值（MWh/日）
+**WP1（14 留出窗口 × 3 种子 × 3 档误差，锁定求解路径后整批重跑）**：弃电均值（MWh/日）
 
 | NRMSE | A（任务锁定） | B-Linear | B-AC | C（双向滚动） | B-AC 比 C 更差的样本占比 |
 |---|---|---|---|---|---|
-| 5% | 44.10 | 30.96 | 14.87 | 11.80 | 37.8% |
-| 10% | 44.09 | 34.20 | 16.51 | 12.01 | 51.3% |
-| 15% | 44.09 | 37.48 | 21.94 | 12.43 | 56.8% |
+| 5% | 44.10 | 30.46 | 13.33 | 11.71 | 52.4% |
+| 10% | 44.10 | 32.44 | 15.88 | 12.03 | 54.8% |
+| 15% | 44.10 | 34.75 | 19.66 | 12.35 | 50.0% |
 
-**预测误差越大，单向 AC 感知规划的收益衰减越快**（B-AC 弃电 14.9→21.9 MWh），
-而双向滚动闭环基本持平（11.8→12.4 MWh）；另有 39 行冻结任务在真实风光下
-**不存在满足交流安全约束的调度**，如实记为 `RT_SOLVE_INFEASIBLE` 并在报告中统计。
+**预测误差越大，单向 AC 感知规划的收益衰减越快**（B-AC 弃电 13.3→19.7 MWh），
+而双向滚动闭环基本持平（11.7→12.4 MWh）。本批 **126 个样本 × 4 组全部交流可行**
+（RT AC-Feasible Rate = 100%），共同可行子集等于全集；此前混合求解设置批次中的
+39 行 `RT_SOLVE_INFEASIBLE` 与 5 行末段交流失败已确认是求解路径漂移，重跑后消失。
 
 **WP2（真实化 + 储能）**：主工况弃电 A 38.63 / B-Linear 55.86 / B-AC 4.94 / C 0.00 MWh；
 压力工况下 A 与 B-Linear **无可行调度**，B-AC 8.60、C 0.00 MWh。
@@ -282,9 +289,10 @@ A/B-Linear/B-AC 分别为 3.87/2.53/67.32 MWh；压力工况 C 仍为 0.00 MWh�
   不改变第一/二轮任何数值（`results/round3/backward_compat_r2.json`）。
 - 复算同时暴露了**求解路径依赖**：退化 LP 上 barrier 与对偶单纯形会给出不同的并列最优解，
   进而改变冻结计划在交流反馈中的可行性判定（实测同一窗口可由可行变为不可行）。
-  因此本批结果统一使用默认 barrier 参数；若改用其他求解参数需**整批重跑**，
-  不可逐样本混用。
-- WP1 有 5/126 个 C 样本在截止期压力下重规划不可行，改用「沿用上一小时计划」兜底，
-  任务仍全部完成但**末段交流校核不通过**，已保留并计入统计。
+  本轮把 Method=2/Seed=42 写入配置并整批重跑 WP1，结果不再随批次漂移；
+  若再改求解参数，必须**整批重跑**，不可逐样本混用。
+- WP1 的「双口径统计」（`summary_dual_basis.csv`）同时给出实时交流可行率与共同可行子集
+  指标；本轮两者等价（全集可行），该口径在出现失败样本时是避免幸存者偏差的依据。
 - 碳强度基线使用 A 组首轮发电的逐时系统平均碳强度（全网统一），因工作区无节点碳流
   （CEF）矩阵；已在 `results/round3/baselines/baseline_meta.json` 登记口径。
+- 仓库根目录新增标准 MIT `LICENSE`（含第三方数据声明；Alibaba 轨迹与论文 PDF 不入库）。

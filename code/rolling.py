@@ -149,24 +149,33 @@ def _ac_hour(case, scen, pg, wind_used, pv_used, pdc, ac_cfg, t, rate_true, rate
 
 def _build_and_solve(scen, rate, task_mode, x_fix, mask, cfg, caps, tie_break,
                      migration_cost=0.0, ees_cfg=None, name="m", verbose=False):
-    """构建并求解；带成本/碳上限不可行时去掉上限重解，数值退化时收紧屏障容差再解。"""
+    """构建并求解；带成本/碳上限不可行时去掉上限重解，数值退化时收紧屏障容差再解。
+
+    求解器路径由配置的 `solver` 节锁定（默认 Method=2 Barrier、Seed=42），
+    保证整批滚动实验在退化 LP 上不因算法切换而漂移。
+    """
     attempts = [(caps, False)]
     if caps is not None:
         attempts.append((None, True))
+    locked = model_mod.resolve_solver_params(cfg)
     param_tiers = (None,
                    {"BarConvTol": 1e-9, "BarIterLimit": 2000})
     last = None
     for caps_i, relaxed in attempts:
         for sparams in param_tiers:
+            merged = dict(locked or {})
+            if sparams:
+                merged.update(sparams)
             jm = model_mod.JointModel(scen, rate, task_mode=task_mode, x_fix=x_fix,
                                       x_lock_mask=mask, name=name,
                                       time_limit=cfg["runtime"]["time_limit_s"],
                                       threads=cfg["runtime"]["threads"], verbose=verbose,
                                       migration_cost=migration_cost, ees_cfg=ees_cfg,
-                                      solver_params=sparams)
+                                      solver_params=merged or None)
             sol = jm.solve_lexicographic(tol_curt=cfg["objective"]["tol_curtailment_mwh"],
                                          tol_emis=cfg["objective"]["tol_emissions_tco2"],
                                          caps=caps_i, tie_break=tie_break)
+            sol["solver_params_used"] = merged or None
             last = sol
             if sol.get("solve_status") == "OPTIMAL":
                 sol["cap_relaxed"] = bool(relaxed)

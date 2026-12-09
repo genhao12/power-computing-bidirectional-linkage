@@ -24,6 +24,39 @@ def _status_name(code):
             GRB.SUBOPTIMAL: "SUBOPTIMAL", GRB.INTERRUPTED: "INTERRUPTED"}.get(code, "STATUS_%d" % code)
 
 
+# ------------------------------------------------------------------ 求解器路径锁定
+# Round 3 起显式锁定求解路径：默认 Method=2（Barrier）+ Seed=42，避免退化 LP 在
+# 不同算法/随机扰动之间切换导致同一策略在同批次内漂移。该锁定只在配置文件显式
+# 给出 `solver` 节时生效（config/case14_round3.yaml）；Round 1/2 的配置没有该节，
+# 因此沿用 Gurobi 默认，冻结结果逐位不变（见 code/check_backward_compat.py）。
+LOCKED_SOLVER_DEFAULTS = {"Method": 2, "Seed": 42}
+
+
+def resolve_solver_params(cfg=None):
+    """从配置解析求解器参数；cfg 无 `solver` 节时返回 None（保持历史默认）。
+
+    `solver` 节可用键：method/seed（默认 2/42）+ 任意 Gurobi 参数名（如
+    Threads、NumericFocus、BarConvTol、Crossover），按原名透传。
+    """
+    if not isinstance(cfg, dict):
+        return None
+    sec = cfg.get("solver")
+    if not sec:
+        return None
+    params = dict(LOCKED_SOLVER_DEFAULTS)
+    if "method" in sec:
+        params["Method"] = int(sec["method"])
+    if "seed" in sec:
+        params["Seed"] = int(sec["seed"])
+    for key, val in sec.items():
+        if key in ("method", "seed"):
+            continue
+        name = {"threads": "Threads", "numerics": "NumericFocus"}.get(key, key)
+        params[name] = val
+    return params
+
+
+
 class JointModel(object):
     def __init__(self, scen, rate, task_mode="flex", x_fix=None, name="joint",
                  time_limit=300.0, threads=8, verbose=False,
