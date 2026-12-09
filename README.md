@@ -209,7 +209,7 @@ cd code
 ## 9. 仓库说明（对外发布口径）
 
 本仓库是研究工作区的公开镜像，收录**代码、配置、冻结输入、算例结果与过程文档**
-（约 560 个文件、34 MB），用于复现与审阅。以下内容按体积与版权口径不入库，
+（约 587 个文件、42 MB），用于复现与审阅。以下内容按体积与版权口径不入库，
 可按第 5 节重新生成：
 
 | 未入库内容 | 体积 | 原因 | 获取方式 |
@@ -221,3 +221,65 @@ cd code
 
 `data/raw/rts_gmlc/`（13 MB 风光实时出力）与 `data/raw/matpower/`（case14 / case118）
 体量小且为公开数据，保留在库内：不下载 Alibaba 轨迹也能复现风光序列与网架基准。
+
+## 10. 第三轮（Round 3）：预测误差闭环、数据中心真实化与规模验证
+
+第三轮针对审稿人最可能提出的四类质疑新增实验，**不改动第一/二轮的任何冻结结果**
+（`config/case14.yaml`、`results/round1c/`、`results/round2/` 保持原样）。完整数据驱动报告见
+[`report/ROUND3.md`](report/ROUND3.md)，机器可读汇总见 `results/round3/round3_summary.json`。
+
+### 10.1 新增内容
+
+| 内容 | 产物 |
+|---|---|
+| 日前预测误差 × 日内滚动闭环（WP1） | `code/rolling.py`、`results/round3/forecast_error/{pairs,summary}.csv` |
+| 真实化（25% 基础负荷 + 迁移代价）与储能等效（WP2） | `config/case14_round3.yaml`、`results/round3/{realistic,ees}/summary.csv` |
+| 四维单因素敏感性（WP3） | `results/round3/sensitivity/sensitivity_all.csv` |
+| 外部单向基线 + IEEE 118 节点（WP4） | `results/round3/{baselines,case118}/summary.csv` |
+| 图（300 dpi PNG + 矢量 PDF） | `results/round3/figures/fig_r3_1..5_{png,pdf}` |
+| 独立复核 | `python code/verify_solution.py --round3` → `results/round3/verify_round3.json` |
+| 复跑命令 | `code/round3.py --what all`（或分工作包 `forecast/realistic,ees/sensitivity/baseline,case118`） |
+
+风/光预测误差用 AR(1)（ρ=0.7）生成并按装机容量精确匹配 NRMSE 5%/10%/15%；
+C-Rolling 逐时揭示真实风光、锁定已执行轨迹并对剩余时段联合重调度。
+
+### 10.2 关键结果（均可在对应 CSV 中逐行核对）
+
+**WP1（14 留出窗口 × 3 种子 × 3 档误差）**：弃电均值（MWh/日）
+
+| NRMSE | A（任务锁定） | B-Linear | B-AC | C（双向滚动） | B-AC 比 C 更差的样本占比 |
+|---|---|---|---|---|---|
+| 5% | 44.10 | 30.96 | 14.87 | 11.80 | 37.8% |
+| 10% | 44.09 | 34.20 | 16.51 | 12.01 | 51.3% |
+| 15% | 44.09 | 37.48 | 21.94 | 12.43 | 56.8% |
+
+**预测误差越大，单向 AC 感知规划的收益衰减越快**（B-AC 弃电 14.9→21.9 MWh），
+而双向滚动闭环基本持平（11.8→12.4 MWh）；另有 39 行冻结任务在真实风光下
+**不存在满足交流安全约束的调度**，如实记为 `RT_SOLVE_INFEASIBLE` 并在报告中统计。
+
+**WP2（真实化 + 储能）**：主工况弃电 A 38.63 / B-Linear 55.86 / B-AC 4.94 / C 0.00 MWh；
+压力工况下 A 与 B-Linear **无可行调度**，B-AC 8.60、C 0.00 MWh。
+迁移代价（0/0.005/0.02 美元每 GPU·h）在词典序目标下只改变第三级成本、不改变弃电排序。
+储能等效：要让 A 达到 C 的零弃电需要约 **80 MWh** 站内储能（B-Linear 约 120 MWh）。
+
+**WP3（四维敏感性）**：关键支路限额 0.85 倍时 A 弃电率升至约 25%、C 仍近 0；
+风光渗透率 1.4 倍时 A 达 254 MWh、C 仅 32 MWh——双向耦合的收益随并网强度单调放大。
+
+**WP4（外部基线 + 规模）**：主工况分时电价基线（B-TOU）13.87 MWh、碳强度基线
+（B-Carbon）15.22 MWh，均劣于 C 的 0.00 MWh；压力工况 B-TOU 同样无可行调度。
+IEEE 118 节点（6 站点、800 MW 风光）主工况 C 组 **0.00 MWh、2 轮闭环收敛**，
+A/B-Linear/B-AC 分别为 3.87/2.53/67.32 MWh；压力工况 C 仍为 0.00 MWh（3 轮）。
+
+### 10.3 复核与已知局限
+
+- `verify_solution.py --round3` 对 6 个结果文件做逐行一致性检查，并对 11 组执行点
+  **独立重算**功率平衡、任务守恒、截止期、站点容量、迁移上限、锁定份额与交流潮流，
+  **11/11 全部通过**（`results/round3/verify_round3.json`）。
+- 复算同时暴露了**求解路径依赖**：退化 LP 上 barrier 与对偶单纯形会给出不同的并列最优解，
+  进而改变冻结计划在交流反馈中的可行性判定（实测同一窗口可由可行变为不可行）。
+  因此本批结果统一使用默认 barrier 参数；若改用其他求解参数需**整批重跑**，
+  不可逐样本混用。
+- WP1 有 5/126 个 C 样本在截止期压力下重规划不可行，改用「沿用上一小时计划」兜底，
+  任务仍全部完成但**末段交流校核不通过**，已保留并计入统计。
+- 碳强度基线使用 A 组首轮发电的逐时系统平均碳强度（全网统一），因工作区无节点碳流
+  （CEF）矩阵；已在 `results/round3/baselines/baseline_meta.json` 登记口径。

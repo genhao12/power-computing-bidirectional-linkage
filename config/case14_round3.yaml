@@ -1,0 +1,128 @@
+# IEEE 14 节点 Round 3 算例 —— 在 case14.yaml 基础上补强数据中心物理真实感
+# 只读保护：本文件为 Round 3 新增，config/case14.yaml 保持原样不动。
+# 与 case14.yaml 的差别只有三处：
+#   1. data_center.base_load_mw 由 0 改为固定方案并发峰值的 25%（站点静态负荷）
+#   2. data_center.migration_cost_usd_per_gpuh 新增（异站执行代价，基线 0）
+#   3. 新增 forecast / rolling / ees / round3 四节，供 WP1/WP2/WP3 使用
+version: "round3-ieee14-v1"
+
+runtime:
+  python_executable: "D:\\Anaconda\\python.exe"      # 环境专用，不入科学口径
+  gurobi_license_file: "D:\\Programs\\gurobi\\win64\\bin\\gurobi.lic"
+  solver: "gurobi"
+  time_limit_s: 300
+  threads: 8
+
+network:
+  case_m: "data/raw/matpower/case14.m"
+  branch_rating:
+    margin: 1.30
+    floor_mva: 15.0
+  slack_loss_reserve_mw: 25.0
+
+renewables:
+  wind_bus: 7
+  pv_bus: 8
+  wind_capacity_mw: 40.0
+  pv_capacity_mw: 40.0
+  profile_csv: "data/processed/re_profile.csv"
+
+data_center:
+  sites: [8, 3, 9]
+  kappa_mwh_per_gpuh: 0.00075
+  # 25% × 固定方案并发峰值（主工况 site_peak_fixed_gpuh × kappa）：
+  #   站点0 25032 GPU·h/h × 0.00075 = 18.774 MW → 4.6935 MW
+  #   站点1 22095.7        × 0.00075 = 16.571 MW → 4.1429 MW
+  #   站点2 24965.0        × 0.00075 = 18.724 MW → 4.6809 MW
+  base_load_mw: [4.6935, 4.1429, 4.6809]
+  capacity_margin: 1.25
+  migratable_share: 0.70
+  migration_capacity_share: 0.20
+  capacity_basis: "fixed"
+  migration_cost_usd_per_gpuh: 0.0   # 基线 0；WP2.1 扫描 0.005 / 0.02
+
+tasks:
+  csv: "data/processed/tasks.csv"
+  meta: "data/processed/tasks_meta.json"
+
+objective:
+  order: ["curtailment", "emissions", "cost"]
+  tol_curtailment_mwh: 0.0001
+  tol_emissions_tco2: 0.0001
+  cap_margin: 1.20
+
+grid_carbon:
+  gen_fuel: {"1": "coal", "2": "gas_cc", "3": "gas_ct", "6": "gas_ct", "8": "oil"}
+  factors_tco2_per_mwh: {coal: 1.005, gas_cc: 0.424, gas_ct: 0.60, oil: 0.755, hydro: 0.0}
+
+ac_check:
+  vmin: 0.90
+  vmax: 1.10
+  check_buses: [4, 5, 9, 10, 11, 12, 13, 14]
+  dc_power_factor: 0.98
+  branch_ratio_tol: 0.005
+  voltage_tol_pu: 0.0
+
+experiment:
+  horizon_h: 24
+  dt_h: 1.0
+  max_rounds: 12
+  rate_tighten_safety: 0.95
+  rollback_rate_scale: 0.90
+  cut_top_k: 5
+  cut_min_ratio: 1.05
+  cut_delta_mw: 10.0
+
+scenario:
+  main:
+    name: "main"
+    branch_limit_scale: {"*": 1.0}
+  stress:
+    name: "stress"
+    critical_branch: 14
+    limit_scale: 0.90
+
+calibration:
+  frozen: true
+  frozen_at: "2026-12-07"
+  chosen_margin: 1.30
+  chosen_stress_branch: 14
+  notes: >
+    Round 1 校准结论沿用：支路限额 margin=1.30、floor=15 MVA；
+    7-8 号支路（1-based 14）为压力工况关键支路，限额 ×0.90。
+    Round 3 只增加站点静态负荷与迁移代价，不重标定支路限额。
+
+# ---------------------------------------------------------------- Round 3 新增
+forecast:
+  rho: 0.7                     # AR(1) 时间自相关系数
+  nrmse_levels: [0.05, 0.10, 0.15]
+  nrmse_target: 0.10           # 算力到达扰动子实验所用档位
+  seeds: [42, 43, 44]
+  dc_arrival_noise: 0.10       # 任务到达量 ±10% 扰动幅度
+  pv_night_floor: true         # 实时出力为 0 的夜间时段预测强制为 0
+
+rolling:
+  stride_h: 1                  # 逐时滚动步长
+  forecast_tail: "persistence" # 未来时段沿用同一日前预测
+
+ees:
+  enabled: false
+  e_max_mwh: [0.0, 0.0, 0.0]
+  p_max_mw: [0.0, 0.0, 0.0]
+  eta: 0.95
+  soc_min: 0.2
+  soc_max: 0.9
+  soc_init: 0.5
+  c_rate: 0.5                  # 功率倍率 0.5C
+
+round3:
+  root: "results/round3"
+  windows_n: 14
+  holdout_dir: "results/round2/holdout"
+  migration_costs: [0.0, 0.005, 0.02]
+  ees_scan_mwh: [0, 20, 40, 80, 120]
+  tou_prices_usd_per_mwh: [66.0, 125.0, 187.0]
+  carbon_price_usd_per_tco2: 70.0
+  case118_config: "config/case118.yaml"
+  case118_top_branches: 2
+  case118_stress_scale: 0.85

@@ -80,8 +80,13 @@ def _ac_cut(case_base, scen, sol, ac, ac_cfg, top_k=5, min_ratio=1.05):
 
 
 def run_group(scen, strategy, cfg, caps=None, run_id="run", out_dir=None, verbose=False,
-              planner="naive", tie_break=None, feedback="tighten"):
-    """执行一组（A/B/C）。返回结果字典并写出逐组产物。"""
+              planner="naive", tie_break=None, feedback="tighten",
+              migration_cost=0.0, ees_cfg=None, solver_params=None, keep_sol=False):
+    """执行一组（A/B/C）。返回结果字典并写出逐组产物。
+
+    migration_cost / ees_cfg 为 Round 3 新增的可选透传参数，默认关闭，
+    Round 1/2 的任何调用与结果保持不变。
+    """
     T = int(scen["T"])
     exp = cfg["experiment"]
     max_rounds = int(exp["max_rounds"])
@@ -121,7 +126,9 @@ def run_group(scen, strategy, cfg, caps=None, run_id="run", out_dir=None, verbos
                                       threads=cfg["runtime"]["threads"], verbose=verbose,
                                       cuts=cuts, pdc_ref=pdc_ref,
                                       pdc_delta=(float(exp.get("cut_delta_mw", 5.0))
-                                                 if pdc_ref is not None else None))
+                                                 if pdc_ref is not None else None),
+                                      migration_cost=migration_cost, ees_cfg=ees_cfg,
+                                      solver_params=solver_params)
             sol = jm.solve_lexicographic(tol_curt=cfg["objective"]["tol_curtailment_mwh"],
                                          tol_emis=cfg["objective"]["tol_emissions_tco2"],
                                          caps=caps, tie_break=tie_break)
@@ -193,7 +200,8 @@ def run_group(scen, strategy, cfg, caps=None, run_id="run", out_dir=None, verbos
                                          x_fix=frozen_x, name="%s_%s_rb" % (scen["name"], strategy),
                                          time_limit=cfg["runtime"]["time_limit_s"],
                                          threads=cfg["runtime"]["threads"], verbose=verbose,
-                                         cuts=cuts)
+                                         cuts=cuts, migration_cost=migration_cost,
+                                         ees_cfg=ees_cfg, solver_params=solver_params)
             sol_rb = rb_jm.solve_lexicographic(tol_curt=cfg["objective"]["tol_curtailment_mwh"],
                                                tol_emis=cfg["objective"]["tol_emissions_tco2"],
                                                caps=caps, tie_break=tie_break)
@@ -255,7 +263,16 @@ def run_group(scen, strategy, cfg, caps=None, run_id="run", out_dir=None, verbos
             dc_energy_by_site_mwh=sol["dc_energy_by_site_mwh"],
             gen_energy_mwh=sol["gen_energy_mwh"],
             final_round=final["round"], rollback=bool(final.get("rollback")),
+            # Round 3 附加字段（默认 0 / 空，不影响 Round 1/2 判读）
+            migrated_gpuh=sol.get("migrated_gpuh"),
+            migration_cost_usd=sol.get("migration_cost_usd"),
+            ees_soc_mwh=sol.get("ees_soc_mwh"),
+            ees_charge_mw=sol.get("ees_charge_mw"),
+            ees_discharge_mw=sol.get("ees_discharge_mw"),
         )
+        if keep_sol:
+            # Round 3 独立复核用：把最终执行解一并返回（默认关闭，不影响既有产物）
+            result["sol"] = sol
         if out_dir:
             _write_artifacts(out_dir, scen, strategy, sol, final, result, cfg)
     else:

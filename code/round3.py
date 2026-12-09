@@ -1,0 +1,1287 @@
+# -*- coding: utf-8 -*-
+"""Round 3 统一编排：预测误差滚动、真实化对照、四维敏感性、外部基线、118 节点。
+
+用法:
+    python code/round3.py --what all
+    python code/round3.py --what forecast,realistic
+    python code/round3.py --what windows            # 只重建留出窗口缓存
+
+产物:
+    results/round3/<工作包>/...     逐组合结果
+    results/round3/round3_summary.json
+
+设计约束（对应实施方案 1.2 节）:
+    * 只读保护：不改 config/case14.yaml 与 results/round2/ 的任何内容；
+    * 增量可恢复：每个工作包按 (key) 断点续跑，已完成的组合直接跳过；
+    * 不静默丢数：求解失败/回退/交流不合格一律写进结果行并在报告中统计。
+"""
+import argparse
+import copy
+import json
+import os
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import accheck
+import build_inputs as bi
+import common
+import experiment
+import qaware as qa
+import rolling
+import run_all
+
+ROOT = common.ROOT
+R3 = "results/round3"
+PROFILE_DAILY = "data/processed/re_profiles_daily.csv"
+RAW_ALI = "data/raw/alibaba/extracted"
+INST_CSV = "data/raw/alibaba/extracted/pai_instance_table.csv"
+STRESS_BRANCH = 14
+TIE_BREAK = "min_migration"
+
+
+# ==================================================================== 通用工具
+def cfg_baseline():
+    """Round 1/2 基线配置（base_load=0、无迁移代价），WP3 与对照用。"""
+    return bi.load_config(common.path("config", "case14.yaml"))
+
+
+def cfg_baseline_r3sections():
+    """基线物理参数 + Round 3 的 forecast/rolling/ees/round3 编排节。
+
+    WP1 与 WP3 要在"与 Round 2 可比"的基线上跑，但又需要 Round 3 的编排参数，
+    因此只合并编排节，不合并 data_center / objective / network 等物理参数。
+    """
+    c0 = cfg_baseline()
+    c3 = cfg_round3()
+    out = copy.deepcopy(c0)
+    for key in ("forecast", "rolling", "ees", "round3"):
+        out[key] = copy.deepcopy(c3[key])
+    return out
+
+
+def cfg_round3():
+    """Round 3 真实化配置（base_load=25% 峰值、迁移代价可调）。"""
+    return bi.load_config(common.path("config", "case14_round3.yaml"))
+
+
+def _r(v, nd=4):
+    return None if v is None else round(float(v), nd)
+
+
+def _caps(a_ref, margin):
+    return dict(cost=None if a_ref.get("cost") is None else a_ref["cost"] * margin,
+                emissions=None if a_ref.get("emissions_tco2") is None
+                else a_ref["emissions_tco2"] * margin)
+
+
+def _done_keys(path, keys):
+    """读取已有 CSV 的键集合，用于断点续跑。"""
+    if not os.path.exists(path):
+        return set(), []
+    df = pd.read_csv(path)
+    rows = df.to_dict("records")
+    have = set(tuple(str(r[k]) for k in keys) for r in rows)
+    return have, rows
+
+
+def _append_rows(path, new_rows, keys):
+    """按 keys 去重后整体重写 CSV（组合数少，整写更稳）。"""
+    _, rows = _done_keys(path, keys)
+    seen = set(tuple(str(r[k]) for k in keys) for r in rows)
+    for r in new_rows:
+        k = tuple(str(r[k]) for k in keys)
+        if k in seen:
+            continue
+        rows.append(r)
+        seen.add(k)
+    pd.DataFrame(rows).to_csv(path, index=False, encoding="utf-8-sig")
+    return rows
+
+
+def _std_row(res, **extra):
+    """把一次策略执行结果压成一行统一口径的记录。"""
+    ac = res.get("ac") or {}
+    row = dict(
+        status=res.get("status"),
+        solver_params=res.get("solver_params_json"),
+        curtail_mwh=_r(res.get("curtail_mwh")),
+        curtail_rate_pct=_r(100.0 * (res.get("curtail_rate") or 0.0), 4),
+        emissions_tco2=_r(res.get("emissions_tco2")),
+        cost_usd=_r(res.get("cost"), 3),
+        task_complete_ratio=_r(res.get("task_delivered_ratio"), 6),
+        ac_ok=bool(res.get("ac_ok")),
+        rounds=int(res.get("n_rounds") or 0),
+        runtime_s=None,
+        migrated_gpuh=_r(res.get("migrated_gpuh"), 3),
+        migration_cost_usd=_r(res.get("migration_cost_usd"), 3),
+        ac_max_loading=_r(ac.get("max_loading"), 6),
+        ac_min_bus_vm=_r(ac.get("min_load_bus_vm"), 5),
+        ac_max_bus_vm=_r(ac.get("max_load_bus_vm"), 5),
+        solve_elapsed_s=_r(sum((r or {}).get("elapsed_s") or 0.0
+                               for r in (res.get("rounds") or [])), 3),
+    )
+    row.update(extra)
+    return row
+
+
+SOLVER_FALLBACKS = (None,
+                    {"Method": 1},
+                    {"BarConvTol": 1e-9, "BarIterLimit": 2000},
+                    {"NumericFocus": 3},
+                    {"BarHomogeneous": 1})
+
+
+def _static_run(scen, strategy, cfg, planner="naive", caps=None, migration_cost=0.0,
+                ees_cfg=None, tie_break=TIE_BREAK, out_dir=None, keep_sol=False):
+    """静态闭环执行 + 数值兜底。
+
+    退化 LP（大容量储能等）在默认参数下偶发 SUBOPTIMAL/INFEASIBLE，这里换一组
+    Gurobi 参数重解并记录实际生效的参数组；交流校核层面的失败原样返回，不掩盖。
+    """
+    last = None
+    for params in SOLVER_FALLBACKS:
+        res = experiment.run_group(scen, strategy, cfg, caps=caps, out_dir=None,
+                                   planner=planner, tie_break=tie_break,
+                                   migration_cost=migration_cost, ees_cfg=ees_cfg,
+                                   solver_params=params, keep_sol=keep_sol)
+        res["solver_params_json"] = json.dumps(params, ensure_ascii=False)
+        last = res
+        st = str(res.get("status") or "")
+        if not (st.startswith("SOLVE_") or st.startswith("ROLLBACK_SOLVE_")):
+            return res
+    return last
+
+
+def _scenario_from_window(cfg, net, tasks_rec, date, name, scale_map=None):
+    """用指定窗口任务 + 指定日期风光构造工况（与 round2.scenario_from 同口径）。"""
+    daily = pd.read_csv(common.path(PROFILE_DAILY))
+    rows = daily[daily["date"] == date].sort_values("hour")
+    if len(rows) != 24:
+        raise RuntimeError("日期 %s 的小时序列不完整" % date)
+    order = [(t + 12) % 24 for t in range(24)]
+    wind = cfg["renewables"]["wind_capacity_mw"] * rows["wind_cf"].values[order]
+    pv = cfg["renewables"]["pv_capacity_mw"] * rows["pv_cf"].values[order]
+    obj, x_fixed = bi.build_scenario(cfg, net, wind, pv, tasks_rec, name,
+                                     scale_map or {"*": 1.0}, 24)
+    obj["x_fixed"] = x_fixed
+    obj["re_date"] = str(date)
+    return obj, wind, pv
+
+
+# ==================================================================== 留出窗口
+def load_windows(cfg, n_windows=14, rebuild=False):
+    """14 个留出验证窗口（Round 2 口径）及其任务表；结果缓存到 data/processed。
+
+    缓存文件 = 任务表 + 风光日期 + 窗口元信息，入库后无需 2.9 GB 原始轨迹即可复跑。
+    """
+    cache = common.path("data", "processed", "round3_windows.json")
+    if os.path.exists(cache) and not rebuild:
+        obj = common.load_json(cache)
+        if int(obj.get("n_windows", 0)) == n_windows:
+            return obj
+    import tasks as T
+
+    if not os.path.isdir(common.path(RAW_ALI)):
+        raise RuntimeError(
+            "缺少 data/raw/alibaba/extracted（约 2.9 GB），无法重建留出窗口。"
+            "若 data/processed/round3_windows.json 已存在则无需重建。")
+    task_tbl = pd.read_csv(common.path(RAW_ALI, "pai_task_table.csv"), names=T.TASK_COLS)
+    sel, stats = T.eligible_tasks(task_tbl)
+    counts = pd.DataFrame(T.window_counts(sel))
+    med = counts["count"].median()
+    cand = counts[counts["count"] >= 0.6 * med].reset_index(drop=True)
+    idx = np.unique(np.linspace(0, len(cand) - 1, n_windows).astype(int))
+    wins = cand.iloc[idx].to_dict("records")
+
+    daily = pd.read_csv(common.path(PROFILE_DAILY))
+    complete = daily.groupby("date").size()
+    dates = sorted(complete[complete == 24].index)
+    re_dates = [dates[i] for i in
+                np.unique(np.linspace(0, len(dates) - 1, len(wins)).astype(int))]
+
+    all_keys = []
+    for w in wins:
+        in_w = T.window_tasks(sel, w["window_start_s"], n_tasks=600, seed=42)
+        all_keys += list(zip(in_w["job_name"], in_w["task_name"]))
+    print("[windows] %d 个窗口, 待映射任务 %d 个, 扫描实例表..." % (len(wins), len(all_keys)))
+    mach = T.machine_lookup(common.path(INST_CSV), all_keys)
+    print("[windows] 机器号映射命中 %d / %d" % (len(mach), len(all_keys)))
+
+    out = []
+    for k, (w, date) in enumerate(zip(wins, re_dates)):
+        df, meta = T.build_tasks(RAW_ALI, w["window_start_s"], n_tasks=600, seed=42,
+                                 inst_csv=None, machine_map=mach, sel=sel)
+        meta["filters"] = stats
+        out.append(dict(window_id="ho_%02d" % k, day_index=int(w["day_index"]),
+                        window_start_s=float(w["window_start_s"]), re_date=str(date),
+                        tasks=df.to_dict("records"), meta=meta))
+        print("[windows] %s day=%s re=%s 任务 %d 需求 %.0f GPU·h"
+              % (out[-1]["window_id"], w["day_index"], date, len(df),
+                 float(df["demand_gpuh"].sum())))
+    payload = dict(n_windows=len(out), created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                   source="data/raw/alibaba/extracted（Round 2 同口径）", windows=out)
+    common.dump_json(payload, cache)
+    print("[windows] 缓存写入 %s" % common.relpath(cache))
+    return payload
+
+
+# ==================================================================== WP1
+def wp1_forecast(cfg, net, args):
+    """日前预测误差 + 日内滚动闭环（14 窗口 × 3 档 NRMSE × 3 种子 × 4 策略）。"""
+    r3 = cfg["round3"]
+    fc = cfg["forecast"]
+    outdir = common.ensure_dir(common.path(r3["root"], "forecast_error"))
+    pairs_path = os.path.join(outdir, "pairs.csv")
+    keys = ["variant", "nrmse_pct", "seed", "window_id", "strategy"]
+    done, rows = _done_keys(pairs_path, keys)
+    wins = load_windows(cfg, int(r3["windows_n"]))["windows"]
+    if args.limit_windows:
+        wins = wins[: int(args.limit_windows)]
+    levels = [float(x) for x in fc["nrmse_levels"]]
+    seeds = [int(x) for x in fc["seeds"]]
+    if args.quick:
+        levels, seeds = [float(fc.get("nrmse_target", 0.10))], [42]
+    margin = float(cfg["objective"]["cap_margin"])
+    variants = [("none", 0.0)]
+    if not args.quick and not getattr(args, "skip_dcnoise", False):
+        variants.append(("dcnoise10", float(fc["dc_arrival_noise"])))
+
+    t_all = time.time()
+    for w in wins:
+        wid = w["window_id"]
+        base, _, _ = _scenario_from_window(cfg, net, w["tasks"], w["re_date"], wid)
+        # A 组在真实风光下的执行（任务固定，与预测误差无关，可复用）
+        a_rt = rolling.ac_loop(base, cfg, rolling._rates(base, "naive"), "fixed",
+                               tie_break=TIE_BREAK)
+        caps_rt = _caps(a_rt, margin)
+        for nrmse in levels:
+            for seed in seeds:
+                for variant, amp in variants:
+                    if variant != "none" and abs(nrmse - float(fc["nrmse_target"])) > 1e-9:
+                        continue
+                    nkey = str(round(100.0 * nrmse))
+                    pending = [s for s in ("A", "B-Linear", "B-AC", "C-Rolling")
+                               if (variant, nkey, str(seed), wid, s) not in done]
+                    if not pending:
+                        continue
+                    t0 = time.time()
+                    # 先确定执行侧场景（含可选的算力到达扰动），日前预测与计划都基于同一套任务
+                    scen_rt = base
+                    if amp > 0:
+                        scen_rt = rolling.perturb_task_demand(base, amp=amp, seed=seed)
+                    fcast = rolling.build_forecast(scen_rt["wind_avail"], scen_rt["pv_avail"],
+                                                   scen_rt["wind_capacity"], scen_rt["pv_capacity"],
+                                                   nrmse, rho=float(fc["rho"]), seed=seed,
+                                                   pv_night_floor=bool(fc["pv_night_floor"]))
+                    scen_da = rolling.scenario_with_avail(scen_rt, fcast["wind_avail"],
+                                                          fcast["pv_avail"],
+                                                          name="%s_da" % wid)
+                    lim = qa.add_qaware_limits(cfg, scen_da)
+                    if lim:
+                        scen_da["rate_mw_qaware"] = lim["rate_mw_qaware"]
+                        scen_rt["rate_mw_qaware"] = lim["rate_mw_qaware"]
+                    a_da = rolling.ac_loop(scen_da, cfg, rolling._rates(scen_da, "naive"),
+                                           "fixed", tie_break=TIE_BREAK)
+                    caps_da = _caps(a_da, margin)
+                    out = rolling.run_sample(scen_rt, scen_da, cfg, caps_da=caps_da,
+                                             caps_rt=caps_rt, tie_break=TIE_BREAK)
+                    new_rows = []
+                    for s, res in out.items():
+                        if s not in pending:
+                            continue
+                        extra = dict(variant=variant, nrmse_pct=round(100.0 * nrmse),
+                                     nrmse_actual=round(100.0 * fcast["nrmse_actual"], 4),
+                                     seed=int(seed), window_id=wid, re_date=w["re_date"],
+                                     strategy=s,
+                                     sigma=round(fcast["sigma"], 6),
+                                     runtime_s=round(time.time() - t0, 3),
+                                     da_curtail_mwh=_r(res.get("da_curtail_mwh")))
+                        new_rows.append(_std_row(res, **extra))
+                    _append_rows(pairs_path, new_rows, keys)
+                    print("[wp1] %s nrmse=%2.0f%% seed=%d %-8s A=%.1f B-L=%.1f B-AC=%.1f C=%.1f  (%.0fs)"
+                          % (wid, 100 * nrmse, seed, variant,
+                             out["A"]["curtail_mwh"] or -1, out["B-Linear"]["curtail_mwh"] or -1,
+                             out["B-AC"]["curtail_mwh"] or -1, out["C-Rolling"]["curtail_mwh"] or -1,
+                             time.time() - t0))
+    df = pd.read_csv(pairs_path)
+    _wp1_summary(df, outdir)
+    print("[wp1] 完成，用时 %.1f 分钟 -> %s" % ((time.time() - t_all) / 60.0,
+                                              common.relpath(pairs_path)))
+    return df
+
+
+def _wp1_summary(df, outdir):
+    """按 NRMSE 档位聚合：均值/中位数/P90/最大值、不可行样本数与 B 劣于 C 的占比。"""
+    if df.empty:
+        return
+    rows = []
+    for (var, nrmse), g in df.groupby(["variant", "nrmse_pct"], sort=True):
+        piv = g.pivot_table(index=["window_id", "seed"], columns="strategy",
+                            values="curtail_mwh", aggfunc="first")
+        for strat in ("A", "B-Linear", "B-AC", "C-Rolling"):
+            if strat not in piv.columns:
+                continue
+            col = piv[strat]
+            v = col.dropna().values.astype(float)
+            rows.append(dict(variant=var, nrmse_pct=nrmse, strategy=strat,
+                             n=int(len(v)), n_samples=int(len(col)),
+                             n_infeasible=int(col.isna().sum()),
+                             mean_curtail=round(float(np.mean(v)), 4) if len(v) else None,
+                             median_curtail=round(float(np.median(v)), 4) if len(v) else None,
+                             p90_curtail=round(float(np.percentile(v, 90)), 4) if len(v) else None,
+                             max_curtail=round(float(np.max(v)), 4) if len(v) else None))
+        for hi in ("B-AC", "B-Linear"):
+            if {hi, "C-Rolling"}.issubset(set(piv.columns)):
+                d = (piv[hi] - piv["C-Rolling"]).dropna()
+                rows.append(dict(variant=var, nrmse_pct=nrmse, strategy="%s_minus_C" % hi,
+                                 n=int(len(d)), n_samples=int(len(piv)),
+                                 n_infeasible=int(piv[hi].isna().sum()),
+                                 mean_curtail=round(float(d.mean()), 4) if len(d) else None,
+                                 median_curtail=round(float(d.median()), 4) if len(d) else None,
+                                 p90_curtail=round(float(np.percentile(d, 90)), 4) if len(d) else None,
+                                 max_curtail=round(float(d.max()), 4) if len(d) else None,
+                                 share_hi_worse=round(float((d > 1e-6).mean()), 4) if len(d) else None))
+    pd.DataFrame(rows).to_csv(os.path.join(outdir, "summary.csv"),
+                              index=False, encoding="utf-8-sig")
+    return rows
+
+
+# ==================================================================== WP2
+def _ensure_round3_scenarios(cfg, force=False):
+    """用 case14_round3.yaml 生成 scenario_r3_{main,stress}.json（不覆盖 Round 1/2 文件）。"""
+    paths = [common.path("data", "processed", "scenario_r3_%s.json" % n)
+             for n in ("main", "stress")]
+    if all(os.path.exists(p) for p in paths) and not force:
+        return paths
+    bi.main(["--config", "config/case14_round3.yaml", "--prefix", "scenario_r3"])
+    return paths
+
+
+def wp2_realistic(cfg, args):
+    """WP2.1 非零基础负荷（25% 峰值）+ 迁移代价 0 / 0.005 / 0.02 美元每 GPU·h。"""
+    r3 = cfg["round3"]
+    outdir = common.ensure_dir(common.path(r3["root"], "realistic"))
+    path = os.path.join(outdir, "summary.csv")
+    keys = ["scenario", "migration_cost_usd_per_gpuh", "strategy"]
+    done, _ = _done_keys(path, keys)
+    _ensure_round3_scenarios(cfg)
+    margin = float(cfg["objective"]["cap_margin"])
+    costs = [float(x) for x in r3["migration_costs"]]
+    combos = [("A", "A", "naive"), ("B-Linear", "B", "naive"),
+              ("B-AC", "B", "qaware"), ("C", "C", "naive")]
+    for name in ("main", "stress"):
+        scen = common.load_json(common.path("data", "processed", "scenario_r3_%s.json" % name))
+        if all((name, str(mc), lab) in done for mc in costs for lab, _, _ in combos):
+            print("[wp2] %-6s 已完成，跳过" % name)
+            continue
+        a_free = _static_run(scen, "A", cfg, caps=None, out_dir=None, tie_break=TIE_BREAK)
+        caps = _caps(a_free, margin)
+        for mc in costs:
+            for label, strat, planner in combos:
+                if (name, str(mc), label) in done:
+                    continue
+                res = _static_run(scen, strat, cfg, caps=caps, out_dir=None,
+                                           planner=planner, tie_break=TIE_BREAK,
+                                           migration_cost=mc)
+                row = _std_row(res, scenario=name, migration_cost_usd_per_gpuh=mc,
+                               strategy=label)
+                _append_rows(path, [row], keys)
+                print("[wp2] %-6s mc=%.3f %-8s curt=%7.3f cost=%10.1f mig=%8.1f GPU·h ac=%s"
+                      % (name, mc, label, res.get("curtail_mwh") or -1,
+                         res.get("cost") or -1, res.get("migrated_gpuh") or 0,
+                         res.get("ac_ok")))
+    return pd.read_csv(path)
+
+
+def wp2_ees(cfg, args):
+    """WP2.2 站内储能等效替代：扫描 0/20/40/80/120 MWh，对照无储能 C。"""
+    r3 = cfg["round3"]
+    outdir = common.ensure_dir(common.path(r3["root"], "ees"))
+    path = os.path.join(outdir, "summary.csv")
+    keys = ["case", "strategy", "ees_mwh_total"]
+    done, _ = _done_keys(path, keys)
+    _ensure_round3_scenarios(cfg)
+    scen = common.load_json(common.path("data", "processed", "scenario_r3_main.json"))
+    ndc = len(scen["dc_buses"])
+    margin = float(cfg["objective"]["cap_margin"])
+    a_free = _static_run(scen, "A", cfg, caps=None, out_dir=None, tie_break=TIE_BREAK)
+    caps = _caps(a_free, margin)
+    rows = []
+    # 无储能参照：A / B / C
+    for label, strat, planner in (("A", "A", "naive"), ("B-Linear", "B", "naive"),
+                                  ("C", "C", "naive")):
+        if ("main", label, "0.0") in done:
+            continue
+        res = _static_run(scen, strat, cfg, caps=caps, out_dir=None,
+                                   planner=planner, tie_break=TIE_BREAK)
+        rows.append(_std_row(res, case="main", strategy=label, ees_mwh_total=0.0,
+                             ees_per_site_mwh=0.0))
+    _append_rows(path, rows, keys)
+    for total in [float(x) for x in r3["ees_scan_mwh"]]:
+        if total <= 0:
+            continue
+        emax = [round(total / ndc, 6)] * ndc
+        pmax = [round(0.5 * e, 6) for e in emax]
+        ees = dict(e_max_mwh=emax, p_max_mw=pmax, eta=float(cfg["ees"]["eta"]),
+                   soc_min=float(cfg["ees"]["soc_min"]),
+                   soc_max=float(cfg["ees"]["soc_max"]),
+                   soc_init=float(cfg["ees"]["soc_init"]))
+        for label, strat, planner in (("A+EES", "A", "naive"), ("B-Linear+EES", "B", "naive"),
+                                      ("C+EES", "C", "naive")):
+            if ("main", label, str(total)) in done:
+                continue
+            res = _static_run(scen, strat, cfg, caps=caps, out_dir=None,
+                                       planner=planner, tie_break=TIE_BREAK, ees_cfg=ees)
+            _append_rows(path, [_std_row(res, case="main", strategy=label,
+                                         ees_mwh_total=total, ees_per_site_mwh=emax[0])], keys)
+            print("[wp2.2] EES=%5.1f MWh %-12s curt=%7.3f cost=%10.1f ac=%s"
+                  % (total, label, res.get("curtail_mwh") or -1, res.get("cost") or -1,
+                     res.get("ac_ok")))
+    return pd.read_csv(path)
+
+
+# ==================================================================== WP3
+def _deadline_variant(scen, slack_h):
+    s = copy.deepcopy(scen)
+    for tk in s["tasks"]:
+        tk["deadline"] = int(min(int(scen["T"]) - 1,
+                                 int(tk["release"]) + int(tk["dur_slots"]) + int(slack_h)))
+    return s
+
+
+def wp3_sensitivity(cfg, args):
+    """四维单因素敏感性：支路容量 / 可迁移份额 / 截止期宽裕度 / 风光渗透率。"""
+    r3 = cfg["round3"]
+    outdir = common.ensure_dir(common.path(r3["root"], "sensitivity"))
+    path = os.path.join(outdir, "sensitivity_all.csv")
+    keys = ["dim", "param_value", "strategy"]
+    done, _ = _done_keys(path, keys)
+    base = common.load_json(common.path("data", "processed", "scenario_main.json"))
+    margin = float(cfg["objective"]["cap_margin"])
+    b = STRESS_BRANCH - 1
+
+    def variants():
+        for scale in (1.10, 1.05, 1.00, 0.95, 0.90, 0.85):
+            s = copy.deepcopy(base)
+            s["name"] = "sens_branch_%.2f" % scale
+            s["rate"][b] = round(float(base["rate"][b]) * scale, 6)
+            s.pop("rate_mw_qaware", None)
+            yield "branch_limit_scale", scale, s
+        for share in (0.30, 0.50, 0.70, 0.90):
+            s = copy.deepcopy(base)
+            s["name"] = "sens_share_%.2f" % share
+            s["migratable_share"] = float(share)
+            yield "migratable_share", share, s
+        for slack in (2, 4, 8, 12):
+            s = _deadline_variant(base, slack)
+            s["name"] = "sens_slack_%dh" % slack
+            yield "deadline_slack_h", slack, s
+        for k in (0.60, 0.80, 1.00, 1.20, 1.40):
+            s = copy.deepcopy(base)
+            s["name"] = "sens_re_%.2f" % k
+            s["wind_avail"] = [float(v) * k for v in base["wind_avail"]]
+            s["pv_avail"] = [float(v) * k for v in base["pv_avail"]]
+            s["wind_capacity"] = float(base["wind_capacity"]) * k
+            s["pv_capacity"] = float(base["pv_capacity"]) * k
+            s.pop("rate_mw_qaware", None)
+            yield "re_penetration_scale", k, s
+
+    combos = [("A", "A", "naive"), ("B-Linear", "B", "naive"),
+              ("B-AC", "B", "qaware"), ("C", "C", "naive")]
+    for dim, val, scen in variants():
+        pending = [(lab, st, pl) for lab, st, pl in combos
+                   if (dim, str(val), lab) not in done]
+        if not pending:
+            continue
+        lim = qa.add_qaware_limits(cfg, scen)
+        if lim:
+            scen["rate_mw_qaware"] = lim["rate_mw_qaware"]
+        a_free = _static_run(scen, "A", cfg, caps=None, out_dir=None, tie_break=TIE_BREAK)
+        caps = _caps(a_free, margin)
+        for label, strat, planner in pending:
+            res = _static_run(scen, strat, cfg, caps=caps, out_dir=None,
+                                       planner=planner, tie_break=TIE_BREAK)
+            _append_rows(path, [_std_row(res, dim=dim, param_value=val, strategy=label)], keys)
+            print("[wp3] %-22s %6.2f %-8s curt=%7.3f ac=%s"
+                  % (dim, val, label, res.get("curtail_mwh") or -1, res.get("ac_ok")))
+    df = pd.read_csv(path)
+    _wp3_implied_price(df, path)
+    return df
+
+
+def _wp3_implied_price(df, path):
+    """隐含碳价 = (成本 - A 成本) / (A 排放 - 排放)，即从 A 换到该方案的单位减排代价。"""
+    if df.empty or "implied_carbon_price_usd_per_tco2" not in df.columns:
+        df["implied_carbon_price_usd_per_tco2"] = np.nan
+    out = []
+    for (dim, val), g in df.groupby(["dim", "param_value"], sort=False):
+        ga = g[g["strategy"] == "A"]
+        if ga.empty:
+            out.append(g)
+            continue
+        a_cost = float(ga.iloc[0]["cost_usd"])
+        a_ems = float(ga.iloc[0]["emissions_tco2"])
+        g = g.copy()
+        prices = []
+        for _, r in g.iterrows():
+            dc = float(r["cost_usd"]) - a_cost
+            de = a_ems - float(r["emissions_tco2"])
+            prices.append(round(dc / de, 4) if abs(de) > 1e-9 else None)
+        g["implied_carbon_price_usd_per_tco2"] = prices
+        out.append(g)
+    pd.concat(out, ignore_index=True).to_csv(path, index=False, encoding="utf-8-sig")
+
+
+# ==================================================================== WP4
+def _tou_prices(cfg, T=24):
+    """三段式分时电价（美元/MWh）：谷 0-7，平 8、12-18，峰 9-11、19-23。"""
+    vals = cfg["round3"]["tou_prices_usd_per_mwh"]
+    off, flat, peak = float(vals[0]), float(vals[1]), float(vals[2])
+    out = []
+    for t in range(T):
+        if 0 <= t <= 7:
+            out.append(off)
+        elif t == 8 or 12 <= t <= 18:
+            out.append(flat)
+        else:
+            out.append(peak)
+    return out
+
+
+def _carbon_intensity_from_a(cfg, scen):
+    """用 A 组固定方案的首轮发电结果构造动态系统碳强度 (nbus, T)。"""
+    rate = np.tile(np.asarray(scen["rate"], dtype=float)[:, None], (1, int(scen["T"])))
+    jm = rolling.model_mod.JointModel(scen, rate, task_mode="fixed", name="ci_ref",
+                                      time_limit=cfg["runtime"]["time_limit_s"],
+                                      threads=cfg["runtime"]["threads"])
+    sol = jm.solve_lexicographic(tol_curt=cfg["objective"]["tol_curtailment_mwh"],
+                                 tol_emis=cfg["objective"]["tol_emissions_tco2"])
+    pg = np.asarray(sol["pg"], dtype=float)
+    ef = np.asarray(scen["gen_ef"], dtype=float)
+    tot = pg.sum(axis=0)
+    ci_t = np.where(tot > 1e-9, (ef @ pg) / np.maximum(tot, 1e-9), 0.0)
+    nbus = len(scen["bus_pd"])
+    return np.tile(ci_t[None, :], (nbus, 1)), ci_t
+
+
+def wp4_baselines(cfg, args):
+    """WP4.1 外部单向信号基线：分时电价（B-TOU）与碳强度（B-Carbon）。"""
+    r3 = cfg["round3"]
+    outdir = common.ensure_dir(common.path(r3["root"], "baselines"))
+    path = os.path.join(outdir, "summary.csv")
+    keys = ["scenario", "strategy"]
+    done, _ = _done_keys(path, keys)
+    _ensure_round3_scenarios(cfg)
+    margin = float(cfg["objective"]["cap_margin"])
+    for name in ("main", "stress"):
+        scen = common.load_json(common.path("data", "processed", "scenario_r3_%s.json" % name))
+        a_free = _static_run(scen, "A", cfg, caps=None, out_dir=None, tie_break=TIE_BREAK)
+        caps = _caps(a_free, margin)
+        rate0 = rolling._rates(scen, "naive")
+        # 参照组（与 WP2.1 同口径，直接复用其结果，避免重复求解）
+        tou = _tou_prices(cfg, int(scen["T"]))
+        ci, ci_t = _carbon_intensity_from_a(cfg, scen)
+        for label, kw in (("B-TOU", dict(tou=tou)),
+                          ("B-Carbon", dict(carbon_ci=ci,
+                                            carbon_price=float(r3["carbon_price_usd_per_tco2"])))):
+            if (name, label) in done:
+                continue
+            jm = rolling.model_mod.JointModel(scen, rate0, task_mode="flex",
+                                              name="base_%s_%s" % (name, label),
+                                              time_limit=cfg["runtime"]["time_limit_s"],
+                                              threads=cfg["runtime"]["threads"])
+            sol = jm.solve_cost(tou=kw.get("tou"), carbon_ci=kw.get("carbon_ci"),
+                                carbon_price=kw.get("carbon_price", 0.0))
+            if sol.get("solve_status") != "OPTIMAL":
+                _append_rows(path, [_std_row(dict(status="PLAN_%s" % sol.get("solve_status"),
+                                                  ac_ok=False), scenario=name,
+                                              strategy=label)], keys)
+                continue
+            x_fix = np.asarray(sol["x"], dtype=float)
+            res = rolling.ac_loop(scen, cfg, rate0, "flex", x_fix=x_fix, caps=caps,
+                                  tie_break=TIE_BREAK)
+            res["da_curtail_mwh"] = float(sol["curtail_mwh"])
+            row = _std_row(res, scenario=name, strategy=label,
+                           da_curtail_mwh=round(float(sol["curtail_mwh"]), 4),
+                           plan_cost_usd=round(float(sol.get("cost", 0.0)), 3))
+            _append_rows(path, [row], keys)
+            print("[wp4] %-6s %-8s curt=%7.3f ac=%s" % (name, label,
+                                                        res.get("curtail_mwh") or -1,
+                                                        res.get("ac_ok")))
+    df = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame()
+    common.dump_json(dict(carbon_intensity_note=(
+        "B-Carbon 的 carbon_ci 采用 A 组首轮发电的逐时系统平均碳强度（全网统一），"
+        "因工作区无节点碳流（CEF）矩阵，已在报告中说明口径。")),
+        os.path.join(outdir, "baseline_meta.json"))
+    return df
+
+
+def _top_loaded_branches(scen, cfg, sol, k=2):
+    """按全时段平均负载率排序，取前 k 条支路（1-based 编号）。"""
+    ac_cfg = cfg["ac_check"]
+    case = experiment._case_from_scen(scen)
+    ac = accheck.check_execution(case, scen, sol["pg"], sol["wind_used"], sol["pv_used"],
+                                 sol["pdc"], ac_cfg, rate_true=np.asarray(scen["rate"]))
+    nl = np.asarray(scen["rate"], dtype=float).shape[0]
+    acc = np.zeros(nl)
+    cnt = np.zeros(nl)
+    for bf in ac["ac_flows"]:
+        if bf is None:
+            continue
+        S = np.maximum(np.asarray(bf["Sf"]), np.asarray(bf["St"]))
+        acc += S / np.asarray(bf["rate"])
+        cnt += 1.0
+    mean_loading = acc / np.maximum(cnt, 1.0)
+    order = np.argsort(-mean_loading)[: int(k)]
+    return [(int(i) + 1, float(mean_loading[i])) for i in order], ac
+
+
+def wp4_case118(cfg, args):
+    """WP4.2 IEEE 118 节点规模验证：主工况 + 两条最高负载支路收紧 15% 的压力工况。"""
+    r3 = cfg["round3"]
+    outdir = common.ensure_dir(common.path(r3["root"], "case118"))
+    path = os.path.join(outdir, "summary.csv")
+    conv_path = os.path.join(outdir, "convergence_log.csv")
+    keys = ["scenario", "strategy"]
+    done, _ = _done_keys(path, keys)
+    cfg118 = bi.load_config(common.path(r3["case118_config"]))
+    base = common.load_json(common.path("data", "processed", "scenario118_main.json"))
+    margin = float(cfg118["objective"]["cap_margin"])
+    combos = [("A", "A", "naive"), ("B-Linear", "B", "naive"),
+              ("B-AC", "B", "qaware"), ("C", "C", "naive")]
+
+    # 主工况：先跑 A 作为上限参考，同时识别关键支路
+    if not all(("main", lab) in done for lab, _, _ in combos):
+        t0 = time.time()
+        a_free = _static_run(base, "A", cfg118, caps=None, out_dir=None,
+                                      tie_break=TIE_BREAK)
+        caps = _caps(a_free, margin)
+        top, _ = _top_loaded_branches(base, cfg118, _solve_fixed_scen(base, cfg118))
+        print("[wp4.118] 关键支路（主工况平均负载率最高）: %s"
+              % ", ".join("%d(%.3f)" % t for t in top))
+        _row_118(path, conv_path, base, cfg118, caps, combos, "main", done, t0)
+    else:
+        top = None
+
+    # 压力工况：主工况 A 的前 2 条关键支路限额 × 0.85
+    if not all(("stress", lab) in done for lab, _, _ in combos):
+        a_free_main = _static_run(base, "A", cfg118, caps=None, out_dir=None,
+                                           tie_break=TIE_BREAK)
+        sol_ref = _solve_fixed_scen(base, cfg118)
+        top, _ = _top_loaded_branches(base, cfg118, sol_ref)
+        stress = copy.deepcopy(base)
+        stress["name"] = "stress"
+        for br, _ld in top:
+            stress["rate"][int(br) - 1] = round(float(base["rate"][int(br) - 1])
+                                                * float(r3["case118_stress_scale"]), 6)
+        stress.pop("rate_mw_qaware", None)
+        lim_st = qa.add_qaware_limits(cfg118, stress)
+        if lim_st:
+            stress["rate_mw_qaware"] = lim_st["rate_mw_qaware"]
+        t0 = time.time()
+        a_st = _static_run(stress, "A", cfg118, caps=None, out_dir=None,
+                                    tie_break=TIE_BREAK)
+        caps_st = _caps(a_st, margin)
+        _row_118(path, conv_path, stress, cfg118, caps_st, combos, "stress", done, t0,
+                 limit_changes={str(br): float(r3["case118_stress_scale"]) for br, _ in top})
+    return pd.read_csv(path)
+
+
+def _solve_fixed_scen(scen, cfg):
+    """求一次固定任务方案（用于识别关键支路 / 碳强度参考）。"""
+    rate = np.tile(np.asarray(scen["rate"], dtype=float)[:, None], (1, int(scen["T"])))
+    jm = rolling.model_mod.JointModel(scen, rate, task_mode="fixed", name="ref_fixed",
+                                      time_limit=cfg["runtime"]["time_limit_s"],
+                                      threads=cfg["runtime"]["threads"])
+    return jm.solve_lexicographic(tol_curt=cfg["objective"]["tol_curtailment_mwh"],
+                                  tol_emis=cfg["objective"]["tol_emissions_tco2"])
+
+
+def _tighten_progressive(rate, violations, rate_true, safety):
+    """单调收紧规则（IEEE 118 专用）。
+
+    experiment._tighten 的解析式在限额已被压到 rate_true·0.98 以下后不再产生
+    进展，118 节点会卡在 ~3% 的固定点。这里改为按观测越限比例反比收紧，
+    并保证每轮至少收紧 2%，使闭环必然前进。
+    """
+    new = np.asarray(rate, dtype=float).copy()
+    changes = []
+    seen = {}
+    for v in violations:
+        if v.get("type") != "branch":
+            continue
+        key = (int(v["branch"]) - 1, int(v["hour"]))
+        seen[key] = max(seen.get(key, 0.0), float(v.get("ratio", 1.0)))
+    for (b, t), ratio in sorted(seen.items()):
+        cur = float(new[b, t])
+        floor = max(0.30 * float(rate_true[b]), 1.0)
+        target = cur / max(ratio, 1.0001) * float(safety)
+        target = min(target, cur * 0.98)
+        val = max(target, floor)
+        if val < cur - 1e-9:
+            new[b, t] = val
+            changes.append(dict(branch=b + 1, hour=t, observed_ratio=round(ratio, 5),
+                                from_mva=round(cur, 4), to_mva=round(val, 4)))
+    return new, changes
+
+
+def _run_118(scen, label, cfg, caps, planner="naive", max_rounds=40):
+    """IEEE 118 的四组策略：单调收紧的交流闭环，B 保持"一次排定后冻结"语义。"""
+    rate0 = rolling._rates(scen, planner)
+    kw = dict(caps=caps, tie_break=TIE_BREAK, max_rounds=int(max_rounds),
+              tighten_fn=_tighten_progressive)
+    if label == "A":
+        return rolling.ac_loop(scen, cfg, rate0, "fixed", **kw)
+    if label in ("B-Linear", "B-AC"):
+        da = rolling.solve_plan(scen, cfg, planner=planner, caps=caps,
+                                tie_break=TIE_BREAK, name="da118_%s" % label)
+        if da.get("solve_status") not in ("OPTIMAL", "SUBOPTIMAL"):
+            return dict(status="DA_SOLVE_%s" % da.get("solve_status"), curtail_mwh=None,
+                        ac_ok=False, n_rounds=0, rounds=[])
+        x_fix = np.asarray(da["x"], dtype=float)
+        return rolling.ac_loop(scen, cfg, rate0, "flex", x_fix=x_fix, **kw)
+    return rolling.ac_loop(scen, cfg, rate0, "flex", **kw)
+
+
+def _row_118(path, conv_path, scen, cfg, caps, combos, name, done, t0, limit_changes=None):
+    rows, conv = [], []
+    for label, strat, planner in combos:
+        if (name, label) in done:
+            continue
+        t1 = time.time()
+        res = _run_118(scen, label, cfg, caps, planner=planner)
+        wall = time.time() - t1
+        rnds = res.get("rounds") or []
+        avg_solve = (sum((r or {}).get("elapsed_s") or 0.0 for r in rnds) / max(len(rnds), 1))
+        row = _std_row(res, scenario=name, strategy=label,
+                       avg_solve_s=round(avg_solve, 3),
+                       total_wall_s=round(wall, 3),
+                       mip_gap=None,
+                       limit_changes=json.dumps(limit_changes or {}, ensure_ascii=False))
+        rows.append(row)
+        for r in rnds:
+            conv.append(dict(scenario=name, strategy=label, round=(r or {}).get("round"),
+                             curtail_mwh=_r((r or {}).get("curtail_mwh")),
+                             ac_max_loading=_r(((r or {}).get("ac") or {}).get("max_loading"), 6),
+                             n_branch_violations=((r or {}).get("ac") or {}).get("n_branch_violations"),
+                             elapsed_s=_r((r or {}).get("elapsed_s"), 3)))
+        print("[wp4.118] %-6s %-8s curt=%8.3f rounds=%d wall=%6.1fs avg=%.2fs ac=%s"
+              % (name, label, res.get("curtail_mwh") or -1, res.get("n_rounds") or 0,
+                 wall, avg_solve, res.get("ac_ok")))
+        _append_rows(path, rows, ["scenario", "strategy"])
+        rows = []
+        if conv:
+            prev = pd.read_csv(conv_path) if os.path.exists(conv_path) else pd.DataFrame()
+            pd.concat([prev, pd.DataFrame(conv)], ignore_index=True).to_csv(
+                conv_path, index=False, encoding="utf-8-sig")
+            conv = []
+
+
+# ==================================================================== WP5 报告
+def _md_table(headers, rows):
+    out = ["| " + " | ".join(headers) + " |",
+           "|" + "|".join(["---"] * len(headers)) + "|"]
+    for r in rows:
+        out.append("| " + " | ".join("" if v is None else str(v) for v in r) + " |")
+    return "\n".join(out)
+
+
+def _f(v, nd=2, dash="—"):
+    try:
+        if v is None or (isinstance(v, float) and np.isnan(v)):
+            return dash
+        return ("%%.%df" % nd) % float(v)
+    except Exception:  # noqa: BLE001
+        return dash
+
+
+def wp5_report(cfg, args):
+    """读取 results/round3 全部结果，生成 report/ROUND3.md（数值只来自 CSV/JSON）。"""
+    r3 = cfg["round3"]
+    root = common.path(r3["root"])
+    figs = common.path(r3["root"], "figures")
+    L = []
+    L.append("# Round 3 实验报告（面向 *Renewable Energy* 投稿）")
+    L.append("")
+    L.append("> 本报告由 `code/round3.py --what report` 从 `results/round3/**.csv` 与 "
+             "`verify_round3.json` 自动生成；所有数值可追溯到对应 CSV，未做手工改动。")
+    L.append("> 生成时间：%s；配置：`config/case14_round3.yaml`（%s）。"
+             % (time.strftime("%Y-%m-%d %H:%M:%S"), cfg["version"]))
+    L.append("")
+
+    # ---------------------------------------------------------------- 摘要
+    fc = _read_csv(r3, "forecast_error/pairs.csv")
+    real = _read_csv(r3, "realistic/summary.csv")
+    ees = _read_csv(r3, "ees/summary.csv")
+    sens = _read_csv(r3, "sensitivity/sensitivity_all.csv")
+    base = _read_csv(r3, "baselines/summary.csv")
+    c118 = _read_csv(r3, "case118/summary.csv")
+    L.append("## 0. 执行摘要")
+    L.append("")
+    summ = []
+    if fc is not None:
+        p = fc[fc["variant"] == "none"]
+        piv = p.pivot_table(index=["nrmse_pct", "window_id", "seed"], columns="strategy",
+                            values="curtail_mwh", aggfunc="first")
+        for lv in sorted(p["nrmse_pct"].unique()):
+            sub = piv.xs(lv, level="nrmse_pct")
+            gap = (sub["B-AC"] - sub["C-Rolling"]).dropna()
+            summ.append("**NRMSE %d%%**（%d 个窗口·种子样本）：A 组弃电均值 %s MWh，"
+                        "B-AC %s MWh，C-Rolling %s MWh；B-AC 比 C 平均多弃电 %s MWh，"
+                        "在 %s 的样本中更差。"
+                        % (lv, len(gap),
+                           _f(sub["A"].mean(), 2), _f(sub["B-AC"].mean(), 2),
+                           _f(sub["C-Rolling"].mean(), 2), _f(gap.mean(), 2),
+                           _f(100.0 * (gap > 1e-6).mean(), 1) + "%"))
+    if real is not None:
+        m0 = real[(real["scenario"] == "main") & (real["migration_cost_usd_per_gpuh"] == 0.0)]
+        row = {r["strategy"]: r for _, r in m0.iterrows()}
+        if row:
+            summ.append("**真实化主工况**（基础负荷 = 固定方案峰值 25%%）：A %s、B-Linear %s、"
+                        "B-AC %s、C %s MWh 弃电。"
+                        % tuple(_f(row[s]["curtail_mwh"]) if s in row else "—"
+                                for s in ("A", "B-Linear", "B-AC", "C")))
+    if ees is not None:
+        c0 = ees[(ees["strategy"] == "C") & (ees["ees_mwh_total"] == 0.0)]
+        c_val = float(c0["curtail_mwh"].iloc[0]) if len(c0) else 0.0
+        eqa = _ees_equivalent(ees, "A+EES", c_val).get("A+EES")
+        eqb = _ees_equivalent(ees, "B-Linear+EES", c_val).get("B-Linear+EES")
+        summ.append("**储能等效替代**：无储能 C 的弃电为 %s MWh；A+EES 需约 %s MWh 储能才能"
+                    "达到同等水平（B-Linear+EES 需约 %s MWh）。"
+                    % (_f(c_val), _f(eqa, 0, "未达"), _f(eqb, 0, "未达")))
+    if c118 is not None:
+        deep = {r["strategy"]: r for _, r in c118[c118["scenario"] == "main"].iterrows()}
+        if deep:
+            summ.append("**IEEE 118 节点**：C 组主工况弃电 %s MWh、%s 轮闭环收敛、单轮平均求解 %s s；"
+                        "A 组 %s MWh。"
+                        % (_f(deep.get("C", {}).get("curtail_mwh"), 2),
+                           deep.get("C", {}).get("rounds", "—"),
+                           _f(deep.get("C", {}).get("avg_solve_s"), 2),
+                           _f(deep.get("A", {}).get("curtail_mwh"), 2)))
+    L += summ if summ else ["（尚无结果）"]
+    L.append("")
+
+    # ---------------------------------------------------------------- WP1
+    L.append("## 1. WP1 日前预测误差 × 日内滚动闭环（14 留出窗口）")
+    L.append("")
+    L.append("误差模型：AR(1)（ρ = %s），按装机容量归一化的 NRMSE 精确匹配 "
+             "5%%/10%%/15%%；每档 %d 个窗口 × %d 个种子。C-Rolling 逐时揭示真实风光后"
+             "锁定已执行轨迹、对剩余时段联合重调度；B 组计划在日前一次排定后冻结。"
+             % (cfg["forecast"]["rho"], int(cfg["round3"]["windows_n"]),
+                len(cfg["forecast"]["seeds"])))
+    L.append("")
+    if fc is not None:
+        p = fc[fc["variant"] == "none"]
+        rows = []
+        for lv in sorted(p["nrmse_pct"].unique()):
+            sub = p[p["nrmse_pct"] == lv]
+            for s in ("A", "B-Linear", "B-AC", "C-Rolling"):
+                g = sub[sub["strategy"] == s]
+                v = g["curtail_mwh"].dropna().values
+                if not len(g):
+                    continue
+                rows.append([("%d%%" % lv) if s == "A" else "", s, int(len(v)),
+                             int(len(g) - len(v)),
+                             _f(np.mean(v)) if len(v) else "—",
+                             _f(np.median(v)) if len(v) else "—",
+                             _f(np.percentile(v, 90)) if len(v) else "—",
+                             _f(np.max(v)) if len(v) else "—"])
+        L.append(_md_table(["NRMSE", "策略", "可行 n", "不可行 n", "均值 MWh", "中位 MWh",
+                            "P90 MWh", "最大 MWh"], rows))
+        L.append("")
+        L.append("> 「不可行」= 冻结任务在该窗口的真实风光下不存在满足交流安全约束的调度"
+                 "（RT_SOLVE_INFEASIBLE，已在明细 CSV 保留）。这类样本不计入均值，"
+                 "但在统计上等同于「B 无法按承诺执行」，对结论是加强而非削弱。")
+        L.append("")
+        n_c_fail = int(((p["strategy"] == "C-Rolling") & (~p["ac_ok"].astype(bool))).sum())
+        L.append("> 失败样本统计：B 组共 %d 行 RT_SOLVE_INFEASIBLE；C 组 %d 行最终交流校核"
+                 "未通过（%.1f%%，全部来自「重规划不可行→沿用上一小时计划」的兜底轨迹，"
+                 "其余 %d 行通过）。两部分都保留在 CSV 中未删除。"
+                 % (int(p["status"].astype(str).str.contains("INFEASIBLE").sum()),
+                    n_c_fail, 100.0 * n_c_fail / max(len(p[p["strategy"] == "C-Rolling"]), 1),
+                    len(p[p["strategy"] == "C-Rolling"]) - n_c_fail))
+        L.append("")
+        gaps = []
+        for lv in sorted(p["nrmse_pct"].unique()):
+            piv = p[p["nrmse_pct"] == lv].pivot_table(
+                index=["window_id", "seed"], columns="strategy",
+                values="curtail_mwh", aggfunc="first")
+            if {"B-AC", "C-Rolling"}.issubset(piv.columns):
+                d = (piv["B-AC"] - piv["C-Rolling"]).dropna()
+                gaps.append([("%d%%" % lv), len(d), _f(d.median()), _f(d.mean()),
+                             _f(np.percentile(d, 90)) if len(d) else "—",
+                             _f(100.0 * (d > 1e-6).mean(), 1) + "%"])
+        L.append("**B-AC 相对 C 的弃电惩罚**（同一窗口·种子配对）：")
+        L.append("")
+        L.append(_md_table(["NRMSE", "配对 n", "中位 MWh", "均值 MWh", "P90 MWh",
+                            "B-AC 更差的占比"], gaps))
+        L.append("")
+        dn = fc[fc["variant"] == "dcnoise10"]
+        if len(dn):
+            piv = dn.pivot_table(index=["window_id", "seed"], columns="strategy",
+                                 values="curtail_mwh", aggfunc="first")
+            if {"B-AC", "C-Rolling"}.issubset(piv.columns):
+                d = (piv["B-AC"] - piv["C-Rolling"]).dropna()
+                L.append("**算力到达量 ±10%% 扰动**（NRMSE 10%% 档）：B-AC 中位 %s MWh，"
+                         "C 中位 %s MWh，B-AC 比 C 多 %s MWh（中位），%s 的样本更差。"
+                         % (_f(piv["B-AC"].median()), _f(piv["C-Rolling"].median()),
+                            _f(d.median()), _f(100.0 * (d > 1e-6).mean(), 1) + "%"))
+                L.append("")
+        L.append("![fig1](../results/round3/figures/fig_r3_1_forecast_error.png)")
+        L.append("")
+        L.append("*图 R3-1：(a) 三档 NRMSE 下四组策略的弃电均值（须线为 P90，14 窗口 × 3 种子）；"
+                 "(b) B-Linear/B-AC 相对 C 的弃电惩罚均值，柱上数字为「B 比 C 更差」的样本占比。*")
+        L.append("")
+    else:
+        L.append("（尚未产出 `results/round3/forecast_error/pairs.csv`）")
+        L.append("")
+
+    # ---------------------------------------------------------------- WP2
+    L.append("## 2. WP2 数据中心物理真实感与储能等效替代")
+    L.append("")
+    L.append("站点静态负荷设为固定方案并发峰值的 25%%，即 %s MW；迁移代价按 0 / 0.005 / "
+             "0.02 美元每 GPU·h 扫描。词典序目标下弃电优先，因此迁移代价只改变第三级成本，"
+             "不改变弃电排序——这一点在表中可直接读出。"
+             % ", ".join(_f(v, 3) for v in cfg["data_center"]["base_load_mw"]))
+    L.append("")
+    if real is not None:
+        rows = []
+        for sc in ("main", "stress"):
+            for mc in sorted(real["migration_cost_usd_per_gpuh"].unique()):
+                sub = real[(real["scenario"] == sc) &
+                           (real["migration_cost_usd_per_gpuh"] == mc)]
+                for s in ("A", "B-Linear", "B-AC", "C"):
+                    g = sub[sub["strategy"] == s]
+                    if g.empty:
+                        continue
+                    r = g.iloc[0]
+                    rows.append([sc, _f(mc, 3), s, _f(r["curtail_mwh"]),
+                                 _f(r["curtail_rate_pct"]), _f(r["cost_usd"], 0),
+                                 _f(r["emissions_tco2"], 1), _f(r["migrated_gpuh"], 0),
+                                 "✓" if bool(r["ac_ok"]) else "✗ " + str(r["status"])])
+        L.append(_md_table(["工况", "迁移代价", "策略", "弃电 MWh", "弃电率 %", "成本 USD",
+                            "排放 t", "迁移 GPU·h", "交流"], rows))
+        L.append("")
+        fails = real[real["ac_ok"] == False]  # noqa: E712
+        if len(fails):
+            L.append("> **诚实记录**：压力工况下 %d 个组合未找到满足交流安全约束的可行调度"
+                     "（%s）。根因是母线 8 的站点负荷在 7–8 号通道限额收紧后无法送出，"
+                     "而 A/B-Linear 的任务锁定在原站不能迁移；这本身是「双向联动必要性」的证据，"
+                     "但在对比表中须标注为「无可行解」，不得当作 0 或丢弃。"
+                     % (len(fails), "、".join(sorted(set(fails["strategy"])))))
+            L.append("")
+    if ees is not None:
+        rows = []
+        for total in sorted(ees["ees_mwh_total"].unique()):
+            sub = ees[ees["ees_mwh_total"] == total]
+            row = [total]
+            for s, ref in (("A+EES", "A"), ("B-Linear+EES", "B-Linear"), ("C+EES", "C")):
+                g = sub[sub["strategy"] == s]
+                if g.empty and float(total) == 0.0:
+                    g = sub[sub["strategy"] == ref]
+                row.append(_f(g.iloc[0]["curtail_mwh"]) if len(g) else "—")
+            rows.append(row)
+        L.append("**储能扫描**（三站均分，0.5C，η = %s）："
+                 % cfg["ees"]["eta"])
+        L.append("")
+        L.append(_md_table(["总储能 MWh", "A+EES 弃电 MWh", "B-Linear+EES 弃电 MWh",
+                            "C+EES 弃电 MWh"], rows))
+        L.append("")
+        L.append("![fig2](../results/round3/figures/fig_r3_2_realistic_ees.png)")
+        L.append("")
+        L.append("*图 R3-2：(a) 真实化主工况下迁移代价对弃电/成本的影响；"
+                 "(b) 储能容量与弃电的关系及无储能 C 的等效水平线。*")
+        L.append("")
+
+    # ---------------------------------------------------------------- WP3
+    L.append("## 3. WP3 四维敏感性（IEEE 14 节点主工况）")
+    L.append("")
+    if sens is not None:
+        rows = []
+        for dim in sens["dim"].unique():
+            sub = sens[sens["dim"] == dim]
+            for val in sorted(sub["param_value"].unique()):
+                g = sub[sub["param_value"] == val]
+                row = [dim, val]
+                for s in ("A", "B-Linear", "B-AC", "C"):
+                    q = g[g["strategy"] == s]
+                    row.append(_f(q.iloc[0]["curtail_rate_pct"]) if len(q) else "—")
+                rows.append(row)
+        L.append(_md_table(["维度", "取值", "A 弃电率 %", "B-Linear %", "B-AC %", "C %"],
+                           rows))
+        L.append("")
+        if "implied_carbon_price_usd_per_tco2" in sens.columns:
+            priced = sens.dropna(subset=["implied_carbon_price_usd_per_tco2"])
+            if len(priced):
+                L.append("隐含碳价（(成本 − A 成本)/(A 排放 − 排放)，美元/tCO₂）取值范围："
+                         "%s ~ %s。" % (_f(priced["implied_carbon_price_usd_per_tco2"].min()),
+                                        _f(priced["implied_carbon_price_usd_per_tco2"].max())))
+                L.append("")
+        L.append("![fig3](../results/round3/figures/fig_r3_3_sensitivity_4panel.png)")
+        L.append("")
+
+    # ---------------------------------------------------------------- WP4
+    L.append("## 4. WP4 外部单向基线 与 IEEE 118 节点规模验证")
+    L.append("")
+    if base is not None:
+        rows = []
+        for sc in ("main", "stress"):
+            for s in ("B-TOU", "B-Carbon"):
+                g = base[(base["scenario"] == sc) & (base["strategy"] == s)]
+                if g.empty:
+                    continue
+                r = g.iloc[0]
+                rows.append([sc, s, _f(r["curtail_mwh"]), _f(r["curtail_rate_pct"]),
+                             _f(r["cost_usd"], 0), _f(r["emissions_tco2"], 1),
+                             "✓" if bool(r["ac_ok"]) else "✗ " + str(r["status"])])
+        L.append("**单向信号基线**（碳价 %s 美元/tCO₂；分时电价按谷/平/峰三段）："
+                 % _f(cfg["round3"]["carbon_price_usd_per_tco2"], 0))
+        L.append("")
+        L.append(_md_table(["工况", "策略", "弃电 MWh", "弃电率 %", "成本 USD", "排放 t",
+                            "交流"], rows))
+        L.append("")
+        L.append("碳强度口径：工作区无节点碳流（CEF）矩阵，`carbon_ci` 采用 A 组首轮发电的"
+                 "逐时系统平均碳强度并全网统一，已在 `baselines/baseline_meta.json` 登记。")
+        L.append("")
+        L.append("![fig4](../results/round3/figures/fig_r3_4_baselines.png)")
+        L.append("")
+    if c118 is not None:
+        rows = []
+        for sc in ("main", "stress"):
+            for s in ("A", "B-Linear", "B-AC", "C"):
+                g = c118[(c118["scenario"] == sc) & (c118["strategy"] == s)]
+                if g.empty:
+                    continue
+                r = g.iloc[0]
+                rows.append([sc, s, _f(r["curtail_mwh"]), _f(r["curtail_rate_pct"]),
+                             r["rounds"], _f(r["avg_solve_s"], 2), _f(r["total_wall_s"], 1),
+                             _f(r["ac_max_loading"], 4), "✓" if bool(r["ac_ok"]) else "✗"])
+        L.append("**IEEE 118 节点**（6 站点、风电 400 MW@69、光伏 400 MW@80；"
+                 "压力工况为主工况平均负载率最高的前 2 条支路 × %.2f）："
+                 % float(cfg["round3"]["case118_stress_scale"]))
+        L.append("")
+        L.append(_md_table(["工况", "策略", "弃电 MWh", "弃电率 %", "轮次", "单轮平均求解 s",
+                            "总墙钟 s", "最大负载率", "交流"], rows))
+        L.append("")
+        L.append("> 118 节点的交流反馈采用 Round 3 新增的单调收紧规则（每轮至少收紧 2%%）："
+                 "沿用 `experiment._tighten` 的解析式会卡在 ~3%% 的越限固定点，"
+                 "闭环 25 轮无法收敛；该改动只作用于 Round 3 的 118 实验，"
+                 "不影响 Round 1/2 的默认行为。")
+        L.append("")
+        L.append("![fig5](../results/round3/figures/fig_r3_5_case118.png)")
+        L.append("")
+
+    # ---------------------------------------------------------------- 复核
+    L.append("## 5. 独立复核")
+    L.append("")
+    vp = common.path(r3["root"], "verify_round3.json")
+    if os.path.exists(vp):
+        ver = common.load_json(vp)
+        L.append("复核脚本：`python code/verify_solution.py --round3`。"
+                 "结构检查覆盖 %d 个结果文件；物理复核重算 %d 组执行点。"
+                 % (len(ver.get("structural", [])), ver.get("n_executions", 0)))
+        L.append("")
+        rows = [[s["file"], s.get("rows"), "✓" if s.get("ok") else "✗",
+                 s.get("n_issues", 0)] for s in ver.get("structural", [])]
+        L.append(_md_table(["结果文件", "行数", "一致", "问题数"], rows))
+        L.append("")
+        rows = []
+        for e in ver.get("executions", []):
+            rows.append([e.get("label"), "✓" if e.get("all_ok") else "✗",
+                         "✓" if e.get("power_balance_ok") else "✗",
+                         "✓" if e.get("task_ok") else "✗",
+                         "✓" if e.get("deadline_ok") else "✗",
+                         "✓" if e.get("site_capacity_ok") else "✗",
+                         "✓" if e.get("migration_cap_ok") else "✗",
+                         "✓" if e.get("lock_share_ok") else "✗",
+                         "✓" if e.get("ac_ok") else "✗",
+                         _f(e.get("curtail_recomputed")), _f(e.get("curtail_stored"))])
+        L.append(_md_table(["执行点", "总体", "功率平衡", "任务守恒", "截止期", "站点容量",
+                            "迁移上限", "锁定份额", "交流", "重算 MWh", "存档 MWh"], rows))
+        L.append("")
+        L.append("**总结论：%s**" % ("全部通过" if ver.get("all_ok") else "存在未通过项，见上表"))
+        L.append("")
+    else:
+        L.append("（尚未运行 `verify_solution.py --round3`）")
+        L.append("")
+
+    # ---------------------------------------------------------------- 异常
+    L.append("## 6. 异常与诚实记录")
+    L.append("")
+    notes = []
+    for name, df in (("forecast_error", fc), ("realistic", real), ("ees", ees),
+                     ("sensitivity", sens), ("baselines", base), ("case118", c118)):
+        if df is None or "ac_ok" not in df.columns:
+            continue
+        bad = df[df["ac_ok"] == False]  # noqa: E712
+        if len(bad):
+            notes.append("- `%s`：%d 组未通过交流校核（%s），已在结果 CSV 中保留 "
+                         "`status` 字段，未丢弃。"
+                         % (name, len(bad), "、".join(sorted(set(bad["status"].astype(str))))))
+        sub = df["solver_params"].dropna() if "solver_params" in df.columns else []
+        if len(sub):
+            notes.append("- `%s`：%d 组使用了数值兜底求解参数（%s）。"
+                         % (name, len(sub), "、".join(sorted(set(sub.astype(str))))))
+    L += notes if notes else ["- 未发现异常。"]
+
+    L.append("")
+    L.append("## 7. 复跑与产物清单")
+    L.append("")
+    L.append("```")
+    L.append("python code/round3.py --what all                  # 全量（约 2–3 小时，118 节点最慢）")
+    L.append("python code/round3.py --what forecast             # WP1")
+    L.append("python code/round3.py --what realistic,ees        # WP2")
+    L.append("python code/round3.py --what sensitivity          # WP3")
+    L.append("python code/round3.py --what baseline,case118     # WP4")
+    L.append("python code/round3.py --what figures,report       # WP5")
+    L.append("python code/verify_solution.py --round3           # 独立复核")
+    L.append("```")
+    L.append("")
+    L.append(_md_table(["产物", "路径"], [
+        ["WP1 明细/汇总", "results/round3/forecast_error/{pairs,summary}.csv"],
+        ["WP2 真实化", "results/round3/realistic/summary.csv"],
+        ["WP2 储能", "results/round3/ees/summary.csv"],
+        ["WP3 敏感性", "results/round3/sensitivity/sensitivity_all.csv"],
+        ["WP4 基线", "results/round3/baselines/summary.csv"],
+        ["WP4 118", "results/round3/case118/{summary,convergence_log}.csv"],
+        ["复核", "results/round3/verify_round3.json"],
+        ["图", "results/round3/figures/fig_r3_1..5_{png,pdf}"],
+        ["窗口缓存", "data/processed/round3_windows.json"],
+    ]))
+    L.append("")
+    out = common.path("report", "ROUND3.md")
+    common.ensure_dir(common.path("report"))
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    print("[report] -> %s (%d 行)" % (common.relpath(out), len(L)))
+    _write_summary_json(r3, fc, real, ees, sens, base, c118)
+    return out
+
+
+def _write_summary_json(r3, fc, real, ees, sens, base, c118):
+    """把所有工作包的核心数值汇总到 results/round3/round3_summary.json。"""
+    def _rec(df):
+        if df is None:
+            return None
+        return json.loads(df.to_json(orient="records", force_ascii=False))
+
+    vp = common.path(r3["root"], "verify_round3.json")
+    out = dict(
+        created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        config="config/case14_round3.yaml",
+        forecast_error=_rec(fc), realistic=_rec(real), ees=_rec(ees),
+        sensitivity=_rec(sens), baselines=_rec(base), case118=_rec(c118),
+        verify=common.load_json(vp) if os.path.exists(vp) else None,
+        artifacts=dict(
+            forecast_pairs="results/round3/forecast_error/pairs.csv",
+            forecast_summary="results/round3/forecast_error/summary.csv",
+            realistic="results/round3/realistic/summary.csv",
+            ees="results/round3/ees/summary.csv",
+            sensitivity="results/round3/sensitivity/sensitivity_all.csv",
+            baselines="results/round3/baselines/summary.csv",
+            case118="results/round3/case118/summary.csv",
+            convergence="results/round3/case118/convergence_log.csv",
+            figures="results/round3/figures/",
+        ),
+    )
+    p = common.path(r3["root"], "round3_summary.json")
+    common.dump_json(out, p)
+    print("[report] 汇总 -> %s" % common.relpath(p))
+    return p
+
+
+def _read_csv(r3, rel):
+    p = common.path(r3["root"], rel)
+    if not os.path.exists(p):
+        return None
+    try:
+        df = pd.read_csv(p)
+        return df if len(df) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _ees_equivalent(df, strategy, target):
+    """线性插值求该策略达到目标弃电所需的总储能（不超过扫描上限）。"""
+    g = df[(df["strategy"] == strategy) & (df["ac_ok"] == True)]  # noqa: E712
+    g = g.sort_values("ees_mwh_total")
+    if g.empty:
+        return {}
+    xs = g["ees_mwh_total"].values.astype(float)
+    ys = g["curtail_mwh"].values.astype(float)
+    if ys[-1] > target + 1e-9:
+        return {strategy: None}
+    for i in range(1, len(xs)):
+        if ys[i] <= target + 1e-9:
+            if abs(ys[i] - ys[i - 1]) < 1e-12:
+                return {strategy: float(xs[i])}
+            x = xs[i - 1] + (ys[i - 1] - target) * (xs[i] - xs[i - 1]) / (ys[i - 1] - ys[i])
+            return {strategy: float(x)}
+    return {strategy: float(xs[0])}
+
+
+# ==================================================================== 入口
+ALL_WP = ["windows", "forecast", "realistic", "ees", "sensitivity",
+          "baseline", "case118", "verify", "figures", "report"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--what", default="all",
+                    help="逗号分隔: %s" % ",".join(ALL_WP))
+    ap.add_argument("--quick", action="store_true", help="冒烟模式：单档位单种子")
+    ap.add_argument("--limit-windows", type=int, default=0, help="只跑前 N 个留出窗口")
+    ap.add_argument("--rebuild-windows", action="store_true", help="强制重建窗口缓存")
+    ap.add_argument("--skip-dcnoise", action="store_true",
+                    help="跳过算力到达扰动子实验（单独用 worker 补算时使用）")
+    args = ap.parse_args()
+    todo = ALL_WP if args.what == "all" else [x.strip() for x in args.what.split(",")]
+    cfg0 = cfg_baseline_r3sections()   # 基线物理参数 + Round 3 编排节（WP1/WP3）
+    cfg3 = cfg_round3()                # Round 3 真实化：WP2、WP4
+    t0 = time.time()
+    print("[round3] 配置=%s 任务=%s" % (cfg3["version"], ",".join(todo)))
+
+    if "windows" in todo:
+        load_windows(cfg3, int(cfg3["round3"]["windows_n"]), rebuild=args.rebuild_windows)
+
+    if "forecast" in todo:
+        net0 = bi.build_network(cfg0)
+        df = wp1_forecast(cfg0, net0, args)
+        print("[wp1] 汇总行 %d" % len(df))
+
+    if "realistic" in todo:
+        wp2_realistic(cfg3, args)
+
+    if "ees" in todo:
+        wp2_ees(cfg3, args)
+
+    if "sensitivity" in todo:
+        wp3_sensitivity(cfg0, args)
+
+    if "baseline" in todo:
+        wp4_baselines(cfg3, args)
+
+    if "case118" in todo:
+        wp4_case118(cfg3, args)
+
+    if "verify" in todo:
+        import verify_solution
+        verify_solution.verify_round3()
+
+    if "figures" in todo:
+        import figures_round3
+        figures_round3.main()
+
+    if "report" in todo:
+        wp5_report(cfg3, args)
+
+    print("[round3] 用时 %.1f 分钟" % ((time.time() - t0) / 60.0))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

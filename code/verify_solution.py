@@ -15,6 +15,7 @@ import copy
 import json
 import os
 import sys
+import time
 
 import numpy as np
 import pandas as pd
@@ -93,11 +94,248 @@ def verify_one(result_path, timeseries_path, tasks_path, scen, cfg, tol=1e-5):
     return rep
 
 
+# ============================================================ Round 3 复核
+R3_FILES = (("forecast_error", "pairs.csv"), ("realistic", "summary.csv"),
+            ("ees", "summary.csv"), ("sensitivity", "sensitivity_all.csv"),
+            ("baselines", "summary.csv"), ("case118", "summary.csv"))
+
+
+def _r3_structural(rep):
+    """行级一致性：状态、弃电非负、按期完成率、成本/排放是否随状态留空。"""
+    out = []
+    for sub, fn in R3_FILES:
+        p = common.path("results", "round3", sub, fn)
+        rel = "results/round3/%s/%s" % (sub, fn)
+        if not os.path.exists(p):
+            out.append(dict(file=rel, exists=False, rows=0, ok=False, note="missing"))
+            continue
+        df = pd.read_csv(p)
+        bad = []
+        for i, r in df.iterrows():
+            c = r.get("curtail_mwh")
+            if pd.notna(c) and float(c) < -1e-6:
+                bad.append("curtail<0@%d" % i)
+            if bool(r.get("ac_ok", False)) and pd.isna(r.get("cost_usd")):
+                bad.append("cost_missing@%d" % i)
+            tcr = r.get("task_complete_ratio")
+            if pd.notna(tcr) and float(tcr) < 1.0 - 1e-6:
+                bad.append("task_incomplete@%d" % i)
+        out.append(dict(file=rel, exists=True, rows=int(len(df)), ok=not bad,
+                        n_issues=len(bad), issues=bad[:10]))
+        print("[r3-struct] %-48s rows=%4d %s" % (rel, len(df), "OK" if not bad else
+                                                 "%d issue(s)" % len(bad)))
+    rep["structural"] = out
+    return out
+
+
+def _r3_arrays(res):
+    sol = res.get("sol")
+    if sol and "pg" in sol:
+        return {k: np.asarray(sol[k], dtype=float) for k in
+                ("pg", "wind_used", "pv_used", "pdc", "x")}
+    if "pg" in res and "x" in res:
+        return {k: np.asarray(res[k], dtype=float) for k in
+                ("pg", "wind_used", "pv_used", "pdc", "x")}
+    return None
+
+
+def _r3_physical(scen, res, cfg, label, expect=None, tol_curt=1e-3):
+    """对一个执行解做物理复核：功率平衡、任务、容量、迁移、锁定份额、储能、交流潮流。"""
+    arr = _r3_arrays(res)
+    chk = dict(label=label, status=res.get("status"), sol_available=arr is not None)
+    if arr is None:
+        chk["all_ok"] = False
+        chk["note"] = "no solution array returned"
+        return chk
+    T = int(scen["T"])
+    nt = len(scen["tasks"])
+    ndc = len(scen["dc_buses"])
+    x = arr["x"]
+    demand = np.array([t["demand"] for t in scen["tasks"]], dtype=float)
+    origin = np.array([t["origin"] for t in scen["tasks"]], dtype=int)
+
+    lhs = arr["pg"].sum(axis=0) + arr["wind_used"] + arr["pv_used"]
+    rhs = float(np.sum(scen["bus_pd"])) + arr["pdc"].sum(axis=0)
+    e = float(np.max(np.abs(lhs - rhs)))
+    chk["power_balance_max_abs"] = e
+    chk["power_balance_ok"] = bool(e < 0.05)
+
+    served = x.sum(axis=(1, 2))
+    rel = float(np.max(np.abs(served - demand) / np.maximum(demand, 1e-9)))
+    chk["task_relative_err"] = rel
+    chk["task_ok"] = bool(rel < 1e-5)
+    late = 0
+    for j, tk in enumerate(scen["tasks"]):
+        d = int(tk["deadline"])
+        if d + 1 < T and np.any(x[j][:, d + 1:] > 1e-9):
+            late += 1
+    chk["tasks_late"] = late
+    chk["deadline_ok"] = bool(late == 0)
+
+    cap = np.asarray(scen["site_capacity_gpuh"], dtype=float)
+    load = x.sum(axis=0)
+    chk["site_capacity_ok"] = bool(np.all(load <= cap[:, None] + 1e-6))
+    mig = float(scen["migration_capacity_gpuh"])
+    migrated = np.zeros(T)
+    for t in range(T):
+        migrated[t] = float(x[:, :, t].sum() - x[np.arange(nt), origin, t].sum())
+    chk["migration_cap_ok"] = bool(np.all(migrated <= mig + 1e-6))
+    alpha = 1.0 - float(scen.get("migratable_share", 0.0))
+    lock_err = max([0.0] + [alpha * demand[j] - x[j, origin[j], :].sum()
+                            for j in range(nt)])
+    chk["lock_share_err"] = float(lock_err)
+    chk["lock_share_ok"] = bool(lock_err <= 1e-6)
+
+    ees_ok = True
+    if arr.get("ees_soc_mwh") is not None or res.get("ees_soc_mwh") is not None:
+        soc = res.get("ees_soc_mwh")
+        if soc is not None:
+            soc = np.asarray(soc, dtype=float)
+            ees_ok = bool(np.all(np.abs(soc[:, 0] - soc[:, -1]) < 1e-5))
+            chk["ees_soc_ok"] = ees_ok
+    chk.setdefault("ees_soc_ok", True)
+
+    case = experiment._case_from_scen(scen)
+    ac = accheck.check_execution(case, scen, arr["pg"], arr["wind_used"], arr["pv_used"],
+                                 arr["pdc"], cfg["ac_check"],
+                                 rate_true=np.asarray(scen["rate"], dtype=float))
+    chk["ac_ok"] = bool(ac["ok"])
+    chk["ac_max_loading"] = round(float(ac["summary"]["max_loading"]), 6)
+    chk["ac_branch_violations"] = int(ac["summary"]["n_branch_violations"])
+    chk["ac_voltage_violations"] = int(ac["summary"]["n_voltage_violations"])
+    if expect is not None:
+        chk["curtail_recomputed"] = round(float(res.get("curtail_mwh") or 0.0), 4)
+        chk["curtail_stored"] = expect
+        chk["reproduction_ok"] = bool(abs((res.get("curtail_mwh") or 0.0) - expect) <= tol_curt)
+    chk["all_ok"] = bool(chk["power_balance_ok"] and chk["task_ok"] and chk["deadline_ok"]
+                         and chk["site_capacity_ok"] and chk["migration_cap_ok"]
+                         and chk["lock_share_ok"] and chk["ac_ok"] and ees_ok)
+    return chk
+
+
+def _stored_curtail(rel_path, **match):
+    p = common.path(rel_path)
+    if not os.path.exists(p):
+        return None
+    try:
+        df = pd.read_csv(p)
+    except Exception:  # noqa: BLE001  结果文件可能正被写入
+        return None
+    for k, v in match.items():
+        df = df[df[k] == v]
+    if df.empty:
+        return None
+    return float(df.iloc[0]["curtail_mwh"]) if pd.notna(df.iloc[0]["curtail_mwh"]) else None
+
+
+def verify_round3(out_path=None):
+    """Round 3 全量复核：行级一致性 + 分层复算（物理可行性独立重算）。"""
+    import rolling
+    import qaware as qa
+    import round3 as R
+    import build_inputs as bi_mod
+
+    cfg0 = R.cfg_baseline_r3sections()
+    cfg3 = R.cfg_round3()
+    rep = dict(created=time.strftime("%Y-%m-%dT%H:%M:%S%z"), mode="round3",
+               executions=[], coverage_note=(
+                   "全部结果行做一致性检查；物理复核按工作包分层抽样并全部重算"
+                   "（守恒/任务/容量/迁移/锁定/AC），不依赖求解器内部状态。"))
+    _r3_structural(rep)
+    ex = rep["executions"]
+
+    # ---------- WP1：ho_00 × NRMSE 10% × seed 42 × 四组
+    net0 = bi_mod.build_network(cfg0)
+    w0 = R.load_windows(cfg0)["windows"][0]
+    base, _, _ = R._scenario_from_window(cfg0, net0, w0["tasks"], w0["re_date"], "ho_00")
+    fc = rolling.build_forecast(base["wind_avail"], base["pv_avail"], base["wind_capacity"],
+                                base["pv_capacity"], 0.10,
+                                rho=float(cfg0["forecast"]["rho"]), seed=42)
+    scen_da = rolling.scenario_with_avail(base, fc["wind_avail"], fc["pv_avail"],
+                                          name="ho_00_da")
+    lim = qa.add_qaware_limits(cfg0, scen_da)
+    if lim:
+        scen_da["rate_mw_qaware"] = lim["rate_mw_qaware"]
+    m = float(cfg0["objective"]["cap_margin"])
+    a_da = rolling.ac_loop(scen_da, cfg0, rolling._rates(scen_da, "naive"), "fixed")
+    a_rt = rolling.ac_loop(base, cfg0, rolling._rates(base, "naive"), "fixed")
+    caps_da = dict(cost=a_da["cost"] * m, emissions=a_da["emissions_tco2"] * m)
+    caps_rt = dict(cost=a_rt["cost"] * m, emissions=a_rt["emissions_tco2"] * m)
+    out = rolling.run_sample(base, scen_da, cfg0, caps_da=caps_da, caps_rt=caps_rt)
+    for s, res in out.items():
+        exp = _stored_curtail("results/round3/forecast_error/pairs.csv", window_id="ho_00",
+                              strategy=s, seed=42, nrmse_pct=10.0, variant="none")
+        ex.append(_r3_physical(base, res, cfg0, "wp1/ho_00/10%%/seed42/%s" % s, expect=exp,
+                               tol_curt=2.0))
+        print("[r3-exec] wp1 %-10s %s ac=%s" % (s, "OK" if ex[-1].get("all_ok") else "FAIL",
+                                                ex[-1].get("ac_ok")))
+
+    # ---------- WP2：真实化主工况 mc=0 四组
+    scen2 = common.load_json(common.path("data", "processed", "scenario_r3_main.json"))
+    a2 = R._static_run(scen2, "A", cfg3, caps=None, keep_sol=True)
+    caps2 = dict(cost=a2["cost"] * float(cfg3["objective"]["cap_margin"]),
+                 emissions=a2["emissions_tco2"] * float(cfg3["objective"]["cap_margin"]))
+    for label, strat, planner in (("A", "A", "naive"), ("B-Linear", "B", "naive"),
+                                  ("B-AC", "B", "qaware"), ("C", "C", "naive")):
+        res = R._static_run(scen2, strat, cfg3, caps=caps2, planner=planner, keep_sol=True)
+        exp = _stored_curtail("results/round3/realistic/summary.csv", scenario="main",
+                              strategy=label, migration_cost_usd_per_gpuh=0.0)
+        ex.append(_r3_physical(scen2, res, cfg3, "wp2/realistic/main/mc0/%s" % label,
+                               expect=exp))
+        print("[r3-exec] wp2 %-10s %s ac=%s" % (label, "OK" if ex[-1].get("all_ok") else "FAIL",
+                                                ex[-1].get("ac_ok")))
+
+    # ---------- WP3：基线点（branch 1.00 / share 0.70 / slack 8h / RE 1.00）
+    scen3 = common.load_json(common.path("data", "processed", "scenario_main.json"))
+    a3 = R._static_run(scen3, "A", cfg3, caps=None, keep_sol=True)
+    caps3 = dict(cost=a3["cost"] * float(cfg3["objective"]["cap_margin"]),
+                 emissions=a3["emissions_tco2"] * float(cfg3["objective"]["cap_margin"]))
+    for label, strat, planner, dim, val in (("B-AC", "B", "qaware", "branch_limit_scale", 1.0),
+                                            ("C", "C", "naive", "branch_limit_scale", 1.0)):
+        res = R._static_run(scen3, strat, cfg3, caps=caps3, planner=planner, keep_sol=True)
+        exp = _stored_curtail("results/round3/sensitivity/sensitivity_all.csv",
+                              dim=dim, param_value=val, strategy=label)
+        ex.append(_r3_physical(scen3, res, cfg3, "wp3/%s/%.2f/%s" % (dim, val, label),
+                               expect=exp))
+        print("[r3-exec] wp3 %-10s %s ac=%s" % (label, "OK" if ex[-1].get("all_ok") else "FAIL",
+                                                ex[-1].get("ac_ok")))
+
+    # ---------- WP4：118 主工况 C（caps 与实验同口径，由 A 组派生）
+    cfg118 = bi_mod.load_config(common.path("config", "case118.yaml"))
+    scen118 = common.load_json(common.path("data", "processed", "scenario118_main.json"))
+    m118 = float(cfg118["objective"]["cap_margin"])
+    a118 = R._run_118(scen118, "A", cfg118, caps=None)
+    caps118 = dict(cost=a118["cost"] * m118, emissions=a118["emissions_tco2"] * m118)
+    res118 = R._run_118(scen118, "C", cfg118, caps=caps118)
+    exp118 = _stored_curtail("results/round3/case118/summary.csv", scenario="main", strategy="C")
+    ex.append(_r3_physical(scen118, res118, cfg118, "wp4/case118/main/C", expect=exp118,
+                           tol_curt=0.5))
+    print("[r3-exec] wp4.118 %-8s %s ac=%s" % ("C", "OK" if ex[-1].get("all_ok") else "FAIL",
+                                               ex[-1].get("ac_ok")))
+
+    rep["n_executions"] = len(ex)
+    rep["n_exec_ok"] = int(sum(1 for e in ex if e.get("all_ok")))
+    rep["all_ok"] = bool(all(s.get("ok") for s in rep["structural"])
+                         and rep["n_exec_ok"] == rep["n_executions"])
+    p = out_path or common.path("results", "round3", "verify_round3.json")
+    common.dump_json(rep, p)
+    print("[verify-r3] %d/%d executions all_ok; 结构检查 %d 文件; -> %s"
+          % (rep["n_exec_ok"], rep["n_executions"], len(rep["structural"]),
+             common.relpath(p)))
+    return 0 if rep["all_ok"] else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("rundir")
+    ap.add_argument("rundir", nargs="?", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--round3", action="store_true",
+                    help="复核 Round 3 全部结果（results/round3/**）")
     args = ap.parse_args()
+    if args.round3:
+        return verify_round3(args.out)
+    if not args.rundir:
+        ap.error("需要 rundir，或使用 --round3")
     rundir = args.rundir if os.path.isabs(args.rundir) else common.path(args.rundir)
     cfg = __import__("build_inputs").load_config()
     reports = []

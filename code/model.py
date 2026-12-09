@@ -27,7 +27,9 @@ def _status_name(code):
 class JointModel(object):
     def __init__(self, scen, rate, task_mode="flex", x_fix=None, name="joint",
                  time_limit=300.0, threads=8, verbose=False,
-                 cuts=None, pdc_ref=None, pdc_delta=None):
+                 cuts=None, pdc_ref=None, pdc_delta=None,
+                 migration_cost=0.0, ees_cfg=None, x_lock_mask=None,
+                 solver_params=None):
         self.scen = scen
         rate_arr = np.asarray(rate, dtype=float)
         if rate_arr.ndim == 1:
@@ -40,6 +42,16 @@ class JointModel(object):
         self.cuts = cuts or []
         self.pdc_ref = pdc_ref
         self.pdc_delta = pdc_delta
+        # Round 3 新增，默认关闭/为零，保证 Round 1/2 复跑结果零变化：
+        #   migration_cost  异站执行代价（美元 / GPU·h），进入第三级系统成本
+        #   ees_cfg         站内电储能配置（None 表示无储能）
+        #   x_lock_mask     与 x_fix 配合的"仅冻结这些元素"掩码（滚动执行用）
+        self.migration_cost = float(migration_cost or 0.0)
+        self.ees_cfg = ees_cfg
+        self.x_lock_mask = x_lock_mask
+        # 数值兜底：某些退化 LP（如大容量储能配置）默认参数会返回 SUBOPTIMAL，
+        # 这里允许调用方指定一组备用 Gurobi 参数重解。默认 None 不影响原有行为。
+        self.solver_params = solver_params
         self.T = int(scen["T"])
         self.ndc = len(scen["dc_buses"])
         self.ngen = len(scen["gen_bus"])
@@ -60,12 +72,52 @@ class JointModel(object):
         m.Params.TimeLimit = float(time_limit)
         m.Params.Threads = int(threads)
         m.Params.NumericFocus = 2
+        if self.solver_params:
+            for _k, _v in self.solver_params.items():
+                m.setParam(str(_k), _v)
         self.m = m
 
         self.pg = m.addVars(ngen, T, lb=0.0, ub=GRB.INFINITY, name="pg")
         self.wind = m.addVars(T, lb=0.0, ub=self.wind_avail.tolist(), name="wind_used")
         self.pv = m.addVars(T, lb=0.0, ub=self.pv_avail.tolist(), name="pv_used")
         self.pdc = m.addVars(ndc, T, lb=0.0, ub=GRB.INFINITY, name="p_dc")
+
+        # ---------------------------------------------------------- 站内电储能
+        # 能量状态: E_{s,t+1} = E_{s,t} + eta*P_ch*dt - P_dis*dt/eta
+        # 首末一致: E_{s,T} = E_{s,0} = soc_init * E_max
+        # 站点净用电: P_net = P_base + P_IT + P_ch - P_dis（见下方 site_power 约束）
+        self.ees = None
+        if self.ees_cfg:
+            e_cfg = self.ees_cfg
+            emax = np.asarray(e_cfg["e_max_mwh"], dtype=float)
+            pmax = np.asarray(e_cfg["p_max_mw"], dtype=float)
+            eta = float(e_cfg.get("eta", 0.95))
+            s_lo = float(e_cfg.get("soc_min", 0.2))
+            s_hi = float(e_cfg.get("soc_max", 0.9))
+            s_ini = float(e_cfg.get("soc_init", 0.5))
+            if emax.shape[0] != ndc or pmax.shape[0] != ndc:
+                raise ValueError("ees_cfg 的长度必须等于站点数 %d" % ndc)
+            if float(emax.sum()) > 1e-9:
+                self.E = m.addVars(ndc, T + 1, lb=0.0, ub=GRB.INFINITY, name="ees_E")
+                self.chg = m.addVars(ndc, T, lb=0.0, ub=GRB.INFINITY, name="ees_ch")
+                self.dis = m.addVars(ndc, T, lb=0.0, ub=GRB.INFINITY, name="ees_dis")
+                for s_ in range(ndc):
+                    for k in range(T + 1):
+                        self.E[s_, k].setAttr("LB", s_lo * float(emax[s_]))
+                        self.E[s_, k].setAttr("UB", s_hi * float(emax[s_]))
+                    for k in (0, T):
+                        self.E[s_, k].setAttr("LB", s_ini * float(emax[s_]))
+                        self.E[s_, k].setAttr("UB", s_ini * float(emax[s_]))
+                    for t in range(T):
+                        self.chg[s_, t].setAttr("UB", float(pmax[s_]))
+                        self.dis[s_, t].setAttr("UB", float(pmax[s_]))
+                        m.addConstr(
+                            self.E[s_, t + 1] == self.E[s_, t]
+                            + eta * self.chg[s_, t] * self.dt
+                            - self.dis[s_, t] * self.dt / eta,
+                            name="ees_soc[%d,%d]" % (s_, t))
+                self.ees = dict(e_max_mwh=emax.tolist(), p_max_mw=pmax.tolist(),
+                                eta=eta, soc_min=s_lo, soc_max=s_hi, soc_init=s_ini)
 
         # 机组出力上下限（平衡机预留交流网损）
         gen_pmax = np.asarray(s["gen_pmax"], dtype=float).copy()
@@ -113,7 +165,8 @@ class JointModel(object):
 
         # 冻结解（B 组反馈轮）已由构造满足下列任务侧约束；此时只保留总量守恒，
         # 避免 1e-7 量级的归一化修正触发伪不可行（详见 experiment._snap_frozen）。
-        frozen = self.x_fix is not None
+        # 滚动执行时只冻结已执行时隙（x_lock_mask），其余时隙仍受全部约束约束。
+        frozen = self.x_fix is not None and self.x_lock_mask is None
 
         # 锁定原站份额（A 组天然满足）
         if self.task_mode != "fixed" and not frozen:
@@ -123,11 +176,15 @@ class JointModel(object):
                 m.addConstr(gp.quicksum(locked_vars[j]) >= alpha * float(tk["demand"]),
                             name="task_locked[%d]" % j)
 
-        # 站点功率与算力完成量的链接
+        # 站点功率与算力完成量的链接（含可选 EES：净用电 = 基础 + IT + 充电 - 放电）
+        ees_on = self.ees is not None
         for d in range(ndc):
             for t in range(T):
-                m.addConstr(self.pdc[d, t] == self.kappa * gp.quicksum(by_slot[(d, t)]) / self.dt
-                            + float(s["dc_base_load"][d]), name="site_power[%d,%d]" % (d, t))
+                site_expr = (self.kappa * gp.quicksum(by_slot[(d, t)]) / self.dt
+                             + float(s["dc_base_load"][d]))
+                if ees_on:
+                    site_expr = site_expr + self.chg[d, t] - self.dis[d, t]
+                m.addConstr(self.pdc[d, t] == site_expr, name="site_power[%d,%d]" % (d, t))
 
         # 站点算力容量
         cap = np.asarray(s["site_capacity_gpuh"], dtype=float)
@@ -219,9 +276,13 @@ class JointModel(object):
                     m.addConstr(self.pdc[d, t] >= float(ref[d, t]) - delta,
                                 name="tr_lo[%d,%d]" % (d, t))
 
-        # 冻结任务（B 组反馈轮）：直接收紧变量上下界
+        # 冻结任务（B 组反馈轮）：直接收紧变量上下界。
+        # 给了 x_lock_mask 时只冻结掩码为真的元素（滚动执行已发生的历史时隙）。
         if self.x_fix is not None:
+            mask = self.x_lock_mask
             for (j, d, t), v in self.x.items():
+                if mask is not None and not bool(mask[j, d, t]):
+                    continue
                 val = float(self.x_fix[j, d, t])
                 v.setAttr("LB", val)
                 v.setAttr("UB", val)
@@ -250,6 +311,16 @@ class JointModel(object):
             for t in range(T):
                 self.expr_cost += a * self.pg[g, t] * self.pg[g, t] + b * self.pg[g, t] + c
                 self.expr_cost_ub += (a * float(gen_pmax[g]) + b) * self.pg[g, t] + c
+
+        # 迁移代价（Round 3 新增）：c_mig × 异站执行的 GPU·h，进入第三级系统成本。
+        # 默认 c_mig = 0 时表达式恒为 0，不改变 Round 1/2 的任何结果。
+        self.expr_migrated = gp.LinExpr()
+        if self.migration_cost:
+            for (j, d, t), v in self.x.items():
+                if d != int(self.tasks[j]["origin"]):
+                    self.expr_migrated += v * self.dt
+            self.expr_cost += self.migration_cost * self.expr_migrated
+            self.expr_cost_ub += self.migration_cost * self.expr_migrated
 
         # 第四级（并列解选择规则）：在同等弃电/排放/成本下，偏好"总发电量最少、
         # 迁移量最少"的执行计划。权重 1e-6 只用于在严格并列的最优解之间挑选，
@@ -407,6 +478,19 @@ class JointModel(object):
             gen_energy_mwh=(pg.sum(axis=1) * dt).tolist(),
         )
         out["curtail_rate"] = out["curtail_mwh"] / out["avail_mwh"] if out["avail_mwh"] > 0 else 0.0
+        # 迁移量（GPU·h）与迁移代价（Round 3；c_mig 默认 0 时恒为 0）
+        origin = np.array([int(tk["origin"]) for tk in s["tasks"]], dtype=int)
+        on_site = float(xarr[np.arange(len(origin)), origin, :].sum())
+        out["migrated_gpuh"] = float(xarr.sum() - on_site)
+        out["migration_cost_usd"] = float(out["migrated_gpuh"] * self.dt * self.migration_cost)
+        # 站内储能轨迹（仅启用时输出）
+        if self.ees is not None:
+            out["ees_soc_mwh"] = [[float(self.E[d, k].X) for k in range(T + 1)]
+                                  for d in range(ndc)]
+            out["ees_charge_mw"] = [[float(self.chg[d, t].X) for t in range(T)]
+                                    for d in range(ndc)]
+            out["ees_discharge_mw"] = [[float(self.dis[d, t].X) for t in range(T)]
+                                       for d in range(ndc)]
         # 任务完成情况（首版所有组都要求全部完成）
         demand = xarr.sum(axis=(1, 2))
         want = np.array([t["demand"] for t in s["tasks"]])
