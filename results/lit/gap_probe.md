@@ -1,0 +1,135 @@
+
+## bidirectional (count=405)
+- 2023 | 201 | PeerJ Computer Science | https://doi.org/10.7717/peerj-cs.1569 | A lightweight intrusion detection method for IoT based on deep learning and dynamic quantization
+- 2025 | 194 | Journal of Medical Internet Research | https://doi.org/10.2196/59069 | Revolutionizing Health Care: The Transformative Impact of Large Language Models in Medicine
+- 2024 | 140 | Journal of Experimental & Theoretical Artificial Intelligence | https://doi.org/10.1080/0952813x.2024.2323042 | Artificial intelligence: reflecting on the past and looking towards the next paradigm shift
+- 2023 | 138 | Applied Energy | https://doi.org/10.1016/j.apenergy.2023.122258 | A data-driven DRL-based home energy management system optimization framework considering uncertain household parameters
+- 2023 | 118 | ACM SIGCOMM Conference (SIGCOMM) | https://doi.org/10.1145/3603269.3604836 | Lightwave Fabrics: At-Scale Optical Circuit Switching for Datacenter and Machine Learning Systems
+- 2024 | 80 | IEEE Internet of Things Journal | https://doi.org/10.1109/jiot.2024.3383512 | An Improved LSTM-Based Prediction Approach for Resources and Workload in Large-Scale Data Centers
+- 2026 | 55 | IEEE Power Electronics Magazine | https://doi.org/10.1109/mpel.2026.3676532 | AI Load Dynamics–A Power Electronics Perspective
+- 2025 | 53 | PLoS ONE | https://doi.org/10.1371/journal.pone.0310465 | An ensemble deep learning framework for energy demand forecasting using genetic algorithm-based feature selection
+- 2023 | 48 | Chinese Journal of Electrical Engineering | https://doi.org/10.23919/cjee.2023.000034 | A Review of Isolated Bidirectional DC-DC Converters for Data Centers
+- 2024 | 43 | Building Simulation | https://doi.org/10.1007/s12273-024-1185-7 | Multi-objective cooling control optimization for air-liquid cooled data centers using TCN-BiGRU-Attention-based thermal prediction models
+- 2024 | 35 | IEEE Transactions on Industrial Informatics | https://doi.org/10.1109/tii.2024.3476516 | Chaotic Encryption Using Hybrid Evolution Cellular Automata and 4D Modulation for Data Centers
+- 2023 | 35 | JMIR Medical Informatics | https://doi.org/10.2196/49886 | A Large Language Model Screening Tool to Target Patients for Best Practice Alerts: Development and Validation
+- 2025 | 34 | Electronics | https://doi.org/10.3390/electronics14040805 | YOLO-DentSeg: A Lightweight Real-Time Model for Accurate Detection and Segmentation of Oral Diseases in Panoramic Radiographs
+- 2023 | 29 | Journal of Lightwave Technology | https://doi.org/10.1109/jlt.2023.3316008 | Inter-Channel FWM Mitigation Techniques for 800G-LR4, 1.6T-LR8, 400G-ER4 and 5G Fronthaul Applications Based on O-Band WDM
+- 2024 | 28 | Heliyon | https://doi.org/10.1016/j.heliyon.2024.e39579 | Wind power prediction based on deep learning models: The case of Adama wind farm
+- 2024 | 27 | Scientific Reports | https://doi.org/10.1038/s41598-024-68339-1 | Cloud computing load prediction method based on CNN-BiLSTM model under low-carbon background
+- 2023 | 27 | Optical and Quantum Electronics | https://doi.org/10.1007/s11082-023-05722-8 | Four Laguerre–Gaussian mode-division multiplexed incorporated hybrid XG-PON and FSO Gamma Gamma fading system under severe weather conditions
+- 2025 | 25 | Journal of King Saud University - Computer and Information Sciences | https://doi.org/10.1007/s44443-025-00133-z | Graph-based reinforcement learning for software-defined networking traffic engineering
+- 2025 | 25 | International Conference on Electronic Communication and Artificial Intelligence (ICECAI) | https://doi.org/10.1109/icecai66283.2025.11171441 | Optimization of bi-directional gated loop cell based on multi-head attention mechanism for SSD health state classification model
+- 2024 | 24 | Applied Energy | https://doi.org/10.1016/j.apenergy.2024.123666 | Community-based transactive energy market concept for 5th generation district heating and cooling through distributed optimization
+- 2023 | 24 | Sensors | https://doi.org/10.3390/s23208425 | A Short Video Classification Framework Based on Cross-Modal Fusion
+- 2024 | 21 | Computer Networks | https://doi.org/10.1016/j.comnet.2024.110515 | Bi-LSTM/GRU-based anomaly diagnosis for virtual network function instance
+- 2025 | 18 | Humanities and Social Sciences Communications | https://doi.org/10.1057/s41599-025-06159-y | Green fintech contributes to environmental sustainability—based on empirical evidence from China
+- 2025 | 18 | IEEE Transactions on Mobile Computing | https://doi.org/10.1109/tmc.2025.3633953 | Aerial Secure Collaborative Communications Under Eavesdropper Collusion in Low-Altitude Economy: A Generative Swarm Intelligent Approach
+- 2024 | 15 | The Medical Journal of Australia | https://doi.org/10.5694/mja2.52409 | Understanding modelled economic evaluations: a reader's guide for clinicians
+
+## reactive_ac (count=73)
+- 2026 | 39 | Applied Energy | https://doi.org/10.1016/j.apenergy.2025.127320 | Internet data centers and industrial parks as flexibility providers in modern power systems: An ADMM-based coordination mechanism
+- 2025 | 15 | IoT | https://doi.org/10.3390/iot6030039 | An Adaptive Holt–Winters Model for Seasonal Forecasting of Internet of Things (IoT) Data Streams
+- 2026 | 8 | IEEE Power Engineering Society General Meeting | https://doi.org/10.1109/pesgm58988.2026.11693416 | Mitigating Data Centers Load Risks and Enabling Grid Support Functions through Grid-Forming Control
+- 2024 | 7 | Journal of Lightwave Technology | https://doi.org/10.1109/jlt.2024.3486350 | Machine Learning-Based Monitoring Trail: On Fast and Accurate Optical Path Failure Localization in All-Optical DCNs
+- 2026 | 6 | arXiv | https://doi.org/10.48550/arxiv.2606.01407 | Hosting Capacity Assessment and Enhancement for Edge Data Centers in Active Distribution Networks
+- 2025 | 6 | Journal of Lightwave Technology | https://doi.org/10.1109/jlt.2025.3528930 | Integrated Failure Localization of Optical Switches and Links in All-Optical DCNs Using DM-Trails Based on Bidirectional Voltage Constraint
+- 2026 | 4 | Applied Energy | https://doi.org/10.1016/j.apenergy.2026.128231 | Hosting capacity of AI training data centers with PEM support: A two-level optimization approach
+- 2026 | 4 | arXiv | https://doi.org/10.48550/arxiv.2605.00769 | Voltage Ride-Through in Large Loads- A Dual PQ Approach
+- 2025 | 4 | Energies | https://doi.org/10.3390/en18236357 | Coordinated Voltage and Power Factor Optimization in EV- and DER-Integrated Distribution Systems Using an Adaptive Rolling Horizon Approach
+- 2026 | 3 | North American Power Symposium (NAPS) | https://doi.org/10.1109/naps73692.2026.11800022 | Online Feedback Optimization of Energy Storage to Smooth Data Center Grid Impacts
+- 2026 | 3 | North American Power Symposium (NAPS) | https://doi.org/10.1109/naps73692.2026.11799863 | Stability Enhancement of Centralized UPS Data Center Systems Under Weak-Grid Conditions
+- 2026 | 3 | arXiv | https://doi.org/10.48550/arxiv.2608.06521 | Keeping Data Centers Online in Weak Grids: PLL-Free VM-DPC With Adaptive Reactive-Power Support for Centralized UPS Systems
+- 2026 | 3 | OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information) | https://doi.org/10.11578/dc.20260223.2 | ExaGO v2
+- 2025 | 3 | Machine Learning and Knowledge Extraction | https://doi.org/10.3390/make8010004 | Multilayer Perceptron, Radial Basis Function, and Generalized Regression Networks Applied to the Estimation of Total Power Losses in Electrical Systems
+- 2025 | 3 | Interdisciplinary Conference on Electrics and Computer (INTCEC) | https://doi.org/10.1109/intcec65580.2025.11255733 | Considering Bulk Data Centers in Hybrid AC/DC Transmission Network Expansion Planning
+- 2026 | 2 | IEEE PES Transmission and Distribution Conference and Exhibition | https://doi.org/10.1109/td48022.2026.11561924 | The Key Role of FACTS Control in Enabling Integration of Large Data Centers
+- 2026 | 2 | Electronics | https://doi.org/10.3390/electronics15051077 | A Case Study of a Stand-Alone AC and DC Power Network in the Red Sea New City, Kingdom of Saudi Arabia
+- 2026 | 2 | IET Smart Grid | https://doi.org/10.1049/stg2.70083 | Deep Reinforcement Learning‐Based Load‐Side Resonance Forcing via Hyper‐Scale Data Center Load Modulation
+- 2026 | 1 | arXiv | https://doi.org/10.48550/arxiv.2611.08777 | Reducing Data-Center Load Transfers with Ride-Through-Aware Voltage Control
+- 2026 | 1 | IEEE Power and Energy Magazine | https://doi.org/10.1109/mpe.2026.3722755 | Modeling Large Inverter-Based Loads for Power System Dynamic Studies: A Synthesis of Current Practices and Recommendations from the ESIG Large Loads Task Force Report on Large Load Modeling for Dynamic Studies
+- 2026 | 1 | OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information) | https://doi.org/10.2172/17426729 | From Sparse Measurements to Real-Time Distribution System Visibility: Multi-Rate Data Fusion and AI-Enabled State Estimation
+- 2026 | 1 | IEEE Power Engineering Society General Meeting | https://doi.org/10.1109/pesgm58988.2026.11693703 | Assessing Power Flow Controllability via Variable Line Reactance
+- 2026 | 1 | IEEE DataPort | https://doi.org/10.21227/sb14-fq81 | "Multi-Scale Hourly Electrical Load Dataset for AI-Driven Data Centers: Active and Reactive Power from CPU\/GPU to Facility Level "
+- 2026 | 1 | IEEE PES Transmission and Distribution Conference and Exhibition | https://doi.org/10.1109/td48022.2026.11562372 | Supercapacitor Assisted Power Conditioning System to Enhance Ride-through Functionality of Datacenter Loads
+- 2026 | 1 | Electronics | https://doi.org/10.3390/electronics15081715 | Series Compensation for Increased Power Transfer and Voltage Stability to Data Centers
+
+## curtailment (count=262)
+- 2025 | 127 | Renewable Energy | https://doi.org/10.1016/j.renene.2025.122466 | Stochastic optimization of combined energy and computation task scheduling strategies of hybrid system with multi-energy storage system and data center
+- 2023 | 96 | ACM SIGEnergy Energy Informatics Review | https://doi.org/10.1145/3630614.3630616 | The Dirty Secret of SSDs: Embodied Carbon
+- 2024 | 84 | Renewable and Sustainable Energy Reviews | https://doi.org/10.1016/j.rser.2024.114793 | Application of robust optimized spatiotemporal load management of data centers for renewable curtailment mitigation
+- 2024 | 78 | Applied Energy | https://doi.org/10.1016/j.apenergy.2024.124366 | The role of nuclear energy and baseload demand in capacity expansion planning for low-carbon power systems
+- 2025 | 76 | Applied Energy | https://doi.org/10.1016/j.apenergy.2025.126095 | Data center load modeling through optimal energy consumption characteristics: A path to simultaneously enhance energy efficiency and demand response quality
+- 2025 | 68 | Renewable and Sustainable Energy Reviews | https://doi.org/10.1016/j.rser.2025.116097 | Integration and interaction of next-generation AI-focused data centers with smart grids and district energy systems: The state-of-the-art, opportunities and challenges
+- 2025 | 67 | Journal of Building Engineering | https://doi.org/10.1016/j.jobe.2025.111937 | Data-driven distributionally robust optimization of low-carbon data center energy systems considering multi-task response and renewable energy uncertainty
+- 2024 | 49 | ACM SIGOPS Symposium on Operating Systems Principles (SOSP) | https://doi.org/10.1145/3694715.3695954 | Caribou: Fine-Grained Geospatial Shifting of Serverless Applications for Sustainability
+- 2024 | 45 | IEEE Access | https://doi.org/10.1109/access.2024.3432120 | Optimal Energy Management of Data Center Micro-Grid Considering Computing Workloads Shift
+- 2025 | 39 | Energy Conversion and Management | https://doi.org/10.1016/j.enconman.2025.120137 | Coordinated optimization of distributed energy system and storage-enhanced uninterruptible power supply in data center: A three-level optimization framework with model predictive control
+- 2025 | 34 | Renewable Energy | https://doi.org/10.1016/j.renene.2025.124626 | Harnessing dynamic carbon intensity for energy-data co-optimization in internet data centers
+- 2023 | 32 | arXiv | https://doi.org/10.48550/arxiv.2311.08589 | Carbon Responder: Coordinating Demand Response for the Datacenter Fleet
+- 2023 | 32 | International Green and Sustainable Computing Conference | https://doi.org/10.1145/3634769.3634810 | SHIELD: Sustainable Hybrid Evolutionary Learning Framework for Carbon, Wastewater, and Energy-Aware Data Center Management
+- 2024 | 29 | ACM Transactions on Embedded Computing Systems | https://doi.org/10.1145/3665276 | TREAFET: Temperature-Aware Real-Time Task Scheduling for FinFET based Multicores
+- 2024 | 28 | IEEE International Symposium on High-Performance Computer Architecture (HPCA) | https://doi.org/10.1109/hpca57654.2024.00021 | Bandwidth-Effective DRAM Cache for GPU s with Storage-Class Memory
+- 2026 | 21 | International Journal of Behavioral and Social Analytics | https://doi.org/10.65166/cdq7k160 | Digital Sleep Diary Self-Monitoring and Perceived Sleep Quality in Civil Engineering Students: A Pilot Pretest–Posttest Controlled Study
+- 2024 | 21 | Urban Climate | https://doi.org/10.1016/j.uclim.2024.101843 | Integrating variable renewable energy and diverse flexibilities: Supplying carbon-free energy from a wind turbine to a data center
+- 2023 | 21 | Computer Science Engineering and Technology | https://doi.org/10.46632/cset/1/4/5 | Energy-Efficient Computing and Green Computing Techniques
+- 2026 | 20 | IEEE Power Engineering Society General Meeting | https://doi.org/10.1109/pesgm58988.2026.11693778 | Grid Operational Benefit Analysis of Data Center Spatial Flexibility: Congestion Relief, Renewable Energy Curtailment Reduction, and Cost Saving
+- 2025 | 20 | Human Resources for Health | https://doi.org/10.1186/s12960-024-00966-1 | A contentious intervention to support the medical workforce: a case study of the policy of introducing physician associates in the United Kingdom
+- 2024 | 20 | Computers & Structures | https://doi.org/10.1016/j.compstruc.2024.107320 | An integrated-hull design assisted by artificial intelligence-aided design method
+- 2024 | 17 | British Educational Research Journal | https://doi.org/10.1002/berj.4017 | Was 2021–2022 an Annus Horribilis for teacher educators? Reflections on a survey of teacher educators
+- 2025 | 16 | Applied Energy | https://doi.org/10.1016/j.apenergy.2025.127049 | From servers to services: modeling data centers as heat-active urban energy prosumers
+- 2024 | 16 | Frontiers in Health Services | https://doi.org/10.3389/frhs.2024.1432901 | Enhancing primary care through integrated care pathways: a convergence of theory and practice
+- 2024 | 16 | IEEE Transactions on Automation Science and Engineering | https://doi.org/10.1109/tase.2024.3395921 | A Hybrid Framework Based on Bio-Signal and Built-in Force Sensor for Human-Robot Active Co-Carrying
+
+## feedback (count=605)
+- 2023 | 2974 | PLoS ONE | https://doi.org/10.1371/journal.pone.0294236 | SRplot: A free online platform for data visualization and graphing
+- 2024 | 61 | Applied Energy | https://doi.org/10.1016/j.apenergy.2024.123840 | Digital twin-driven energy consumption management of integrated heat pipe cooling system for a data center
+- 2025 | 51 | International Conference on Learning Representations | https://doi.org/10.48550/arxiv.2501.15085 | Data Center Cooling System Optimization Using Offline Reinforcement Learning
+- 2025 | 51 | IEEE Communications Surveys & Tutorials | https://doi.org/10.1109/comst.2025.3527561 | Edge Graph Intelligence: Reciprocally Empowering Edge Networks With Graph Intelligence
+- 2025 | 45 | Frontiers in Psychology | https://doi.org/10.3389/fpsyg.2025.1490966 | Innovating physical education with artificial intelligence: a potential approach
+- 2023 | 36 | Energy | https://doi.org/10.1016/j.energy.2023.130195 | Performance prediction and optimization of annular thermoelectric generators based on a comprehensive surrogate model
+- 2023 | 35 | IEEE Transactions on Network and Service Management | https://doi.org/10.1109/tnsm.2023.3314272 | Multi-Visual-GRU-Based Survivable Computing Power Scheduling in Metro Optical Networks
+- 2025 | 34 | Renewable Energy | https://doi.org/10.1016/j.renene.2025.124626 | Harnessing dynamic carbon intensity for energy-data co-optimization in internet data centers
+- 2024 | 33 | Frontiers of Information Technology & Electronic Engineering | https://doi.org/10.1631/fitee.2400569 | 6G autonomous radio access network empowered by artificial intelligence and network digital twin
+- 2024 | 33 | IEEE Network | https://doi.org/10.1109/mnet.2024.3354308 | Toward Autonomous Resource Management Architecture for 6G Satellite-Terrestrial Integrated Networks
+- 2023 | 31 | Journal of Network and Computer Applications | https://doi.org/10.1016/j.jnca.2023.103785 | A dynamic state sharding blockchain architecture for scalable and secure crowdsourcing systems
+- 2024 | 30 | IEEE Access | https://doi.org/10.1109/access.2024.3452468 | Power Systems Simulation and Analysis: A Review on Current Applications and Future Trends in DRTS of Grid-Connected Technologies
+- 2024 | 28 | IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS) | https://doi.org/10.1109/ispass61541.2024.00013 | Characterizing In-Kernel Observability of Latency-Sensitive Request-Level Metrics with eBPF
+- 2024 | 28 | Journal of Energy Storage | https://doi.org/10.1016/j.est.2024.110706 | Battery pack SOC estimation by Noise Matrix Self Adjustment-Extended Kalman Filter algorithm based on cloud data
+- 2024 | 27 | ACM International Conference on Systems for Energy-Efficient Buildings, Cities, and Transportation (BuildSys) | https://doi.org/10.1145/3671127.3698182 | Office-in-the-Loop for Building HVAC Control with Multimodal Foundation Models
+- 2025 | 26 | IEEE Transactions on Consumer Electronics | https://doi.org/10.1109/tce.2025.3554095 | Immersive Embedded Consumer Model Leveraging AI with Zero-Trust Architecture for Cyber-Physical System
+- 2025 | 23 | Animal Frontiers | https://doi.org/10.1093/af/vfaf050 | Navigating AI deployment in precision livestock farming: current trends and future prospects
+- 2025 | 23 | Rare Metals | https://doi.org/10.1007/s12598-025-03549-8 | Digital modeling and intelligent control methods for lithium deposition evolutions
+- 2024 | 21 | US-China Foreign Language | https://doi.org/10.17265/1539-8080/2024.03.002 | Exploring AI-Generated Feedback on English Writing: A Case Study of ChatGPT
+- 2023 | 20 | IEEE Transactions on Vehicular Technology | https://doi.org/10.1109/tvt.2023.3327395 | Dissatisfaction Feedback and Stackelberg Game-Based Task Offloading Mechanism for Parked Vehicle Edge Computing
+- 2024 | 18 | Journal of Lightwave Technology | https://doi.org/10.1109/jlt.2024.3366532 | 16-Channel Directly Modulated Membrane III-V Laser Array on SiO2/Si Utilizing Photon-Photon Resonance
+- 2026 | 17 | Zenodo (CERN European Organization for Nuclear Research) | https://doi.org/10.5281/zenodo.20672436 | Case Study: Chesterfield County — The $0.24 Rate, the Thirty-Year Lock, and the Two-Corridor County
+- 2024 | 16 | Microsystems & Nanoengineering | https://doi.org/10.1038/s41378-024-00739-9 | Shape-position perceptive fusion electronic skin with autonomous learning for gesture interaction
+- 2024 | 16 | Journal of Business and Industrial Marketing | https://doi.org/10.1108/jbim-02-2023-0073 | Augmenting machine learning with human insights: the model development for B2B personalization
+- 2024 | 15 | IEEE Symposium on Security and Privacy (S&P) | https://doi.org/10.1109/sp54263.2024.00229 | Towards Smart Contract Fuzzing on GPUs
+
+## commitment (count=6288)
+- 2024 | 499 | Nucleic Acids Research | https://doi.org/10.1093/nar/gkae1091 | Updated resources for exploring experimentally-determined PDB structures and Computed Structure Models at the RCSB Protein Data Bank
+- 2024 | 473 | International Journal of Information Management Data Insights | https://doi.org/10.1016/j.jjimei.2023.100208 | The adoption of artificial intelligence in human resources management practices
+- 2025 | 456 | Nature | https://doi.org/10.1038/s41586-024-08404-x | Distributed quantum computing across an optical network link
+- 2024 | 304 | Applied Thermal Engineering | https://doi.org/10.1016/j.applthermaleng.2024.123612 | Comprehensive review and future prospects on chip-scale thermal management: Core of data center’s thermal management
+- 2024 | 296 | Applied Thermal Engineering | https://doi.org/10.1016/j.applthermaleng.2024.123112 | Liquid cooling of data centers: A necessity facing challenges
+- 2024 | 290 | arXiv | https://doi.org/10.48550/arxiv.2402.08797 | Computing Power and the Governance of Artificial Intelligence
+- 2024 | 213 | Nature Photonics | https://doi.org/10.1038/s41566-024-01494-z | Nonlinear processing with linear optics
+- 2023 | 208 | arXiv | https://doi.org/10.48550/arxiv.2310.05694 | A Survey of Large Language Models for Healthcare: from Data, Technology, and Applications to Accountability and Ethics
+- 2023 | 207 | npj Digital Medicine | https://doi.org/10.1038/s41746-023-00965-x | Adopting and expanding ethical principles for generative artificial intelligence from military to healthcare
+- 2024 | 201 | Discover Sustainability | https://doi.org/10.1007/s43621-024-00641-4 | Towards sustainable AI: a comprehensive framework for Green AI
+- 2024 | 168 | Journal of Economy and Technology | https://doi.org/10.1016/j.ject.2024.03.005 | Review of enablers and barriers of sustainable business practices in SMEs
+- 2025 | 167 | ACM Computing Surveys | https://doi.org/10.1145/3731596 | Intrusion Detection Based on Federated Learning: A Systematic Review
+- 2023 | 161 | ACM SIGCOMM Conference (SIGCOMM) | https://doi.org/10.1145/3603269.3604849 | Network Load Balancing with In-network Reordering Support for RDMA
+- 2025 | 146 | arXiv | https://doi.org/10.48550/arxiv.2508.15734 | Measuring the environmental impact of delivering AI at Google Scale
+- 2024 | 128 | Future Generation Computer Systems | https://doi.org/10.1016/j.future.2024.07.035 | Privacy-preserving edge federated learning for intelligent mobile-health systems
+- 2026 | 127 | Zenodo (CERN European Organization for Nuclear Research) | https://doi.org/10.5281/zenodo.22645694 | The MetroVolt Data-Center Burner: Direct-DC Campus Power, Q_E Closure, and the Plug Requirement in a Low-Neutron D–3He Tandem Mirror
+- 2023 | 122 | Sustainability | https://doi.org/10.3390/su151813725 | The Artificial Intelligence Revolution in Digital Finance in Saudi Arabia: A Comprehensive Review and Proposed Framework
+- 2023 | 119 | Journal of Digital Technologies and Law | https://doi.org/10.21202/jdtl.2023.40 | Artificial Intelligence Impact on the Environment: Hidden Ecological Costs and Ethical-Legal Issues
+- 2024 | 118 | Environmental Challenges | https://doi.org/10.1016/j.envc.2024.100838 | Hybrid KNN-SVM machine learning approach for solar power forecasting
+- 2024 | 112 | Energy and Built Environment | https://doi.org/10.1016/j.enbenv.2024.08.009 | Towards energy-efficient data centers: A comprehensive review of passive and active cooling strategies
+- 2023 | 111 | IEEE Robotics and Automation Letters | https://doi.org/10.1109/lra.2023.3334683 | Onboard Dynamic-Object Detection and Tracking for Autonomous Robot Navigation With RGB-D Camera
+- 2024 | 105 | International Conference on Recent Advances in Science and Engineering (RAiSE) | https://doi.org/10.3390/engproc2023059230 | Federated Learning for Healthcare: A Comprehensive Review
+- 2023 | 104 | International Journal of Nanomaterials Nanotechnology and Nanomedicine | https://doi.org/10.17352/2455-3492.000053 | Recent advances in nanotechnology
+- 2024 | 103 | Energy and Buildings | https://doi.org/10.1016/j.enbuild.2024.114834 | Review of energy efficiency and technological advancements in data center power systems
+- 2023 | 102 | Critical Reviews in Clinical Laboratory Sciences | https://doi.org/10.1080/10408363.2023.2259466 | Emerging applications of machine learning in genomic medicine and healthcare

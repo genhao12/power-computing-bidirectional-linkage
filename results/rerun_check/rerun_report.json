@@ -1,0 +1,37 @@
+{
+  "scenario": "main",
+  "strategy": "B",
+  "ref_dir": "results/run_round1c",
+  "input_fingerprint_match": true,
+  "status": {
+    "ref": "AC_PASS",
+    "rerun": "AC_PASS"
+  },
+  "metrics": {
+    "curtail_mwh": {
+      "ref": 68.89259064744213,
+      "rerun": 68.89259064744213,
+      "diff": 0.0
+    },
+    "cost": {
+      "ref": 289888.5699870589,
+      "rerun": 289888.5699870589,
+      "diff": 0.0
+    },
+    "emissions_tco2": {
+      "ref": 2979.5631935591346,
+      "rerun": 2979.5631935591346,
+      "diff": 0.0
+    },
+    "n_rounds": {
+      "ref": 3,
+      "rerun": 3,
+      "diff": 0.0
+    }
+  },
+  "ac_ok": {
+    "ref": true,
+    "rerun": true
+  },
+  "passed": true
+}

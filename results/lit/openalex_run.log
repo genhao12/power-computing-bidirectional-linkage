@@ -1,0 +1,237 @@
+﻿IEEE TPS                     count=12    got=12
+IEEE TSG                     count=None  got=0
+IEEE TSE                     count=3     got=3
+Applied Energy               count=None  got=0
+Energy                       count=None  got=0
+Renewable Energy             count=21    got=21
+RSER                         count=None  got=0
+Adv Appl Energy              count=10    got=10
+Cell Rep Sustain             count=None  got=0
+Nature Energy                count=3     got=3
+Joule                        count=None  got=0
+Nature Communications        count=40    got=40
+IEEE TPDS                    count=None  got=0
+IEEE TCC                     count=68    got=68
+IEEE TSUSC                   count=None  got=0
+Energy Conv Manag            count=44    got=44
+IEEE TII                     count=None  got=0
+Proc. CSEE                   count=0     got=0
+Autom. Electr. Power Syst.   count=None  got=0
+Power Syst. Technol.         count=None  got=0
+
+### IEEE TPS 12
+2026| 71|10.1109/tpwrs.2026.3685506|Wide-Area Power System Oscillations From Large-Scale AI Workloads
+2025| 53|10.1109/tpwrs.2025.3630499|Carbon-Aware Computing for Data Centers with Probabilistic Performance Guarantees
+2025| 40|10.1109/tpwrs.2025.3532208|Unlocking Spatio-Temporal Flexibility of Data Centers in Multiple Regional Peer-to-Peer Energy Transaction Markets
+2025| 28|10.1109/tpwrs.2025.3639163|Dynamic Modeling of a Data Center for Power System Stability Studies
+2024| 24|10.1109/tpwrs.2024.3442954|Agent Co ordinatio n via C ontext u al R egression (AgentCONCUR) for Data Center Flexibility
+2026| 14|10.1109/tpwrs.2026.3759919|Dynamic Load Model for Data Centers with Pattern-Consistent Calibration
+2025|  6|10.1109/tpwrs.2025.3600683|Flexible Load Scheduling of Hydrogen Energy Data Centers: An Efficiency-Preferred Non-Convex Uncertain Optimization Approach
+2024|  6|10.1109/tpwrs.2024.3424409|Long-Term Carbon-Efficient Planning for Geographically Shiftable Resources: A Monte Carlo Tree Search Approach
+2026|  2|10.1109/tpwrs.2026.3729445|Spatially Correlated Load Dynamics in AI Data-Center-Dominated Grids
+2025|  2|10.1109/tpwrs.2025.3597201|Low-Carbon Transition Test System With Multiple Stages and Emerging Technologies
+2026|  1|10.1109/tpwrs.2026.3740059|Dynamic Line Ratings in AC Optimal Power Flow: Transient Temperature, Decomposition, and Large-Scale Evaluation
+2026|  1|10.1109/tpwrs.2026.3744210|Discrete-Mode-Aware Optimal Power Flow for AI Data Centers in Distribution Networks
+
+### IEEE TSE 3
+2023| 80|10.1109/tste.2023.3321591|Collaborative Response of Data Center Coupled With Hydrogen Storage System for Renewable Energy Absorption
+2025|  7|10.1109/tste.2025.3581420|A Novel Fractional Programming-Based Planning Model for 100% Renewable Poly-Generation of Electricity and Methanol
+2026|  4|10.1109/tste.2026.3707837|Mitigating Power Fluctuations of Large Language Model Training via Hybrid Energy Storage Systems in Renewable-Powered Computing Centers
+
+### Renewable Energy 21
+2025|127|10.1016/j.renene.2025.122466|Stochastic optimization of combined energy and computation task scheduling strategies of hybrid system with multi-energy storage system and data center
+2023|116|10.1016/j.renene.2023.119865|Analysis on data center power supply system based on multiple renewable power configurations and multi-objective optimization
+2023| 73|10.1016/j.renene.2023.119618|Demand and supply gap analysis of Chinese new energy vehicle charging infrastructure: Based on CNN-LSTM prediction model
+2025| 51|10.1016/j.renene.2025.123270|Location selection methodology for data center with renewable energy integration
+2024| 43|10.1016/j.renene.2024.120283|A new shared energy storage business model for data center clusters considering energy storage degradation
+2025| 34|10.1016/j.renene.2025.124626|Harnessing dynamic carbon intensity for energy-data co-optimization in internet data centers
+2025| 20|10.1016/j.renene.2025.124017|A comprehensive techno-economic analysis of solar energy integration in low-temperature district heating and cooling systems
+2025| 15|10.1016/j.renene.2025.123073|Improvement of wind power utilization through flexible operation of data center in wind parks
+2024| 10|10.1016/j.renene.2024.120847|Life-cycle optimal design and energy benefits of centralized cooling systems for data centers concerning progressive loading
+2025|  9|10.1016/j.renene.2025.124763|Multi-time scale optimal scheduling of green energy data centers considering Carnot batteries
+2025|  9|10.1016/j.renene.2025.123821|Energy and economic analysis of photovoltaic thermal night cooling and adaptive reset control for ultra-efficient data center immersion cooling
+2024|  9|10.1016/j.renene.2024.120697|Thermal stratification characteristics and cooling water shortage risks for pumped storage reservoir�Cgreen data centers under extreme climates
+2026|  8|10.1016/j.renene.2026.125201|Carbon-aware optimization for Internet Data Centers with renewable generation: Robust workload allocation and carbon procurement via multi-class mean field game
+2024|  7|10.1016/j.renene.2024.121821|Data-centric predictive control with tuna swarm optimization-backpropagation neural networks for enhanced wind turbine performance
+2025|  6|10.1016/j.renene.2025.124761|A compact R32/DMF absorption refrigeration prototype driven by low-temperature waste heat for the decarbonization of data centers
+2025|  6|10.1016/j.renene.2025.123567|Methodology to analyze the feasibility of deep seawater cooling systems
+2026|  5|10.1016/j.renene.2026.125618|Machine learning-based optimisation of data centre energy efficiency for intelligent transitions between renewable energy and the grid
+2025|  5|10.1016/j.renene.2025.123201|A bilateral secure economic dispatch model for wind-penetrated power systems using classification iteration optimization
+2026|  2|10.1016/j.renene.2026.125904|Study on the performance of the multi-cooling source hybrid energy system in data centers under different climate conditions
+2026|  1|10.1016/j.renene.2026.126035|Optimal scheduling of the high-temperature Brayton cycle Carnot battery coupled data center waste heat utilization integrated energy system
+2026|  0|10.1016/j.renene.2026.126583|A novel heat-recovery system with seasonal energy storage for data centers
+
+### Adv Appl Energy 10
+2024|173|10.1016/j.adapen.2024.100170|Data-driven energy management of virtual power plants: A review
+2024| 76|10.1016/j.adapen.2024.100202|Spatio-temporal load shifting for truly clean computing
+2024| 48|10.1016/j.adapen.2024.100179|Variational quantum circuit learning-enabled robust optimization for AI data center energy control and decarbonization
+2025| 43|10.1016/j.adapen.2025.100232|Providing load flexibility by reshaping power profiles of large language model workloads
+2026| 34|10.1016/j.adapen.2026.100320|Measurement of generative AI workload power profiles for whole-facility data center infrastructure planning
+2026| 31|10.1016/j.adapen.2026.100291|Grid integration of AI data centers: A critical review of energy storage solutions
+2025| 10|10.1016/j.adapen.2025.100249|Evaluating grid stress and reliability in future electricity grids across a range of demand, generation mix, and weather trends
+2026|  5|10.1016/j.adapen.2026.100269|Energy and carbon savings in data centres through liquid-to-chip cooling with differential temperature control
+2026|  0|10.1016/j.adapen.2026.100322|Power-energy profiling of AI data center workloads reveals objective-specific grid flexibility and coordination risks
+2026|  0|10.1016/j.adapen.2026.100292|Spatiotemporal assessment of provincial energy resilience in China: A three-dimensional framework based on graph theory
+
+### Nature Energy 3
+2025|162|10.1038/s41560-025-01927-1|AI data centres as grid-interactive assets
+2026|  1|10.1038/s41560-026-02163-x|Data centres asymmetrically exacerbate energy burdens through wholesale price increases and regressive grid cost shifting
+2026|  1|10.1038/s41560-026-02146-y|Rethink data centre planning
+
+### Nature Communications 40
+2024|1208|10.1038/s41467-024-44750-0|Roadmapping the next generation of silicon photonics
+2025|217|10.1038/s41467-025-58344-x|A clinically accessible small multimodal radiology model and evaluation metric for chest X-ray findings
+2024|147|10.1038/s41467-024-50439-1|Overcoming laser phase noise for low-cost coherent optical communication
+2025|120|10.1038/s41467-025-56163-8|Liquid-infused nanostructured composite as a high-performance thermal interface material for effective cooling
+2024|115|10.1038/s41467-023-42792-4|Novel nanocomposite-superlattices for low energy and high stability nanoscale phase-change memory
+2023|108|10.1038/s41467-023-42981-1|Monolithic three-dimensional integration of RRAM-based hybrid memory architecture for one-shot learning
+2025| 99|10.1038/s41467-025-57689-7|Edge-guided inverse design of digital metamaterial-based mode multiplexers for high-capacity multi-dimensional optical interconnect
+2024| 90|10.1038/s41467-024-51260-6|Focal liver lesion diagnosis with deep learning and multistage CT imaging
+2024| 87|10.1038/s41467-024-45430-9|Data-centric artificial olfactory system based on the eigengraph
+2024| 87|10.1038/s41467-024-44946-4|Robustly federated learning model for identifying high-risk patients with postoperative gastric cancer recurrence
+2024| 84|10.1038/s41467-024-51682-2|12.1 terabit/second data center interconnects using O-band coherent transmission with QD-MLL frequency combs
+2024| 83|10.1038/s41467-024-47904-2|Parallel wavelength-division-multiplexed signal transmission and dispersion compensation enabled by soliton microcombs and microrings
+2023| 66|10.1038/s41467-023-43473-y|Real-data-driven real-time reconfigurable microwave reflective surface
+2024| 55|10.1038/s41467-024-45305-z|High-efficiency reinforcement learning with hybrid architecture photonic integrated circuit
+2025| 51|10.1038/s41467-025-56514-5|Using resistor network models to predict the transport properties of solid-state battery composites
+2025| 42|10.1038/s41467-025-63790-8|Unifying machine learning and interpolation theory via interpolating neural networks
+2025| 38|10.1038/s41467-025-61288-x|Integrated multi-port multi-wavelength coherent optical source for beyond Tb/s optical links
+2026| 34|10.1038/s41467-026-70411-5|Data-driven intelligent carbonization unifies diverse biomass into high-performance hard carbon negative electrodes
+2024| 26|10.1038/s41467-024-52930-1|Enhancing fairness in AI-enabled medical systems with the attribute neutral framework
+2026| 22|10.1038/s41467-026-71152-1|Representation learning to advance multi-institutional studies with electronic health record data from US and France
+2025| 22|10.1038/s41467-025-64333-x|11-bit two-dimensional floating-gate memories
+2025| 18|10.1038/s41467-025-67826-x|Ultracompact and large-bandwidth silicon modulator in a CMOS-compatible foundry
+2025| 17|10.1038/s41467-025-62648-3|Smart fiber with overprinted patterns to function as chip-like multi-threshold logic switch circuit
+2026| 14|10.1038/s41467-026-72324-9|Flexibility-aware framework for efficient planner-initiated siting of data center
+2025| 14|10.1038/s41467-025-61495-6|Seamless optical cloud computing across edge-metro network for generative AI
+2025| 12|10.1038/s41467-025-66370-y|An 8��240 Gbps dense wavelength division multiplexing transmitter with lithium tantalate
+2025| 10|10.1038/s41467-025-62515-1|Controllable gliders in a nanomagnetic metamaterial
+2025|  8|10.1038/s41467-025-67603-w|Exploiting a centrally powered coherent microcomb for lightweight optical transmission
+2023|  6|10.1038/s41467-023-42314-2|Remote inspection of adversary-controlled environments
+2026|  5|10.1038/s41467-026-77014-0|Electricity load forecasting under extreme heat and cold waves
+2026|  5|10.1038/s41467-026-71485-x|Gungnir codec enabling high error-tolerance and low-redundancy DNA storage through substantial computing power
+2026|  3|10.1038/s41467-026-76500-9|How sovereign control, decarbonization and energy costs shape public support for data centers
+2026|  2|10.1038/s41467-026-75732-z|Ultrafast reset-free integrated polarization tracking enabled by thin-film lithium tantalate
+2026|  2|10.1038/s41467-026-75212-4|Cerebellum-inspired memtransistors enable emergent differentiation for hardware-efficient novelty detection
+2026|  2|10.1038/s41467-026-69261-y|Coherence transfer from optically induced THz magnons to charges
+2026|  1|10.1038/s41467-026-78128-1|Reduced-DSP 200G/�� low-voltage slow-light silicon modulator enabled by built-in EO equalizer
+2026|  0|10.1038/s41467-026-79044-0|Scalable 3D hybrid integrated photonic computing chiplets
+2026|  0|10.1038/s41467-026-79026-2|Silicon photonics provides a unified solution for all-distance optical communications
+2026|  0|10.1038/s41467-026-76764-1|Breaking the bottleneck in AI clusters with parallel photonic integration
+2026|  0|10.1038/s41467-026-73274-y|Starvation effect enables computing and memory functions in semiconductor-free fibres
+
+### IEEE TCC 68
+2024| 57|10.1109/tcc.2024.3408006|Learning to Optimize Workflow Scheduling for an Edge�CCloud Computing Environment
+2024| 41|10.1109/tcc.2024.3396476|Low-Carbon Operation of Data Centers With Joint Workload Sharing and Carbon Allowance Trading
+2025| 36|10.1109/tcc.2025.3538090|Joint Computation Offloading and Resource Allocation in Mobile-Edge Cloud Computing: A Two-Layer Game Approach
+2024| 30|10.1109/tcc.2024.3393114|Design and Evaluation of a Hierarchical Characterization and Adaptive Prediction Model for Cloud Workloads
+2023| 29|10.1109/tcc.2023.3336540|A Stochastic Approach for Scheduling AI Training Jobs in GPU-Based Systems
+2023| 23|10.1109/tcc.2023.3344194|Multi-Mode Instance-Intensive Workflow Task Batch Scheduling in Containerized Hybrid Cloud
+2024| 22|10.1109/tcc.2024.3502464|HyperPart: A Hypergraph-Based Abstraction for Deduplicated Storage Systems
+2024| 20|10.1109/tcc.2024.3449771|A Novel Scheduling Approach for Spark Workflow Tasks With Deadline and Uncertain Performance in Multi-Cloud Networks
+2024| 17|10.1109/tcc.2024.3521666|Advancing Sustainability in Data Centers: Evaluation of Hybrid Air/Liquid Cooling Schemes for IT Payload Using Sea Water
+2024| 17|10.1109/tcc.2024.3410377|Multi-Data Center Tie-Line Power Smoothing Method Based on Demand Response
+2024| 16|10.1109/tcc.2024.3487954|Optimizing Renewable Energy Utilization in Cloud Data Centers Through Dynamic Overbooking: An MDP-Based Approach
+2024| 16|10.1109/tcc.2024.3365075|Achieving Low Latency for Multipath Transmission in RDMA Based Data Center Network
+2026| 15|10.1109/tcc.2026.3700971|Cooling Matters: Benchmarking Large Language Models and Vision-Language Models on Liquid-Cooled Versus Air-Cooled H100 GPU Systems
+2024| 12|10.1109/tcc.2024.3393735|FLAIR: A Fast and Low-Redundancy Failure Recovery Framework for Inter Data Center Network
+2023| 11|10.1109/tcc.2023.3340729|Efficient Approximation Algorithms for Scheduling Coflows With Total Weighted Completion Time in Identical Parallel Networks
+2023| 10|10.1109/tcc.2023.3319383|Learning Scheduling Policies for Co-Located Workloads in Cloud Datacenters
+2024|  8|10.1109/tcc.2024.3521213|AI Applications Resource Allocation in Computing Continuum: A Stackelberg Game Approach
+2026|  7|10.1109/tcc.2026.3660742|Ensemble Workload Prediction With Fluctuation Division Control in the Computing Power Network
+2025|  7|10.1109/tcc.2025.3630149|Optimizing Timely Bulk Data Transfers With Hybrid Elastic Cloud Resources
+2025|  7|10.1109/tcc.2025.3614339|Energy-Privacy Tradeoff for Task Matching in Edge Computing Power Networks
+2025|  7|10.1109/tcc.2025.3563848|Optimizing Cloud Computing Performance Through Integration of a Threshold-Based Load Balancing Algorithm With Multiple Service Broker Policies
+2025|  7|10.1109/tcc.2025.3528573|Hybrid Serverless Platform for Smart Deployment of Service Function Chains
+2024|  7|10.1109/tcc.2024.3461649|WorkloadDiff: Conditional Denoising Diffusion Probabilistic Models for Cloud Workload Prediction
+2024|  7|10.1109/tcc.2024.3384514|Weighted Scheduling of Time-Sensitive Coflows
+2024|  7|10.1109/tcc.2024.3382132|Deep Reinforcement Learning Based Dynamic Flowlet Switching for DCN
+2024|  5|10.1109/tcc.2024.3488275|COCSN: A Multi-Tiered Cascaded Optical Circuit Switching Network for Data Center
+2023|  5|10.1109/tcc.2023.3304351|Design and Implementation of Fragmented Clouds for Evaluation of Distributed Databases
+2026|  4|10.1109/tcc.2026.3746242|Coordinated Cooling and Compute Management for AI Datacenters
+2025|  4|10.1109/tcc.2025.3620437|FP-MLP: A Frequency Domain Patch-Based MLP Model for GPU-Dominated Cloud Workload Prediction
+2025|  4|10.1109/tcc.2025.3575790|A Cross-Workload Power Prediction Method Based on Transfer Gaussian Process Regression in Cloud Data Centers
+2024|  4|10.1109/tcc.2024.3482178|HEXO: Offloading Long-Running Compute- and Memory-Intensive Workloads on Low-Cost, Low-Power Embedded Systems
+2026|  3|10.1109/tcc.2026.3723128|Task-Aware Offloading for Cloud Computing in Sky-Based Aerial Data Centers
+2025|  3|10.1109/tcc.2025.3628344|STiFF-Net: Spatial-Temporal Insights via Image-Driven Feature Fusion for Workload Prediction in Intelligent Cloud Data Centers
+2025|  3|10.1109/tcc.2025.3605828|Ksurf+: Attention Kalman Filter for Prediction Under Highly Variable Cloud Workloads
+2025|  3|10.1109/tcc.2025.3568369|Demand-Aware Distributed Scheduling With Adaptive Buffer Control in Reconfigurable Data Center Networks
+2024|  3|10.1109/tcc.2024.3523433|SROdcn: Scalable and Reconfigurable Optical DCN Architecture for High-Performance Computing
+2024|  3|10.1109/tcc.2024.3510916|Optical Self-Adjusting Data Center Networks in the Scalable Matching Model
+2024|  3|10.1109/tcc.2024.3376716|Anole: Scheduling Flows for Fast Datacenter Networks With Packet Re-Prioritization
+2024|  3|10.1109/tcc.2024.3357595|Alleviating Congestion via Switch Design for Fair Buffer Allocation in Datacenters
+2025|  2|10.1109/tcc.2025.3572308|T-COMS: A Time-Slot-Aware and Cost-Effective Data Transfer Method for Geo-Distributed Data Centers
+2025|  2|10.1109/tcc.2025.3543477|HyperDrive: Direct Network Telemetry Storage via Programmable Switches
+2026|  1|10.1109/tcc.2026.3690765|INTpress: Compression-Based Quantized In-Band Network Telemetry for Low Bandwidth Overhead Monitoring
+2026|  1|10.1109/tcc.2026.3670125|Lyapunov-Driven Optimization for Energy-Cost Minimization in Data Center With Renewable Energy and Time-Varying Electricity Prices
+2026|  1|10.1109/tcc.2026.3653558|Ksurf-Drone: Attention Kalman Filter for Contextual Bandit Optimization in Cloud Resource Allocation
+2025|  1|10.1109/tcc.2025.3525496|ByteTuning: Watermark Tuning for RoCEv2
+2024|  1|10.1109/tcc.2024.3366534|Cyclic Matrix Coding to Mitigate ACK Blocking of MPTCP in Data Center Networks
+2026|  0|10.1109/tcc.2026.3714538|TriCooling-CAT: A C arbon A nalysis T oolkit for SoC-Cluster Micro AI Data Center Design
+2026|  0|10.1109/tcc.2026.3717206|Boosting the Performance of Sketch-Based Traffic Measurement for Programmable Data Center Networks: A Machine Learning Approach
+2026|  0|10.1109/tcc.2026.3706533|AdaNUMA: A Stability-Aware NUMA Scheduling Framework for Multi-Tenant Cloud Servers
+2026|  0|10.1109/tcc.2026.3706413|Dynamic Microservice Applications Deployment in Clouds Based on Multi-Tasking Genetic Programming
+2026|  0|10.1109/tcc.2026.3700214|TCformer: Fine-Grained Cloud Workload Prediction via Multi-Scale Convolution and Channel-Aware Temporal Attention
+2026|  0|10.1109/tcc.2026.3679330|TR-GAN: Data-Augmentation-Aware Transformer-Rectification-Based Generative Adversarial Networks for Long-Term Cloud Workload Forecasting
+2026|  0|10.1109/tcc.2026.3653066|GCNCO: Graph Attention-Driven Offloading and Orchestration via Computing and Networking Coordination for Holographic Services
+2026|  0|10.1109/tcc.2026.3721771|Geo-Distributed Workload Scheduling of Cloud Data Centers through Consensus-Based Asynchronous Decentralized Algorithm
+2026|  0|10.1109/tcc.2026.3723429|LDLB: Label-Based Dynamic Load Balance Algorithm for Data Center Network
+2026|  0|10.1109/tcc.2026.3724135|Learnable Tree Based Navigation for Dual-Feature-Aware Resource Allocation in Computing Power Networks
+2026|  0|10.1109/tcc.2026.3728785|Market-Aware Request Scheduling for Long-Term Benefits in Computing Power Federation
+2026|  0|10.1109/tcc.2026.3731358|Multiregional Geo-Distributed Data Centers as Energy Prosumers for Computing-Energy-Carbon Collaborative Management
+2026|  0|10.1109/tcc.2026.3738735|Efficient Virtual Machine Live Migration via Multi-Generational Dirty Page Classification and Adaptive Thresholding
+2026|  0|10.1109/tcc.2026.3739505|CSGS: A Cost- and Efficiency-Aware Task Scheduler for Heterogeneous Computing Resources
+2026|  0|10.1109/tcc.2026.3744340|AnSensAD: Attention-Based Sensitivity Modeling for Task-Level Workload Anomaly Detection in Cloud Data Centers
+2026|  0|10.1109/tcc.2026.3745461|A Hybrid DRL-Guided Branch-and-Bound Framework for Energy-Efficient Container Migration in Cloud Data Centers
+2026|  0|10.1109/tcc.2026.3750586|Scalable Cloud Resource Allocation via Multi-Level Sparse Attention and Adaptive Evolutionary Dynamics
+2026|  0|10.1109/tcc.2026.3751324|$D$-Slice: An Elastic Network Planning Scheme in Hose-Based Data Center Networks
+2026|  0|10.1109/tcc.2026.3756243|IHS-ND: Interference-Aware Hierarchical Scheduling for Mixed Workloads in Multi-Tenant Clouds via NSGA-II-DPSO Hybridization
+2025|  0|10.1109/tcc.2025.3595172|Cloud Load Balancers Need to Stay Off the Data Path
+2025|  0|10.1109/tcc.2025.3561281|Modeling Resource Scheduling in Optical Switching DCNs Under Bursty and Skewed Traffic
+2024|  0|10.1109/tcc.2024.3500139|A Method to Compare Scaling Algorithms for Cloud-Based Services
+
+### Energy Conv Manag 44
+2023| 63|10.1016/j.enconman.2023.117644|Sustainable development of energy, water and environment systems in the critical decade for climate action
+2024| 56|10.1016/j.enconman.2024.118809|Extreme heat flux cooling from functional copper inverse opal-coated manifold microchannels
+2023| 52|10.1016/j.enconman.2023.117756|Performance modeling and advanced exergy analysis for low-energy consumption data center with waste heat recovery, flexible cooling and hydrogen energy
+2024| 44|10.1016/j.enconman.2024.119319|Performance of a multi-cooling sources cooling system with photovoltaics and waste heat recovery in data center
+2023| 43|10.1016/j.enconman.2023.117985|Development and experimental study of a compact silica gel-water adsorption chiller for waste heat driven cooling in data centers
+2025| 39|10.1016/j.enconman.2025.120137|Coordinated optimization of distributed energy system and storage-enhanced uninterruptible power supply in data center: A three-level optimization framework with model predictive control
+2023| 35|10.1016/j.enconman.2023.118030|Is waste heat recovery a promising avenue for the Carnot battery? Techno-economic optimisation of an electric booster-assisted Carnot battery integrated into different data centres
+2025| 33|10.1016/j.enconman.2025.119951|Reliability and economic impacts of utilizing battery energy storage in data centers for energy flexibility services in smart grids
+2025| 32|10.1016/j.enconman.2025.119856|Comparative analysis of scenarios of data center waste heat utilization for district heating networks of different generations
+2024| 30|10.1016/j.enconman.2024.118322|Optimal environmental and economic performance trade-offs for fifth generation district heating and cooling network topologies with waste heat recovery
+2025| 26|10.1016/j.enconman.2025.119999|Investigation on multi-objective optimization of thermal�Chydraulic performance for enhanced heat transfer in jet impingement cooling
+2023| 25|10.1016/j.enconman.2023.117679|Load characteristics analysis of the water source heat pump heating system using data center waste heat
+2025| 23|10.1016/j.enconman.2024.119455|Data center sustainability: The role of flexible fuel CCHP in mitigating grid emissions and power constraints
+2025| 22|10.1016/j.enconman.2025.120789|Domain-informed operation excellence of gas turbine system with machine learning
+2024| 19|10.1016/j.enconman.2024.118892|A fuel cell powered rack prototype for data center application with waste heat recovery: design consideration and experimental verification
+2025| 14|10.1016/j.enconman.2025.120688|Immersion phase-change thermal management system coupled with loop thermosyphons for utilization in data centers cooling
+2025| 13|10.1016/j.enconman.2025.120418|Study on data augmentation with physics-informed generative adversarial networks and the extrapolation performance of COP prediction for chillers
+2025| 13|10.1016/j.enconman.2025.120232|Simulation-driven design and optimisation of fifth-generation district heating and cooling networks integrated into renewable-based collaborative energy initiatives
+2025| 12|10.1016/j.enconman.2025.120665|High efficiency single and multi-phase direct liquid jet-impingement cooling for heterogeneous packaging
+2024| 12|10.1016/j.enconman.2024.118500|Utilizing waste heat from data centers with adsorptive heat transformation �C Heat exchanger design and choice of adsorbent
+2025| 11|10.1016/j.enconman.2025.120434|An energy-efficient gravity-insensitive loop heat pipe integrated with thermoelectric module for cooling high power mobile electronic chips in harsh environment
+2026| 10|10.1016/j.enconman.2026.121199|Dual evaporating temperature steam generation heat pump system for waste heat recovery of air�Cliquid hybrid cooling data center
+2025|  9|10.1016/j.enconman.2025.120492|Integrating solutions for enabling the sustainable development of energy, water and environment systems
+2025|  9|10.1016/j.enconman.2025.119990|Geospatial and technoeconomic analysis of renewable data centers to reduce energy inequities in the least developed countries
+2026|  6|10.1016/j.enconman.2026.121411|Thermodynamic optimization of adsorption cooling for low-grade data center waste heat: A calibrated white-box modeling approach
+2026|  6|10.1016/j.enconman.2026.121349|Double-layer multi-objective optimization for combined cooling and waste heat recovery systems in data centers
+2026|  5|10.1016/j.enconman.2026.121433|Beyond perfect foresight: Sequential investment optimization for district heating capacity expansion
+2026|  5|10.1016/j.enconman.2026.121062|Comparative experimental study on integrated radiative and evaporative cooling: Performance and economic benefits
+2025|  5|10.1016/j.enconman.2025.120349|A simplified thermal model with robust extrapolation performance for cooling towers
+2026|  2|10.1016/j.enconman.2026.122025|Thermal design-based waste heat utilization strategies for liquid-cooled data centers in third-generation district heating networks
+2026|  2|10.1016/j.enconman.2026.121486|Towards energy efficiency and thermal reliability in hybrid-cooled data center operation through multi-objective model predictive control
+2026|  1|10.1016/j.enconman.2026.122323|Thermal microgrid network layout simplification in the presence of data center waste heat
+2026|  1|10.1016/j.enconman.2026.122281|Fuel blending impact on decarbonizing cold energy for district cooling and data centers
+2026|  1|10.1016/j.enconman.2026.122157|Fabrication and performance characterization of a phase-change thermal diode using scaly-finned fibers as the wick
+2026|  1|10.1016/j.enconman.2026.122020|Synergistic enhancement and flow-thermal interaction of jet-fin hybrid microchannel heat sinks for multi-source non-uniform heat loads
+2026|  1|10.1016/j.enconman.2026.121581|Deep reinforcement learning for energy-efficient air-cooled servers: Algorithms and applications
+2026|  0|10.1016/j.enconman.2026.122376|Techno-economic boundary analysis of small modular reactor cogeneration for hyperscale data center IT and cooling loads
+2026|  0|10.1016/j.enconman.2026.122284|Distribution-system planning of small modular reactors, renewable generation and battery storage for data-centre resilience
+2026|  0|10.1016/j.enconman.2026.122246|Evaluating working fluids and radial inflow turbine configurations for the design of efficient organic Rankine cycles in data center waste heat recovery
+2026|  0|10.1016/j.enconman.2026.122287|Small-sample fault diagnosis of the dual-cycle dehumidifier based on its operating mechanism
+2026|  0|10.1016/j.enconman.2026.122260|Corrigendum to ��Comparative analysis of scenarios of data center waste heat utilization for district heating networks of different generations�� [Energy Convers. Manag. 334 (2025) 119856]
+2026|  0|10.1016/j.enconman.2026.122180|Research on cascade energy utilization in artificial intelligence data center energy systems for regional energy supply
+2026|  0|10.1016/j.enconman.2026.122151|Lab-to-field performance translation of hybrid evaporative cooling for hot-humid climates
+2026|  0|10.1016/j.enconman.2026.121955|Thermodynamic Analysis and Performance Evaluation of Slurry Air Energy Storage System

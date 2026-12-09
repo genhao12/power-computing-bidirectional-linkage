@@ -1,0 +1,4 @@
+﻿scenario,strategy,status,ac_pass,curtail_mwh,curtail_rate,avail_mwh,cost,emissions_tco2,task_completion_rate,tasks_completed,n_tasks,ac_max_loading,ac_worst_hour,ac_branch_violations,ac_voltage_violations,ac_gen_violations,ac_min_loadbus_vm,ac_max_loadbus_vm,ac_avg_loss_mw,rounds,rollbacks,solve_elapsed_s,candidate_curtail_mwh,dc_energy_by_site_mwh,task_frozen,planner
+main,A,AC_PASS,True,79.0201,0.095132,830.638,290486.971,2985.6372,1.0,600,600,0.99958,8,0,0,0,1.01965,1.06215,3.288,4,0,0.863,7.2641,"[141.97, 141.63, 213.68]",False,conservative
+main,B,AC_PASS,True,87.5133,0.105357,830.638,290850.861,2990.7332,1.0,600,600,0.99138,17,0,0,0,1.02049,1.06373,3.228,2,0,1.172,0.0,"[141.97, 141.63, 213.68]",True,conservative
+main,C,AC_PASS,True,0.0001,0.0,830.638,287184.924,2938.2253,1.0,600,600,0.98789,13,0,0,0,1.02151,1.06382,3.207,3,0,3.001,0.0,"[197.27, 115.82, 184.19]",False,conservative

@@ -1,0 +1,170 @@
+[
+  {
+    "file": "results/run_round1c/main_A_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 7.447113148373319e-09,
+      "power_balance_ok": true,
+      "task_total_abs_err": 2.5641838874435052e-08,
+      "task_relative_err": 1.0988243134190863e-10,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        141.968,
+        141.63,
+        213.682
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.990795,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 83.998091,
+      "curtail_reported_mwh": 83.99809092020715
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/run_round1c/main_B_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 0.00020532302659148627,
+      "power_balance_ok": true,
+      "task_total_abs_err": 3.637978807091713e-12,
+      "task_relative_err": 4.3840394667123236e-16,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        173.411,
+        157.294,
+        166.576
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.984463,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 68.892591,
+      "curtail_reported_mwh": 68.89259064744213
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/run_round1c/main_C_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 7.889866537880152e-09,
+      "power_balance_ok": true,
+      "task_total_abs_err": 1.386524672852829e-09,
+      "task_relative_err": 5.465713209690274e-11,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        233.255,
+        126.56,
+        137.464
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 1.004353,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 0.0,
+      "curtail_reported_mwh": 4.082848725772692e-08
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/run_round1c/stress_A_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 6.215044550117454e-07,
+      "power_balance_ok": true,
+      "task_total_abs_err": 4.053163138451055e-09,
+      "task_relative_err": 1.736746668336625e-11,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        141.968,
+        141.63,
+        213.682
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 1.003183,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 154.166011,
+      "curtail_reported_mwh": 154.16601109360462
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/run_round1c/stress_B_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 0.00021143430666370477,
+      "power_balance_ok": true,
+      "task_total_abs_err": 3.637978807091713e-12,
+      "task_relative_err": 6.467769793173628e-16,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        185.412,
+        150.218,
+        161.651
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.997464,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 99.451185,
+      "curtail_reported_mwh": 99.45118498356841
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/run_round1c/stress_C_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 9.600404382581473e-08,
+      "power_balance_ok": true,
+      "task_total_abs_err": 4.49745130026713e-10,
+      "task_relative_err": 1.769838585615208e-11,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        280.889,
+        96.533,
+        119.858
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 1.003078,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 0.0,
+      "curtail_reported_mwh": 1.8821763703158467e-08
+    },
+    "all_ok": true
+  }
+]

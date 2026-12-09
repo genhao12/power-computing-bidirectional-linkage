@@ -1,0 +1,30 @@
+[
+  {
+    "scenario": "main",
+    "planner": "conservative",
+    "A": 79.0201,
+    "B": 87.5133,
+    "C": 0.0001,
+    "A_minus_B": -8.4933,
+    "B_minus_C": 87.5132,
+    "A_candidate": 7.2641,
+    "B_candidate": 0.0,
+    "C_candidate": 0.0,
+    "ac_ok": true,
+    "rounds": [
+      4,
+      2,
+      3
+    ],
+    "cost": [
+      290486.9709,
+      290850.8614,
+      287184.9236
+    ],
+    "emissions": [
+      2985.6372,
+      2990.7332,
+      2938.2253
+    ]
+  }
+]

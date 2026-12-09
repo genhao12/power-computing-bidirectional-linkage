@@ -1,0 +1,7 @@
+﻿scenario,strategy,status,ac_pass,curtail_mwh,curtail_rate,avail_mwh,cost,emissions_tco2,task_completion_rate,tasks_completed,n_tasks,ac_max_loading,ac_worst_hour,ac_branch_violations,ac_voltage_violations,ac_gen_violations,ac_min_loadbus_vm,ac_max_loadbus_vm,ac_avg_loss_mw,rounds,rollbacks,solve_elapsed_s,candidate_curtail_mwh,dc_energy_by_site_mwh,task_frozen,planner
+main,A,AC_PASS,True,81.7817,0.098456,830.638,290582.417,2987.2942,1.0,600,600,0.99593,4,0,0,0,1.0196,1.0623,3.291,2,0,0.331,75.1155,"[141.97, 141.63, 213.68]",False,qaware
+main,B,AC_PASS,True,4.7439,0.005711,830.638,287406.658,2941.0716,1.0,600,600,0.99946,5,0,0,0,1.02136,1.06379,3.187,2,0,2.294,0.0001,"[197.37, 116.37, 183.54]",True,qaware
+main,C,AC_PASS,True,0.0001,0.0,830.638,287167.784,2938.2253,1.0,600,600,0.99999,5,0,0,0,1.02169,1.06373,3.213,2,0,3.395,0.0001,"[202.12, 114.53, 180.63]",False,qaware
+stress,A,AC_PASS,True,156.4306,0.188326,830.638,293697.184,3032.0836,1.0,600,600,1.00035,16,0,0,0,1.01945,1.06235,3.351,3,0,1.152,141.4758,"[141.97, 141.63, 213.68]",False,qaware
+stress,B,AC_PASS,True,2.2503,0.002709,830.638,287309.711,2939.5754,1.0,600,600,1.00181,21,0,0,0,1.02155,1.06356,3.198,2,0,1.929,0.0001,"[270.07, 91.45, 135.76]",True,qaware
+stress,C,AC_PASS,True,0.0001,0.0,830.638,287186.727,2938.2252,1.0,600,600,1.00239,21,0,0,0,1.02167,1.06347,3.218,2,0,4.065,0.0001,"[272.32, 90.98, 133.98]",False,qaware

@@ -1,0 +1,38 @@
+# 指标体系权重与方向（Week 1）
+# direction: up = 越大越好；down = 越小越好
+indicators:
+  系统总成本:
+    column: cost
+    direction: down
+    weight: 0.15
+  单位算力成本:
+    column: unit_cost
+    direction: down
+    weight: 0.15
+  弃电率:
+    column: curtail_rate
+    direction: down
+    weight: 0.15
+  单位算力排放:
+    column: unit_emissions
+    direction: down
+    weight: 0.15
+  DC碳责任:
+    column: dc_carbon
+    direction: down
+    weight: 0.15
+  绿电匹配率:
+    column: green_rate
+    direction: up
+    weight: 0.15
+  单位算力弃电:
+    column: unit_curtail
+    direction: down
+    weight: 0.10
+  N-1通过率:
+    column: n1_pass_rate
+    direction: up
+    weight: 0.15
+# 待补（Week 2）：
+#   承诺缺口 G_CR（direction down）
+#   AC 通过率（direction up，当前三组均 1.0，暂不参与归一化）

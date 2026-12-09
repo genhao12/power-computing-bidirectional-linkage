@@ -1,0 +1,16 @@
+{
+  "tag": "round1c",
+  "created": "2026-12-07T22:35:04+0800",
+  "config_sha256": "252bbb033e9fc3e8c71cb6d737bfbd56d7c7a02bd17554f746d9c0e2d39548aa",
+  "input_fingerprint": {
+    "config": "7c0b87591e2d9b8beb92434951b2525032f1db1d3fe5217dd03636b18bdafdec",
+    "re_profile": "2d45383fd1df7e7f3ebe97f841b8281382461facb05583072487eb841c6e0186",
+    "tasks": "0a4ec607e3befea16e20d8d0786cecc6f7fb628f1b8b0b84ed279dc3f3811a1d",
+    "case14": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+    "scenario_main": "23785ae105eb522e412beee6acf59c1c409853904ecc5330594a285a0df48d5c",
+    "scenario_stress": "9ceb91fad30cc2ee108cd9639186a60fcbf4d7e7914e0a570d225efe313ba57d"
+  },
+  "env_report": "results/env_report.json",
+  "implementation": "独立实现（工作区未提供 V7.0 v2 源码，按实施方案与任务书重建）",
+  "solver": "Gurobi 10.0.1"
+}

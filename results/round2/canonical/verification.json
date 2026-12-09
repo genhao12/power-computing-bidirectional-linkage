@@ -1,0 +1,170 @@
+[
+  {
+    "file": "results/round2/canonical/main_A_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 9.43600753089413e-11,
+      "power_balance_ok": true,
+      "task_total_abs_err": 1.7462298274040222e-10,
+      "task_relative_err": 1.8987959296867337e-13,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        141.968,
+        141.63,
+        213.682
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.997579,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 79.644494,
+      "curtail_reported_mwh": 79.64449405278111
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/round2/canonical/main_B_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 3.467448550509289e-12,
+      "power_balance_ok": true,
+      "task_total_abs_err": 3.637978807091713e-12,
+      "task_relative_err": 4.517337567243238e-16,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        141.968,
+        141.63,
+        213.682
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.992701,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 92.655722,
+      "curtail_reported_mwh": 92.65572150251238
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/round2/canonical/main_C_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 9.849259186012205e-10,
+      "power_balance_ok": true,
+      "task_total_abs_err": 4.82032191939652e-10,
+      "task_relative_err": 1.802772962262004e-13,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        197.651,
+        116.034,
+        183.595
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.988836,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 0.0001,
+      "curtail_reported_mwh": 0.00010000226120521205
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/round2/canonical/stress_A_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 8.463530321023427e-09,
+      "power_balance_ok": true,
+      "task_total_abs_err": 7.465132512152195e-09,
+      "task_relative_err": 5.524341386748441e-12,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        141.968,
+        141.63,
+        213.682
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 1.004941,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 152.091329,
+      "curtail_reported_mwh": 152.0913285154022
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/round2/canonical/stress_B_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 2.3305801732931286e-12,
+      "power_balance_ok": true,
+      "task_total_abs_err": 7.275957614183426e-12,
+      "task_relative_err": 4.44318333810136e-16,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        141.968,
+        141.63,
+        213.682
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 1.004752,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 146.688522,
+      "curtail_reported_mwh": 146.68852208916917
+    },
+    "all_ok": true
+  },
+  {
+    "file": "results/round2/canonical/stress_C_result.json",
+    "status": "AC_PASS",
+    "checks": {
+      "power_balance_max_abs": 3.745981302927248e-11,
+      "power_balance_ok": true,
+      "task_total_abs_err": 5.4569682106375694e-11,
+      "task_relative_err": 8.498928820905177e-15,
+      "task_ok": true,
+      "tasks_late": 0,
+      "dc_energy_by_site_mwh": [
+        267.071,
+        91.7,
+        138.509
+      ],
+      "site_capacity_ok": true,
+      "migration_cap_ok": true,
+      "lock_share_ok": true,
+      "ac_ok": true,
+      "ac_max_loading": 0.999978,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "curtail_recomputed_mwh": 0.0001,
+      "curtail_reported_mwh": 0.00010002016925358959
+    },
+    "all_ok": true
+  }
+]

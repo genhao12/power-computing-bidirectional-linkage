@@ -1,0 +1,70 @@
+# IEEE 118 节点规模算例（S1 稳健性检验）
+version: "round3-ieee118-v1"
+
+runtime:
+  python_executable: "D:\\Anaconda\\python.exe"
+  gurobi_license_file: "D:\\Programs\\gurobi\\win64\\bin\\gurobi.lic"
+  solver: "gurobi"
+  time_limit_s: 600
+  threads: 8
+
+network:
+  case_m: "data/raw/matpower/case118.m"
+  branch_rating:
+    margin: 1.70
+    floor_mva: 180.0
+  slack_loss_reserve_mw: 50.0
+
+renewables:
+  wind_bus: 69
+  pv_bus: 80
+  wind_capacity_mw: 400.0
+  pv_capacity_mw: 400.0
+  profile_csv: "data/processed/re_profile.csv"
+
+data_center:
+  sites: [59, 116, 90, 80, 54, 42]
+  kappa_mwh_per_gpuh: 0.00075
+  base_load_mw: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  capacity_margin: 1.25
+  migratable_share: 0.70
+  migration_capacity_share: 0.20
+  capacity_basis: "fixed"
+
+tasks:
+  csv: "data/processed/tasks118.csv"
+  meta: "data/processed/tasks118_meta.json"
+
+objective:
+  order: ["curtailment", "emissions", "cost"]
+  tol_curtailment_mwh: 1.0
+  tol_emissions_tco2: 5.0
+  cap_margin: 1.20
+
+grid_carbon:
+  gen_fuel: {}
+  default_fuel: "gas_cc"
+  factors_tco2_per_mwh: {coal: 1.005, gas_cc: 0.424, gas_ct: 0.60, oil: 0.755, hydro: 0.0}
+
+ac_check:
+  vmin: 0.90
+  vmax: 1.10
+  check_buses: [59, 116, 90, 80, 54, 42]
+  dc_power_factor: 0.98
+  branch_ratio_tol: 0.005
+  voltage_tol_pu: 0.0
+
+experiment:
+  horizon_h: 24
+  dt_h: 1.0
+  max_rounds: 25
+  rate_tighten_safety: 0.98
+  rollback_rate_scale: 0.90
+  cut_top_k: 5
+  cut_min_ratio: 1.05
+  cut_delta_mw: 20.0
+
+scenario:
+  main:
+    name: "main"
+    branch_limit_scale: {"*": 1.0}

@@ -1,0 +1,10 @@
+# ERA5 下载配置（CDS 新版 API）
+# 区域格式：N, W, S, E（度）。默认取张北附近，做算例时请按论文场景修改。
+area: [42.0, 114.0, 40.0, 116.0]
+year: 2024
+out_dir: data/raw/era5
+variables:
+  - 100m_u_component_of_wind
+  - 100m_v_component_of_wind
+  - surface_solar_radiation_downwards
+  - 2m_temperature

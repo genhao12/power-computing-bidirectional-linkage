@@ -1,0 +1,93 @@
+# IEEE 14 节点首轮算例 —— 冻结参数与登记假设
+# 所有数值都在正式比较前冻结；校准阶段只用于确定 branch_rating.margin 与
+# scenario.stress.limit_scale，校准结束后不再改动。
+version: "round1-ieee14-v1"
+
+runtime:
+  python_executable: "D:\\Anaconda\\python.exe"      # 环境专用，不入科学口径
+  gurobi_license_file: "D:\\Programs\\gurobi\\win64\\bin\\gurobi.lic"
+  solver: "gurobi"
+  time_limit_s: 300
+  threads: 8
+
+network:
+  case_m: "data/raw/matpower/case14.m"
+  # 方案第 3 节：以公开基准负荷下交流潮流两端较大视在功率为基值 × 统一裕度，并设正的最小限额
+  branch_rating:
+    margin: 1.30
+    floor_mva: 15.0
+  # 平衡机（1 号机）在日前计划中预留的交流网损裕度（基准潮流网损 13.39 MW）
+  slack_loss_reserve_mw: 25.0
+
+renewables:
+  wind_bus: 7
+  pv_bus: 8
+  wind_capacity_mw: 40.0
+  pv_capacity_mw: 40.0
+  profile_csv: "data/processed/re_profile.csv"
+  # 替代来源：RTS-GMLC（ERA5 需 CDS 凭据，未获取），见 config/assumptions.md
+
+data_center:
+  sites: [8, 3, 9]                # 站点 0/1/2 接入节点：8 与光伏同点、3 为最大负荷中心、9 为通道节点
+  kappa_mwh_per_gpuh: 0.00075     # (0.45+0.15) kW/卡 × PUE 1.25
+  base_load_mw: [0.0, 0.0, 0.0]    # 站点静态负荷 P^base（首轮不含 UPS/蓄冷）
+  capacity_margin: 1.25           # 站点算力容量 = 固定方案并发峰值 × 该裕度
+  migratable_share: 0.70          # 每任务最多 70% 可在异站服务，其余锁定原站
+  migration_capacity_share: 0.20  # 每小时跨站服务量上限 = 该份额 × 总容量
+  capacity_basis: "fixed"         # 由 A 组固定执行的历史并发峰值核定
+
+tasks:
+  csv: "data/processed/tasks.csv"
+  meta: "data/processed/tasks_meta.json"
+
+objective:
+  order: ["curtailment", "emissions", "cost"]
+  tol_curtailment_mwh: 0.0001
+  tol_emissions_tco2: 0.0001
+  # 成本与碳上限来自统一参考方案（A 组解），在 A/B/C 间共享
+  cap_margin: 1.20
+
+grid_carbon:
+  # 按燃料类型给机组赋排放因子（tCO2/MWh），见 assumptions.md
+  gen_fuel: {"1": "coal", "2": "gas_cc", "3": "gas_ct", "6": "gas_ct", "8": "oil"}
+  factors_tco2_per_mwh: {coal: 1.005, gas_cc: 0.424, gas_ct: 0.60, oil: 0.755, hydro: 0.0}
+
+ac_check:
+  # case14 原始 VMAX=1.06 在其自身基准潮流中已被机组母线突破（Vm=1.07/1.09），
+  # 因此首轮交流校核统一采用 ±10% 母线电压带，并在 assumptions.md 登记该偏差。
+  vmin: 0.90
+  vmax: 1.10
+  # 机组母线电压由 Vg 整定（1.06/1.045/1.01/1.07/1.09），不参与越限判定
+  check_buses: [4, 5, 9, 10, 11, 12, 13, 14]
+  dc_power_factor: 0.98           # 数据中心负荷功率因数
+  branch_ratio_tol: 0.005         # 支路越限判定容差（额定容量的 0.5%，与限额标定精度相称）
+  voltage_tol_pu: 0.0
+
+experiment:
+  horizon_h: 24
+  dt_h: 1.0
+  max_rounds: 12                  # 交流反馈最大轮数
+  rate_tighten_safety: 0.95       # 反馈时的保守系数
+  rollback_rate_scale: 0.90       # 触达轮数上限后的共同回退规则
+  cut_top_k: 5                    # 每轮最多新增的灵敏度割数
+  cut_min_ratio: 1.05             # 只对负载率超过该值的支路生成割
+  cut_delta_mw: 10.0              # 割反馈的信任域（pdc 相对上一轮的偏移上限）
+
+scenario:
+  main:
+    name: "main"
+    branch_limit_scale: {"*": 1.0}
+  stress:
+    name: "stress"
+    critical_branch: 14           # 校准确认（1-based 支路号：7-8 号支路，光伏外送通道）
+    limit_scale: 0.90             # 关键支路限额 × 0.90
+
+calibration:
+  frozen: true
+  frozen_at: "2026-12-07"
+  chosen_margin: 1.30
+  chosen_stress_branch: 14
+  notes: >
+    校准过程见 results/calibration/：以公开基准负荷潮流标定支路限额（margin=1.30,
+    floor=15 MVA）；在 A 组主工况的交流校核中，7-8 号支路（光伏外送通道）平均负载率
+    最高（0.946）且 6 个时隙达到额定值，确定为压力工况的关键支路，限额取 0.90 倍。

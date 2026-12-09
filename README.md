@@ -1,0 +1,223 @@
+# 绿电消纳的电力—算力双向联动调控 · IEEE 14 节点实验（第一轮 + 第二轮）
+
+本目录是对《绿电消纳的电力算力双向联动调控研究实施方案》与《AI 执行任务书》的
+实际执行结果：**IEEE 14 节点、小时级、主工况与压力工况各跑 A/B/C 共六组**，并在
+第二轮补齐了三个会被审稿人直接追问的对照实验。
+
+工作区原有内容只有 论文/ 目录下的公开文献；**未发现 V7.0 v2 源码**，因此本轮是
+按实施方案第 2 节重建的独立实现，见 docs/assumptions.md 第 1 节。
+
+---
+
+## 0. 一句话结论
+
+> 单向灵活性（B）能不能兑现，取决于日前模型准不准；双向联动（C）把它变成
+> **不依赖模型保真度的承诺**——同一批窗口里，C 的弃电对规划方式几乎不变
+> （最大差 0.98 MWh），B 的弃电却可以差 108 MWh。
+
+## 1. 主结果（第二轮口径：线性规划 + 稳定化并列规则）
+
+| 工况 | A 固定任务 | B 单向灵活 | C 双向联动 | A−B | B−C |
+|---|---|---|---|---|---|
+| 主工况 | 79.64 MWh | 92.66 MWh | **0.00 MWh** | −13.01 | **92.66** |
+| 压力工况 | 152.09 MWh | 146.69 MWh | **0.00 MWh** | 5.40 | **146.69** |
+
+六组全部通过交流潮流校核，600/600 任务按期完成，独立复核（守恒、容量、迁移、
+锁定份额、交流重算）全部通过。
+
+> 注意 A−B 在主工况为负：**朴素规划下的 B 可能比不迁移更差**。这不是 bug，
+> 而是本文的核心发现之一——见下一节。
+
+## 2. 第二轮回答的三个问题
+
+### 2.1 B−C 的差距是不是线性模型忽略无功造成的假象？
+
+| 规划方式 | 主工况 A / B / C | 主工况 B−C | 压力工况 B−C |
+|---|---|---|---|
+| 线性（朴素） | 79.64 / 92.66 / 0.00 | 92.66 | 146.69 |
+| AC 感知（无功折算） | 81.78 / 4.74 / 0.00 | **4.74** | **2.25** |
+| 统一 5% 保守裕度 | 79.02 / 87.51 / 0.00 | 87.51 | — |
+
+**结论**：是的，主要是模型的锅。把日前模型换成"扣掉无功后的有功限额"后，
+B 的弃电从 92.66 掉到 4.74。而且**统一保守裕度无法替代**（B 仍有 87.51），
+说明起作用的是无功的时空信息，不是单纯更保守。
+
+### 2.2 结论会不会被某一天挑出来？（14 个留出窗口）
+
+| 规划方式 | B−C 中位 | B−C 均值 | B−C 最大 | B 劣于 C | B 劣于 A |
+|---|---|---|---|---|---|
+| 线性 | 1.20 | 17.39 | 108.34 | 9/14 | 5/14 |
+| AC 感知 | 0.00 | 0.12 | 1.71 | 1/14 | 0/14 |
+
+**C 的规划不变性**：同一窗口下换规划方式，C 的弃电最大只差 0.98 MWh；
+B 的最大差是 108.34 MWh。
+
+### 2.3 B 的结果稳定吗？（三种并列最优规则）
+
+| 并列规则 | A | B | C |
+|---|---|---|---|
+| 无（解算器自然顶点） | 84.00 | 68.89 | 0.00 |
+| 最少迁移 | 79.64 | 92.66 | 0.00 |
+| 最多迁移 | 79.64 | 61.91 | 0.00 |
+| **极差** | **4.35** | **30.74** | **0.00** |
+
+**结论**：B 不可承诺，C 稳定。A 有约 4 MWh 的实现相关波动（写论文时建议报区间）。
+
+## 3. 容量扫描（关键支路 7-8 号）
+
+| 限额系数 | A | B | C | B−C |
+|---|---|---|---|---|
+| 1.10 | 35.40 | 57.27 | 0.00 | 57.27 |
+| 1.00 | 79.64 | 92.66 | 0.00 | 92.66 |
+| 0.90 | 152.09 | 146.69 | 0.00 | 146.69 |
+| 0.85 | 209.17 | 209.93 | 4.43 | 205.49 |
+
+容量越紧，反馈越值钱；到 0.85 倍时连 C 也开始弃电。
+
+## 3b. V7.0 官方实现（v70_lcc_v3）统一口径结果
+
+任务书要求"优先复用已有代码"。V7.0 源码位于
+R:\支撑绿电消纳的电-算-碳协同联动机制\v70_lcc_v3（v2 在 v70_lcc_v2，初版在 v70_lcc）。
+**原交付里的 benchmark 臂没有碳预算（carbon_cap_status=not_applicable），与 linked 不可比**，
+所以本轮用 v3 新增的 fixed_task_same_objective 臂重跑了同目标、同碳预算、同安全校核的三臂：
+
+| 工况 | 策略 | 弃电 MWh | 弃电率 | 每 MWh 算力弃电 | 排放 t | 成本 CNY | 完成率 | 回退次数 |
+|---|---|---|---|---|---|---|---|---|
+| 主 | A 固定任务 | 51.33 | 1.78% | 0.0498 | 2896.5 | 176841 | 1.000 | 3 |
+| 主 | B 无线路反馈 | 429.24 | 14.84% | 0.4559 | 3004.8（超预算） | 177955 | 1.000 | 20 |
+| 主 | C 双向联动 | 19.91 | 0.69% | 0.0212 | 2879.9（合规） | 159241 | 1.000 | 1 |
+| 压力 | A 固定任务 | 52.16 | 1.80% | 0.0693 | 2975.3 | 152479 | 1.000 | 3 |
+| 压力 | B 无线路反馈 | 402.57 | 13.92% | 0.7425 | 3109.1（超预算） | 149046（含 SLA 161134） | 0.989 | 13 |
+| 压力 | C 双向联动 | 138.38 | 4.79% | 0.2504 | 2975.2（合规） | 136499（含 SLA 142776） | 0.995 | 3 |
+
+配对：主工况 A-B = −377.9、B-C = 409.3 MWh；压力工况 A-B = −350.4、B-C = 264.2 MWh。
+**B 在两种工况下都是灾难性的**（20/13 次回退、回退弃掉 428.5/379.3 MWh 可再生、碳预算超 110.5/133.6 t），
+与独立实现的"B 不可承诺"结论同向；C 在主工况最优，压力工况弃电高于 A 但成本与碳预算更优。
+
+三个必须写进论文的口径提醒：
+1. A 臂只能用 fixed_task_same_objective，不能用 benchmark（无碳预算）。
+2. 三臂算力用电量不同（A 1030 vs C 941 MWh），弃电要同时报绝对值与每 MWh 算力弃电。
+3. 压力工况 C 的回退弃了 97.7 MWh 可再生（A 仅 43.3），兜底顺序应改为"先降算力、再调电压、最后弃可再生"。
+
+数据：results/v70_unified/six_groups.csv；报告：report/V70_UNIFIED.md；图：results/round2/figures/fig5_v70_unified.png。
+复跑命令（输出目录须在 C:，R: 盘上 Gurobi 无法写日志）：
+
+    cd "R:\支撑绿电消纳的电-算-碳协同联动机制"
+    & "D:\Anaconda\python.exe" -m v70_lcc_v3.runner --config v70_lcc_v3\configs\base.json `
+        --out "C:\Users\genhao\v70_unified\base" --run-id unified_base `
+        --modes no_carbon_budget,fixed_task_same_objective,linked,no_line_feedback
+    & "D:\Anaconda\python.exe" -m v70_lcc_v3.runner --config v70_lcc_v3\configs\stress.json --stress `
+        --out "C:\Users\genhao\v70_unified\stress" --run-id unified_stress `
+        --modes no_carbon_budget,fixed_task_same_objective,linked,no_line_feedback
+
+## 4. 运行环境
+
+| 项目 | 值 |
+|---|---|
+| 解释器 | D:\Anaconda\python.exe（Python 3.9.13） |
+| 关键依赖 | gurobipy 10.0.1、numpy 1.24.4、pandas 2.3.3、scipy 1.11.4、PYPOWER 5.1.19、PyYAML 6.0 |
+| 求解器 | Gurobi 10.0.1（节点许可证：D:\Programs\gurobi\win64\bin\gurobi.lic） |
+| 自检 | python code/env_check.py → results/env_report.json |
+
+## 5. 从零复跑
+
+```
+cd "R:\绿电消纳的电力-算力双向联动调控方法"
+
+# (1) 环境与许可证自检
+& "D:\Anaconda\python.exe" code\env_check.py
+
+# (2) 下载公开数据（约 790 MB）并登记来源/哈希/许可证
+& "D:\Anaconda\python.exe" code\download_data.py
+tar -xzf data\raw\alibaba\pai_job_table.tar.gz      -C data\raw\alibaba\extracted
+tar -xzf data\raw\alibaba\pai_task_table.tar.gz     -C data\raw\alibaba\extracted
+tar -xzf data\raw\alibaba\pai_instance_table.tar.gz -C data\raw\alibaba\extracted
+
+# (3) 预处理
+cd code
+& "D:\Anaconda\python.exe" profiles.py
+& "D:\Anaconda\python.exe" make_daily_profiles.py
+& "D:\Anaconda\python.exe" tasks.py
+
+# (4) 冻结输入（含 AC 感知限额）
+& "D:\Anaconda\python.exe" build_inputs.py
+
+# (5) 第一轮：六组 + 独立复核 + 复跑检查
+& "D:\Anaconda\python.exe" run_all.py --tag round1c
+& "D:\Anaconda\python.exe" verify_solution.py results/run_round1c
+& "D:\Anaconda\python.exe" rerun_check.py --ref results/run_round1c --scenario main --strategy B
+
+# (6) 第二轮：对照、扫描、留出、多解
+& "D:\Anaconda\python.exe" round2.py --what all
+
+# (7) 图表与报告
+& "D:\Anaconda\python.exe" figures.py
+& "D:\Anaconda\python.exe" verify_solution.py results/round2/canonical
+& "D:\Anaconda\python.exe" final_report.py     # -> report/ROUND2.md
+```
+
+## 6. 交付物
+
+| 任务书要求 | 产物 |
+|---|---|
+| 可重跑命令与代码 | 本 README 第 5 节；code/*.py |
+| 公开数据清单 | data/manifest.json、data/manifest.csv、docs/data_manifest.md |
+| 逐组求解状态 | results/round2/canonical/groups.csv、results/run_round1c/summary.csv |
+| 交流潮流校核日志 | results/round2/canonical/<工况>_<策略>_ac_flows.csv |
+| B 与 C 的弃电差 | report/ROUND2.md、results/round2/*/pairs.*、docs/round1_results.md |
+| 第二轮报告 | report/ROUND2.md（数据驱动生成） |
+| 协议与变更说明 | docs/round2_method.md |
+| 图表 | results/round2/figures/fig1-4.png |
+| 独立复核 | results/round2/canonical/verification.json、results/run_round1c/verification.json |
+| 复跑一致性 | results/rerun_check/rerun_report.json |
+| 校准记录 | results/calibration/ |
+| 假设与偏差 | docs/assumptions.md |
+
+## 7. 代码结构
+
+| 文件 | 作用 |
+|---|---|
+| code/env_check.py | 环境/依赖/Gurobi 许可证自检 |
+| code/download_data.py | 公开数据下载与来源登记 |
+| code/matpower_io.py | MATPOWER .m 解析与 pypower 交叉校验 |
+| code/network.py | 基准交流潮流、支路限额标定、PTDF |
+| code/profiles.py / make_daily_profiles.py | RTS-GMLC 风光 -> 小时容量因子（单日与全年） |
+| code/tasks.py | Alibaba 轨迹 -> 可迁移批任务表（含窗口切分与机器映射） |
+| code/build_inputs.py | 组装两个工况的冻结输入 |
+| code/qaware.py | 由交流潮流折算 AC 感知的有功限额（对照实验） |
+| code/model.py | 联合调度模型（词典序 + 稳定化并列规则） |
+| code/accheck.py | 最终执行点的完整交流潮流校核 |
+| code/experiment.py | A/B/C 闭环：校核 -> 越界反馈 -> 重调度 -> 回退 |
+| code/run_all.py | 第一轮六组编排 |
+| code/round2.py | 第二轮四类实验编排 |
+| code/calibrate.py | 校准记录 |
+| code/verify_solution.py | 独立复核 |
+| code/rerun_check.py | 冻结配置复跑一致性 |
+| code/figures.py / final_report.py / gen_docs.py | 图表与文档生成 |
+
+## 8. 阻塞项与已知局限
+
+1. **ERA5 不可下载**：本机无 CDS 账号与 API token，风光改用 RTS-GMLC 公开实时出力，
+   已逐项登记；补齐凭据后可原接口替换。
+2. **V7.0 v2 源码缺失**：本轮为独立实现并已标注。
+3. **RTS-GMLC 未声明许可证**：仅作研究复现，对外发布派生数据前需确认。
+4. **样本量有限**：留出验证是 14 个（轨迹窗口, 风光日）配对样本，且风光只来自
+   同一个 RTS-GMLC 年份；四季度统计区间、预测误差与滚动决策属后续批次。
+5. **14 节点是机理验证网架**：燃料映射、站点位置、机队缩放均为登记假设。
+6. **A 组有约 4 MWh 的实现相关波动**：来自并列最优解，写论文建议报区间。
+
+## 9. 仓库说明（对外发布口径）
+
+本仓库是研究工作区的公开镜像，收录**代码、配置、冻结输入、算例结果与过程文档**
+（约 560 个文件、34 MB），用于复现与审阅。以下内容按体积与版权口径不入库，
+可按第 5 节重新生成：
+
+| 未入库内容 | 体积 | 原因 | 获取方式 |
+|---|---|---|---|
+| `data/raw/alibaba/` | 约 2.9 GB | 单文件超过 GitHub 100 MB 上限 | `python code/download_data.py`，再解压三个 `tar.gz` 到 `extracted/` |
+| `论文/` | 约 65 MB | 第三方文献 PDF，版权原因 | 按 `data/manifest.json` 与 `results/lit/key_papers.csv` 登记的 DOI/链接自行获取 |
+| `results/lit/txt/` | 0.6 MB | 上述 PDF 的全文抽取，版权原因 | 同上 |
+| `code/__pycache__/` | — | 本地缓存 | 运行期自动生成 |
+
+`data/raw/rts_gmlc/`（13 MB 风光实时出力）与 `data/raw/matpower/`（case14 / case118）
+体量小且为公开数据，保留在库内：不下载 Alibaba 轨迹也能复现风光序列与网架基准。

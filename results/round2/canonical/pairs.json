@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "main",
+    "planner": "naive",
+    "A": 79.6445,
+    "B": 92.6557,
+    "C": 0.0001,
+    "A_minus_B": -13.0112,
+    "B_minus_C": 92.6556,
+    "A_candidate": 3.9274,
+    "B_candidate": 0.0,
+    "C_candidate": 0.0,
+    "ac_ok": true,
+    "rounds": [
+      4,
+      2,
+      3
+    ],
+    "cost": [
+      290484.561,
+      291048.0028,
+      287173.9972
+    ],
+    "emissions": [
+      2986.0119,
+      2993.8186,
+      2938.2253
+    ]
+  },
+  {
+    "scenario": "stress",
+    "planner": "naive",
+    "A": 152.0913,
+    "B": 146.6885,
+    "C": 0.0001,
+    "A_minus_B": 5.4028,
+    "B_minus_C": 146.6884,
+    "A_candidate": 11.0512,
+    "B_candidate": 0.0,
+    "C_candidate": 0.0,
+    "ac_ok": true,
+    "rounds": [
+      3,
+      3,
+      3
+    ],
+    "cost": [
+      293502.2334,
+      293303.2933,
+      287173.5836
+    ],
+    "emissions": [
+      3029.48,
+      3026.2383,
+      2938.2252
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+2026-12-07 23:10:32,553 | INFO    | v70 LCC study | package=v70_lcc_v3 | config=liu_ieee14_lcc_reconstruction | output=R:\绿电消纳的电力-算力双向联动调控方法\results\v70_unified\base
+2026-12-07 23:10:32,557 | INFO    | Stage 0/4: validation (AC PF + carbon flow)

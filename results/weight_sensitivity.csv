@@ -1,0 +1,7 @@
+﻿weight,strategy,score,rank
+equal,A,0.0,3
+equal,B,0.2838860320146631,2
+equal,C,1.0,1
+entropy,A,0.0,3
+entropy,B,0.26458207039271714,2
+entropy,C,1.0,1

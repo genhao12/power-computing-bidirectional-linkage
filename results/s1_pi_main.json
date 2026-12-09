@@ -1,0 +1,201 @@
+{
+  "scenario": "main",
+  "A_real": 83.99881020088942,
+  "A_plan": 3.927344,
+  "caps": {
+    "cost": 348725.08876449114,
+    "emissions": 3586.349445278614
+  },
+  "metrics": {
+    "B": {
+      "n": 6,
+      "min": 9.443540200670952e-05,
+      "max": 92.65678985346462,
+      "spread": 92.65669541806261,
+      "I_PI": -0.1030715220426004,
+      "rho_mean": -10.64509716102099,
+      "rho": [
+        -2.8464212845748396,
+        3.204539266652915,
+        -4.623567723269855,
+        -20.035752954185735,
+        -19.180694608901728,
+        -20.38868566184669
+      ]
+    },
+    "C": {
+      "n": 6,
+      "min": 4.082848725772692e-08,
+      "max": 0.00010000897130435504,
+      "spread": 9.996814281709732e-05,
+      "I_PI": 0.9999988098862046,
+      "rho_mean": -20.388438820983108,
+      "rho": [
+        -20.38819776420424,
+        -20.388183203455313,
+        -20.38865161234235,
+        -20.388197764011956,
+        -20.388716920038103,
+        -20.38868566184669
+      ]
+    }
+  },
+  "rows": [
+    {
+      "strategy": "A",
+      "planner": "naive",
+      "tie_break": "none",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 83.99881020088942,
+      "curtail_plan": 3.927344,
+      "cost": 290604.24063707597,
+      "emissions": 2988.6245377321784,
+      "rounds": 4
+    },
+    {
+      "strategy": "B",
+      "planner": "naive",
+      "tie_break": "none",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 68.89259064744213,
+      "curtail_plan": 0.0,
+      "cost": 289888.5699870589,
+      "emissions": 2979.5631935591346,
+      "rounds": 3
+    },
+    {
+      "strategy": "B",
+      "planner": "naive",
+      "tie_break": "min_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 92.65678985346462,
+      "curtail_plan": 2e-06,
+      "cost": 291048.0124810523,
+      "emissions": 2993.8192875222344,
+      "rounds": 2
+    },
+    {
+      "strategy": "B",
+      "planner": "naive",
+      "tie_break": "max_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 61.913620118271545,
+      "curtail_plan": 8.8e-05,
+      "cost": 289761.2921788713,
+      "emissions": 2975.373384791258,
+      "rounds": 2
+    },
+    {
+      "strategy": "B",
+      "planner": "qaware",
+      "tie_break": "none",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 1.3841720507857982,
+      "curtail_plan": 0.0,
+      "cost": 287095.90742662933,
+      "emissions": 2939.055753723105,
+      "rounds": 2
+    },
+    {
+      "strategy": "B",
+      "planner": "qaware",
+      "tie_break": "min_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 4.744298382247761,
+      "curtail_plan": 0.0001,
+      "cost": 287406.66973441956,
+      "emissions": 2941.0717931113168,
+      "rounds": 2
+    },
+    {
+      "strategy": "B",
+      "planner": "qaware",
+      "tie_break": "max_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 9.443540200670952e-05,
+      "curtail_plan": 9.4e-05,
+      "cost": 287159.39293525834,
+      "emissions": 2938.2252506252676,
+      "rounds": 1
+    },
+    {
+      "strategy": "C",
+      "planner": "naive",
+      "tie_break": "none",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 4.082848725772692e-08,
+      "curtail_plan": 0.0,
+      "cost": 287040.81545957376,
+      "emissions": 2938.2252521123414,
+      "rounds": 3
+    },
+    {
+      "strategy": "C",
+      "planner": "naive",
+      "tie_break": "min_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 0.00010000226483164454,
+      "curtail_plan": 2e-06,
+      "cost": 287173.9832942026,
+      "emissions": 2938.2252505080824,
+      "rounds": 3
+    },
+    {
+      "strategy": "C",
+      "planner": "naive",
+      "tie_break": "max_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 9.982440825417882e-05,
+      "curtail_plan": 8.8e-05,
+      "cost": 287156.01347176364,
+      "emissions": 2938.2252499723627,
+      "rounds": 2
+    },
+    {
+      "strategy": "C",
+      "planner": "qaware",
+      "tie_break": "none",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 4.1583653853649594e-08,
+      "curtail_plan": 0.0,
+      "cost": 287039.03345513495,
+      "emissions": 2938.2252517532625,
+      "rounds": 2
+    },
+    {
+      "strategy": "C",
+      "planner": "qaware",
+      "tie_break": "min_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 0.00010000897130435504,
+      "curtail_plan": 0.0001,
+      "cost": 287167.78198000597,
+      "emissions": 2938.2252505251317,
+      "rounds": 2
+    },
+    {
+      "strategy": "C",
+      "planner": "qaware",
+      "tie_break": "max_migration",
+      "status": "AC_PASS",
+      "ac_ok": true,
+      "curtail_real": 9.443540200670952e-05,
+      "curtail_plan": 9.4e-05,
+      "cost": 287159.39293525834,
+      "emissions": 2938.2252506252676,
+      "rounds": 1
+    }
+  ]
+}

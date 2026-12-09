@@ -1,0 +1,44 @@
+{
+  "n_tasks": 600,
+  "seed": 42,
+  "wait_margin_h": 8,
+  "horizon_h": 24,
+  "window_start_s": 1684800.0,
+  "window_start_human": "epoch+1684800 s (轨迹时间已脱敏，仅保留时刻与星期)",
+  "kappa_mwh_per_gpuh": 0.00075,
+  "target_dc_energy_share": 0.08,
+  "system_load_mw": 259.0,
+  "system_energy_mwh": 6216.0,
+  "trace_energy_mwh": 0.853701,
+  "scale_factor": 582.49879,
+  "realized_dc_energy_mwh": 497.28,
+  "realized_share": 0.08,
+  "site_source_counts": {
+    "instance.machine": 600
+  },
+  "filters": {
+    "total": 1261050,
+    "status_terminated": 885073,
+    "plan_gpu>=10": 718323,
+    "inst_num<=32": 693654,
+    "duration_300-21600s": 386922,
+    "valid_times": 386922,
+    "duplicated_keys": 0,
+    "gpu_pct_unit_note": "plan_gpu 为每实例 GPU 百分比(0-100)，unique=20, min=10, max=800",
+    "in_window": 5718
+  },
+  "note": "demand_gpuh 为机队口径的 GPU·h；scale 表示被采样轨迹对整体机队的代表倍数，站点容量按同一倍数核定",
+  "window": {
+    "day_index": 19,
+    "window_start_s": 1684800.0,
+    "window_offset_h": 12,
+    "n_eligible": 5869,
+    "target_count": 5869.0,
+    "n_days_scanned": 63,
+    "counts_summary": {
+      "min": 940,
+      "median": 5869,
+      "max": 9325
+    }
+  }
+}

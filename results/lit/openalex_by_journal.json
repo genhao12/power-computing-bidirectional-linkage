@@ -1,0 +1,4160 @@
+[
+ {
+  "journal": "IEEE TPS",
+  "year": 2026,
+  "cites": 71,
+  "doi": "10.1109/tpwrs.2026.3685506",
+  "title": "Wide-Area Power System Oscillations From Large-Scale AI Workloads"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2025,
+  "cites": 53,
+  "doi": "10.1109/tpwrs.2025.3630499",
+  "title": "Carbon-Aware Computing for Data Centers with Probabilistic Performance Guarantees"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2025,
+  "cites": 40,
+  "doi": "10.1109/tpwrs.2025.3532208",
+  "title": "Unlocking Spatio-Temporal Flexibility of Data Centers in Multiple Regional Peer-to-Peer Energy Transaction Markets"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2025,
+  "cites": 28,
+  "doi": "10.1109/tpwrs.2025.3639163",
+  "title": "Dynamic Modeling of a Data Center for Power System Stability Studies"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2024,
+  "cites": 24,
+  "doi": "10.1109/tpwrs.2024.3442954",
+  "title": "Agent Co ordinatio n via C ontext u al R egression (AgentCONCUR) for Data Center Flexibility"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2026,
+  "cites": 14,
+  "doi": "10.1109/tpwrs.2026.3759919",
+  "title": "Dynamic Load Model for Data Centers with Pattern-Consistent Calibration"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1109/tpwrs.2025.3600683",
+  "title": "Flexible Load Scheduling of Hydrogen Energy Data Centers: An Efficiency-Preferred Non-Convex Uncertain Optimization Approach"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2024,
+  "cites": 6,
+  "doi": "10.1109/tpwrs.2024.3424409",
+  "title": "Long-Term Carbon-Efficient Planning for Geographically Shiftable Resources: A Monte Carlo Tree Search Approach"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1109/tpwrs.2026.3729445",
+  "title": "Spatially Correlated Load Dynamics in AI Data-Center-Dominated Grids"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tpwrs.2025.3597201",
+  "title": "Low-Carbon Transition Test System With Multiple Stages and Emerging Technologies"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tpwrs.2026.3740059",
+  "title": "Dynamic Line Ratings in AC Optimal Power Flow: Transient Temperature, Decomposition, and Large-Scale Evaluation"
+ },
+ {
+  "journal": "IEEE TPS",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tpwrs.2026.3744210",
+  "title": "Discrete-Mode-Aware Optimal Power Flow for AI Data Centers in Distribution Networks"
+ },
+ {
+  "journal": "IEEE TSE",
+  "year": 2023,
+  "cites": 80,
+  "doi": "10.1109/tste.2023.3321591",
+  "title": "Collaborative Response of Data Center Coupled With Hydrogen Storage System for Renewable Energy Absorption"
+ },
+ {
+  "journal": "IEEE TSE",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tste.2025.3581420",
+  "title": "A Novel Fractional Programming-Based Planning Model for 100% Renewable Poly-Generation of Electricity and Methanol"
+ },
+ {
+  "journal": "IEEE TSE",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1109/tste.2026.3707837",
+  "title": "Mitigating Power Fluctuations of Large Language Model Training via Hybrid Energy Storage Systems in Renewable-Powered Computing Centers"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 127,
+  "doi": "10.1016/j.renene.2025.122466",
+  "title": "Stochastic optimization of combined energy and computation task scheduling strategies of hybrid system with multi-energy storage system and data center"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2023,
+  "cites": 116,
+  "doi": "10.1016/j.renene.2023.119865",
+  "title": "Analysis on data center power supply system based on multiple renewable power configurations and multi-objective optimization"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2023,
+  "cites": 73,
+  "doi": "10.1016/j.renene.2023.119618",
+  "title": "Demand and supply gap analysis of Chinese new energy vehicle charging infrastructure: Based on CNN-LSTM prediction model"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 51,
+  "doi": "10.1016/j.renene.2025.123270",
+  "title": "Location selection methodology for data center with renewable energy integration"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2024,
+  "cites": 43,
+  "doi": "10.1016/j.renene.2024.120283",
+  "title": "A new shared energy storage business model for data center clusters considering energy storage degradation"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 34,
+  "doi": "10.1016/j.renene.2025.124626",
+  "title": "Harnessing dynamic carbon intensity for energy-data co-optimization in internet data centers"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 20,
+  "doi": "10.1016/j.renene.2025.124017",
+  "title": "A comprehensive techno-economic analysis of solar energy integration in low-temperature district heating and cooling systems"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 15,
+  "doi": "10.1016/j.renene.2025.123073",
+  "title": "Improvement of wind power utilization through flexible operation of data center in wind parks"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2024,
+  "cites": 10,
+  "doi": "10.1016/j.renene.2024.120847",
+  "title": "Life-cycle optimal design and energy benefits of centralized cooling systems for data centers concerning progressive loading"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.renene.2025.124763",
+  "title": "Multi-time scale optimal scheduling of green energy data centers considering Carnot batteries"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.renene.2025.123821",
+  "title": "Energy and economic analysis of photovoltaic thermal night cooling and adaptive reset control for ultra-efficient data center immersion cooling"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2024,
+  "cites": 9,
+  "doi": "10.1016/j.renene.2024.120697",
+  "title": "Thermal stratification characteristics and cooling water shortage risks for pumped storage reservoir–green data centers under extreme climates"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2026,
+  "cites": 8,
+  "doi": "10.1016/j.renene.2026.125201",
+  "title": "Carbon-aware optimization for Internet Data Centers with renewable generation: Robust workload allocation and carbon procurement via multi-class mean field game"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1016/j.renene.2024.121821",
+  "title": "Data-centric predictive control with tuna swarm optimization-backpropagation neural networks for enhanced wind turbine performance"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1016/j.renene.2025.124761",
+  "title": "A compact R32/DMF absorption refrigeration prototype driven by low-temperature waste heat for the decarbonization of data centers"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1016/j.renene.2025.123567",
+  "title": "Methodology to analyze the feasibility of deep seawater cooling systems"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.renene.2026.125618",
+  "title": "Machine learning-based optimisation of data centre energy efficiency for intelligent transitions between renewable energy and the grid"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1016/j.renene.2025.123201",
+  "title": "A bilateral secure economic dispatch model for wind-penetrated power systems using classification iteration optimization"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.renene.2026.125904",
+  "title": "Study on the performance of the multi-cooling source hybrid energy system in data centers under different climate conditions"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.renene.2026.126035",
+  "title": "Optimal scheduling of the high-temperature Brayton cycle Carnot battery coupled data center waste heat utilization integrated energy system"
+ },
+ {
+  "journal": "Renewable Energy",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.renene.2026.126583",
+  "title": "A novel heat-recovery system with seasonal energy storage for data centers"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2024,
+  "cites": 173,
+  "doi": "10.1016/j.adapen.2024.100170",
+  "title": "Data-driven energy management of virtual power plants: A review"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2024,
+  "cites": 76,
+  "doi": "10.1016/j.adapen.2024.100202",
+  "title": "Spatio-temporal load shifting for truly clean computing"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2024,
+  "cites": 48,
+  "doi": "10.1016/j.adapen.2024.100179",
+  "title": "Variational quantum circuit learning-enabled robust optimization for AI data center energy control and decarbonization"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2025,
+  "cites": 43,
+  "doi": "10.1016/j.adapen.2025.100232",
+  "title": "Providing load flexibility by reshaping power profiles of large language model workloads"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2026,
+  "cites": 34,
+  "doi": "10.1016/j.adapen.2026.100320",
+  "title": "Measurement of generative AI workload power profiles for whole-facility data center infrastructure planning"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2026,
+  "cites": 31,
+  "doi": "10.1016/j.adapen.2026.100291",
+  "title": "Grid integration of AI data centers: A critical review of energy storage solutions"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1016/j.adapen.2025.100249",
+  "title": "Evaluating grid stress and reliability in future electricity grids across a range of demand, generation mix, and weather trends"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.adapen.2026.100269",
+  "title": "Energy and carbon savings in data centres through liquid-to-chip cooling with differential temperature control"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.adapen.2026.100322",
+  "title": "Power-energy profiling of AI data center workloads reveals objective-specific grid flexibility and coordination risks"
+ },
+ {
+  "journal": "Adv Appl Energy",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.adapen.2026.100292",
+  "title": "Spatiotemporal assessment of provincial energy resilience in China: A three-dimensional framework based on graph theory"
+ },
+ {
+  "journal": "Nature Energy",
+  "year": 2025,
+  "cites": 162,
+  "doi": "10.1038/s41560-025-01927-1",
+  "title": "AI data centres as grid-interactive assets"
+ },
+ {
+  "journal": "Nature Energy",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1038/s41560-026-02163-x",
+  "title": "Data centres asymmetrically exacerbate energy burdens through wholesale price increases and regressive grid cost shifting"
+ },
+ {
+  "journal": "Nature Energy",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1038/s41560-026-02146-y",
+  "title": "Rethink data centre planning"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 1208,
+  "doi": "10.1038/s41467-024-44750-0",
+  "title": "Roadmapping the next generation of silicon photonics"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 217,
+  "doi": "10.1038/s41467-025-58344-x",
+  "title": "A clinically accessible small multimodal radiology model and evaluation metric for chest X-ray findings"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 147,
+  "doi": "10.1038/s41467-024-50439-1",
+  "title": "Overcoming laser phase noise for low-cost coherent optical communication"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 120,
+  "doi": "10.1038/s41467-025-56163-8",
+  "title": "Liquid-infused nanostructured composite as a high-performance thermal interface material for effective cooling"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 115,
+  "doi": "10.1038/s41467-023-42792-4",
+  "title": "Novel nanocomposite-superlattices for low energy and high stability nanoscale phase-change memory"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2023,
+  "cites": 108,
+  "doi": "10.1038/s41467-023-42981-1",
+  "title": "Monolithic three-dimensional integration of RRAM-based hybrid memory architecture for one-shot learning"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 99,
+  "doi": "10.1038/s41467-025-57689-7",
+  "title": "Edge-guided inverse design of digital metamaterial-based mode multiplexers for high-capacity multi-dimensional optical interconnect"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 90,
+  "doi": "10.1038/s41467-024-51260-6",
+  "title": "Focal liver lesion diagnosis with deep learning and multistage CT imaging"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 87,
+  "doi": "10.1038/s41467-024-45430-9",
+  "title": "Data-centric artificial olfactory system based on the eigengraph"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 87,
+  "doi": "10.1038/s41467-024-44946-4",
+  "title": "Robustly federated learning model for identifying high-risk patients with postoperative gastric cancer recurrence"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 84,
+  "doi": "10.1038/s41467-024-51682-2",
+  "title": "12.1 terabit/second data center interconnects using O-band coherent transmission with QD-MLL frequency combs"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 83,
+  "doi": "10.1038/s41467-024-47904-2",
+  "title": "Parallel wavelength-division-multiplexed signal transmission and dispersion compensation enabled by soliton microcombs and microrings"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2023,
+  "cites": 66,
+  "doi": "10.1038/s41467-023-43473-y",
+  "title": "Real-data-driven real-time reconfigurable microwave reflective surface"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 55,
+  "doi": "10.1038/s41467-024-45305-z",
+  "title": "High-efficiency reinforcement learning with hybrid architecture photonic integrated circuit"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 51,
+  "doi": "10.1038/s41467-025-56514-5",
+  "title": "Using resistor network models to predict the transport properties of solid-state battery composites"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 42,
+  "doi": "10.1038/s41467-025-63790-8",
+  "title": "Unifying machine learning and interpolation theory via interpolating neural networks"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 38,
+  "doi": "10.1038/s41467-025-61288-x",
+  "title": "Integrated multi-port multi-wavelength coherent optical source for beyond Tb/s optical links"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 34,
+  "doi": "10.1038/s41467-026-70411-5",
+  "title": "Data-driven intelligent carbonization unifies diverse biomass into high-performance hard carbon negative electrodes"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2024,
+  "cites": 26,
+  "doi": "10.1038/s41467-024-52930-1",
+  "title": "Enhancing fairness in AI-enabled medical systems with the attribute neutral framework"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 22,
+  "doi": "10.1038/s41467-026-71152-1",
+  "title": "Representation learning to advance multi-institutional studies with electronic health record data from US and France"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 22,
+  "doi": "10.1038/s41467-025-64333-x",
+  "title": "11-bit two-dimensional floating-gate memories"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 18,
+  "doi": "10.1038/s41467-025-67826-x",
+  "title": "Ultracompact and large-bandwidth silicon modulator in a CMOS-compatible foundry"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 17,
+  "doi": "10.1038/s41467-025-62648-3",
+  "title": "Smart fiber with overprinted patterns to function as chip-like multi-threshold logic switch circuit"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 14,
+  "doi": "10.1038/s41467-026-72324-9",
+  "title": "Flexibility-aware framework for efficient planner-initiated siting of data center"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 14,
+  "doi": "10.1038/s41467-025-61495-6",
+  "title": "Seamless optical cloud computing across edge-metro network for generative AI"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1038/s41467-025-66370-y",
+  "title": "An 8×240 Gbps dense wavelength division multiplexing transmitter with lithium tantalate"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1038/s41467-025-62515-1",
+  "title": "Controllable gliders in a nanomagnetic metamaterial"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2025,
+  "cites": 8,
+  "doi": "10.1038/s41467-025-67603-w",
+  "title": "Exploiting a centrally powered coherent microcomb for lightweight optical transmission"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2023,
+  "cites": 6,
+  "doi": "10.1038/s41467-023-42314-2",
+  "title": "Remote inspection of adversary-controlled environments"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1038/s41467-026-77014-0",
+  "title": "Electricity load forecasting under extreme heat and cold waves"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1038/s41467-026-71485-x",
+  "title": "Gungnir codec enabling high error-tolerance and low-redundancy DNA storage through substantial computing power"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1038/s41467-026-76500-9",
+  "title": "How sovereign control, decarbonization and energy costs shape public support for data centers"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1038/s41467-026-75732-z",
+  "title": "Ultrafast reset-free integrated polarization tracking enabled by thin-film lithium tantalate"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1038/s41467-026-75212-4",
+  "title": "Cerebellum-inspired memtransistors enable emergent differentiation for hardware-efficient novelty detection"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1038/s41467-026-69261-y",
+  "title": "Coherence transfer from optically induced THz magnons to charges"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1038/s41467-026-78128-1",
+  "title": "Reduced-DSP 200G/λ low-voltage slow-light silicon modulator enabled by built-in EO equalizer"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1038/s41467-026-79044-0",
+  "title": "Scalable 3D hybrid integrated photonic computing chiplets"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1038/s41467-026-79026-2",
+  "title": "Silicon photonics provides a unified solution for all-distance optical communications"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1038/s41467-026-76764-1",
+  "title": "Breaking the bottleneck in AI clusters with parallel photonic integration"
+ },
+ {
+  "journal": "Nature Communications",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1038/s41467-026-73274-y",
+  "title": "Starvation effect enables computing and memory functions in semiconductor-free fibres"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 57,
+  "doi": "10.1109/tcc.2024.3408006",
+  "title": "Learning to Optimize Workflow Scheduling for an Edge–Cloud Computing Environment"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 41,
+  "doi": "10.1109/tcc.2024.3396476",
+  "title": "Low-Carbon Operation of Data Centers With Joint Workload Sharing and Carbon Allowance Trading"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 36,
+  "doi": "10.1109/tcc.2025.3538090",
+  "title": "Joint Computation Offloading and Resource Allocation in Mobile-Edge Cloud Computing: A Two-Layer Game Approach"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 30,
+  "doi": "10.1109/tcc.2024.3393114",
+  "title": "Design and Evaluation of a Hierarchical Characterization and Adaptive Prediction Model for Cloud Workloads"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2023,
+  "cites": 29,
+  "doi": "10.1109/tcc.2023.3336540",
+  "title": "A Stochastic Approach for Scheduling AI Training Jobs in GPU-Based Systems"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2023,
+  "cites": 23,
+  "doi": "10.1109/tcc.2023.3344194",
+  "title": "Multi-Mode Instance-Intensive Workflow Task Batch Scheduling in Containerized Hybrid Cloud"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 22,
+  "doi": "10.1109/tcc.2024.3502464",
+  "title": "HyperPart: A Hypergraph-Based Abstraction for Deduplicated Storage Systems"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 20,
+  "doi": "10.1109/tcc.2024.3449771",
+  "title": "A Novel Scheduling Approach for Spark Workflow Tasks With Deadline and Uncertain Performance in Multi-Cloud Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 17,
+  "doi": "10.1109/tcc.2024.3521666",
+  "title": "Advancing Sustainability in Data Centers: Evaluation of Hybrid Air/Liquid Cooling Schemes for IT Payload Using Sea Water"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 17,
+  "doi": "10.1109/tcc.2024.3410377",
+  "title": "Multi-Data Center Tie-Line Power Smoothing Method Based on Demand Response"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 16,
+  "doi": "10.1109/tcc.2024.3487954",
+  "title": "Optimizing Renewable Energy Utilization in Cloud Data Centers Through Dynamic Overbooking: An MDP-Based Approach"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 16,
+  "doi": "10.1109/tcc.2024.3365075",
+  "title": "Achieving Low Latency for Multipath Transmission in RDMA Based Data Center Network"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 15,
+  "doi": "10.1109/tcc.2026.3700971",
+  "title": "Cooling Matters: Benchmarking Large Language Models and Vision-Language Models on Liquid-Cooled Versus Air-Cooled H100 GPU Systems"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 12,
+  "doi": "10.1109/tcc.2024.3393735",
+  "title": "FLAIR: A Fast and Low-Redundancy Failure Recovery Framework for Inter Data Center Network"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2023,
+  "cites": 11,
+  "doi": "10.1109/tcc.2023.3340729",
+  "title": "Efficient Approximation Algorithms for Scheduling Coflows With Total Weighted Completion Time in Identical Parallel Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2023,
+  "cites": 10,
+  "doi": "10.1109/tcc.2023.3319383",
+  "title": "Learning Scheduling Policies for Co-Located Workloads in Cloud Datacenters"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 8,
+  "doi": "10.1109/tcc.2024.3521213",
+  "title": "AI Applications Resource Allocation in Computing Continuum: A Stackelberg Game Approach"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 7,
+  "doi": "10.1109/tcc.2026.3660742",
+  "title": "Ensemble Workload Prediction With Fluctuation Division Control in the Computing Power Network"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tcc.2025.3630149",
+  "title": "Optimizing Timely Bulk Data Transfers With Hybrid Elastic Cloud Resources"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tcc.2025.3614339",
+  "title": "Energy-Privacy Tradeoff for Task Matching in Edge Computing Power Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tcc.2025.3563848",
+  "title": "Optimizing Cloud Computing Performance Through Integration of a Threshold-Based Load Balancing Algorithm With Multiple Service Broker Policies"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tcc.2025.3528573",
+  "title": "Hybrid Serverless Platform for Smart Deployment of Service Function Chains"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1109/tcc.2024.3461649",
+  "title": "WorkloadDiff: Conditional Denoising Diffusion Probabilistic Models for Cloud Workload Prediction"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1109/tcc.2024.3384514",
+  "title": "Weighted Scheduling of Time-Sensitive Coflows"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1109/tcc.2024.3382132",
+  "title": "Deep Reinforcement Learning Based Dynamic Flowlet Switching for DCN"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 5,
+  "doi": "10.1109/tcc.2024.3488275",
+  "title": "COCSN: A Multi-Tiered Cascaded Optical Circuit Switching Network for Data Center"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2023,
+  "cites": 5,
+  "doi": "10.1109/tcc.2023.3304351",
+  "title": "Design and Implementation of Fragmented Clouds for Evaluation of Distributed Databases"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1109/tcc.2026.3746242",
+  "title": "Coordinated Cooling and Compute Management for AI Datacenters"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 4,
+  "doi": "10.1109/tcc.2025.3620437",
+  "title": "FP-MLP: A Frequency Domain Patch-Based MLP Model for GPU-Dominated Cloud Workload Prediction"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 4,
+  "doi": "10.1109/tcc.2025.3575790",
+  "title": "A Cross-Workload Power Prediction Method Based on Transfer Gaussian Process Regression in Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 4,
+  "doi": "10.1109/tcc.2024.3482178",
+  "title": "HEXO: Offloading Long-Running Compute- and Memory-Intensive Workloads on Low-Cost, Low-Power Embedded Systems"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1109/tcc.2026.3723128",
+  "title": "Task-Aware Offloading for Cloud Computing in Sky-Based Aerial Data Centers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1109/tcc.2025.3628344",
+  "title": "STiFF-Net: Spatial-Temporal Insights via Image-Driven Feature Fusion for Workload Prediction in Intelligent Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1109/tcc.2025.3605828",
+  "title": "Ksurf+: Attention Kalman Filter for Prediction Under Highly Variable Cloud Workloads"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1109/tcc.2025.3568369",
+  "title": "Demand-Aware Distributed Scheduling With Adaptive Buffer Control in Reconfigurable Data Center Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 3,
+  "doi": "10.1109/tcc.2024.3523433",
+  "title": "SROdcn: Scalable and Reconfigurable Optical DCN Architecture for High-Performance Computing"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 3,
+  "doi": "10.1109/tcc.2024.3510916",
+  "title": "Optical Self-Adjusting Data Center Networks in the Scalable Matching Model"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 3,
+  "doi": "10.1109/tcc.2024.3376716",
+  "title": "Anole: Scheduling Flows for Fast Datacenter Networks With Packet Re-Prioritization"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 3,
+  "doi": "10.1109/tcc.2024.3357595",
+  "title": "Alleviating Congestion via Switch Design for Fair Buffer Allocation in Datacenters"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tcc.2025.3572308",
+  "title": "T-COMS: A Time-Slot-Aware and Cost-Effective Data Transfer Method for Geo-Distributed Data Centers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tcc.2025.3543477",
+  "title": "HyperDrive: Direct Network Telemetry Storage via Programmable Switches"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tcc.2026.3690765",
+  "title": "INTpress: Compression-Based Quantized In-Band Network Telemetry for Low Bandwidth Overhead Monitoring"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tcc.2026.3670125",
+  "title": "Lyapunov-Driven Optimization for Energy-Cost Minimization in Data Center With Renewable Energy and Time-Varying Electricity Prices"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tcc.2026.3653558",
+  "title": "Ksurf-Drone: Attention Kalman Filter for Contextual Bandit Optimization in Cloud Resource Allocation"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 1,
+  "doi": "10.1109/tcc.2025.3525496",
+  "title": "ByteTuning: Watermark Tuning for RoCEv2"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 1,
+  "doi": "10.1109/tcc.2024.3366534",
+  "title": "Cyclic Matrix Coding to Mitigate ACK Blocking of MPTCP in Data Center Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3714538",
+  "title": "TriCooling-CAT: A C arbon A nalysis T oolkit for SoC-Cluster Micro AI Data Center Design"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3717206",
+  "title": "Boosting the Performance of Sketch-Based Traffic Measurement for Programmable Data Center Networks: A Machine Learning Approach"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3706533",
+  "title": "AdaNUMA: A Stability-Aware NUMA Scheduling Framework for Multi-Tenant Cloud Servers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3706413",
+  "title": "Dynamic Microservice Applications Deployment in Clouds Based on Multi-Tasking Genetic Programming"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3700214",
+  "title": "TCformer: Fine-Grained Cloud Workload Prediction via Multi-Scale Convolution and Channel-Aware Temporal Attention"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3679330",
+  "title": "TR-GAN: Data-Augmentation-Aware Transformer-Rectification-Based Generative Adversarial Networks for Long-Term Cloud Workload Forecasting"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3653066",
+  "title": "GCNCO: Graph Attention-Driven Offloading and Orchestration via Computing and Networking Coordination for Holographic Services"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3721771",
+  "title": "Geo-Distributed Workload Scheduling of Cloud Data Centers through Consensus-Based Asynchronous Decentralized Algorithm"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3723429",
+  "title": "LDLB: Label-Based Dynamic Load Balance Algorithm for Data Center Network"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3724135",
+  "title": "Learnable Tree Based Navigation for Dual-Feature-Aware Resource Allocation in Computing Power Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3728785",
+  "title": "Market-Aware Request Scheduling for Long-Term Benefits in Computing Power Federation"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3731358",
+  "title": "Multiregional Geo-Distributed Data Centers as Energy Prosumers for Computing-Energy-Carbon Collaborative Management"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3738735",
+  "title": "Efficient Virtual Machine Live Migration via Multi-Generational Dirty Page Classification and Adaptive Thresholding"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3739505",
+  "title": "CSGS: A Cost- and Efficiency-Aware Task Scheduler for Heterogeneous Computing Resources"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3744340",
+  "title": "AnSensAD: Attention-Based Sensitivity Modeling for Task-Level Workload Anomaly Detection in Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3745461",
+  "title": "A Hybrid DRL-Guided Branch-and-Bound Framework for Energy-Efficient Container Migration in Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3750586",
+  "title": "Scalable Cloud Resource Allocation via Multi-Level Sparse Attention and Adaptive Evolutionary Dynamics"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3751324",
+  "title": "$D$-Slice: An Elastic Network Planning Scheme in Hose-Based Data Center Networks"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tcc.2026.3756243",
+  "title": "IHS-ND: Interference-Aware Hierarchical Scheduling for Mixed Workloads in Multi-Tenant Clouds via NSGA-II-DPSO Hybridization"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 0,
+  "doi": "10.1109/tcc.2025.3595172",
+  "title": "Cloud Load Balancers Need to Stay Off the Data Path"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2025,
+  "cites": 0,
+  "doi": "10.1109/tcc.2025.3561281",
+  "title": "Modeling Resource Scheduling in Optical Switching DCNs Under Bursty and Skewed Traffic"
+ },
+ {
+  "journal": "IEEE TCC",
+  "year": 2024,
+  "cites": 0,
+  "doi": "10.1109/tcc.2024.3500139",
+  "title": "A Method to Compare Scaling Algorithms for Cloud-Based Services"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2023,
+  "cites": 63,
+  "doi": "10.1016/j.enconman.2023.117644",
+  "title": "Sustainable development of energy, water and environment systems in the critical decade for climate action"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2024,
+  "cites": 56,
+  "doi": "10.1016/j.enconman.2024.118809",
+  "title": "Extreme heat flux cooling from functional copper inverse opal-coated manifold microchannels"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2023,
+  "cites": 52,
+  "doi": "10.1016/j.enconman.2023.117756",
+  "title": "Performance modeling and advanced exergy analysis for low-energy consumption data center with waste heat recovery, flexible cooling and hydrogen energy"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2024,
+  "cites": 44,
+  "doi": "10.1016/j.enconman.2024.119319",
+  "title": "Performance of a multi-cooling sources cooling system with photovoltaics and waste heat recovery in data center"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2023,
+  "cites": 43,
+  "doi": "10.1016/j.enconman.2023.117985",
+  "title": "Development and experimental study of a compact silica gel-water adsorption chiller for waste heat driven cooling in data centers"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 39,
+  "doi": "10.1016/j.enconman.2025.120137",
+  "title": "Coordinated optimization of distributed energy system and storage-enhanced uninterruptible power supply in data center: A three-level optimization framework with model predictive control"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2023,
+  "cites": 35,
+  "doi": "10.1016/j.enconman.2023.118030",
+  "title": "Is waste heat recovery a promising avenue for the Carnot battery? Techno-economic optimisation of an electric booster-assisted Carnot battery integrated into different data centres"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 33,
+  "doi": "10.1016/j.enconman.2025.119951",
+  "title": "Reliability and economic impacts of utilizing battery energy storage in data centers for energy flexibility services in smart grids"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 32,
+  "doi": "10.1016/j.enconman.2025.119856",
+  "title": "Comparative analysis of scenarios of data center waste heat utilization for district heating networks of different generations"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2024,
+  "cites": 30,
+  "doi": "10.1016/j.enconman.2024.118322",
+  "title": "Optimal environmental and economic performance trade-offs for fifth generation district heating and cooling network topologies with waste heat recovery"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 26,
+  "doi": "10.1016/j.enconman.2025.119999",
+  "title": "Investigation on multi-objective optimization of thermal–hydraulic performance for enhanced heat transfer in jet impingement cooling"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2023,
+  "cites": 25,
+  "doi": "10.1016/j.enconman.2023.117679",
+  "title": "Load characteristics analysis of the water source heat pump heating system using data center waste heat"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 23,
+  "doi": "10.1016/j.enconman.2024.119455",
+  "title": "Data center sustainability: The role of flexible fuel CCHP in mitigating grid emissions and power constraints"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 22,
+  "doi": "10.1016/j.enconman.2025.120789",
+  "title": "Domain-informed operation excellence of gas turbine system with machine learning"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2024,
+  "cites": 19,
+  "doi": "10.1016/j.enconman.2024.118892",
+  "title": "A fuel cell powered rack prototype for data center application with waste heat recovery: design consideration and experimental verification"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 14,
+  "doi": "10.1016/j.enconman.2025.120688",
+  "title": "Immersion phase-change thermal management system coupled with loop thermosyphons for utilization in data centers cooling"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1016/j.enconman.2025.120418",
+  "title": "Study on data augmentation with physics-informed generative adversarial networks and the extrapolation performance of COP prediction for chillers"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1016/j.enconman.2025.120232",
+  "title": "Simulation-driven design and optimisation of fifth-generation district heating and cooling networks integrated into renewable-based collaborative energy initiatives"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.enconman.2025.120665",
+  "title": "High efficiency single and multi-phase direct liquid jet-impingement cooling for heterogeneous packaging"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2024,
+  "cites": 12,
+  "doi": "10.1016/j.enconman.2024.118500",
+  "title": "Utilizing waste heat from data centers with adsorptive heat transformation – Heat exchanger design and choice of adsorbent"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 11,
+  "doi": "10.1016/j.enconman.2025.120434",
+  "title": "An energy-efficient gravity-insensitive loop heat pipe integrated with thermoelectric module for cooling high power mobile electronic chips in harsh environment"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 10,
+  "doi": "10.1016/j.enconman.2026.121199",
+  "title": "Dual evaporating temperature steam generation heat pump system for waste heat recovery of air–liquid hybrid cooling data center"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.enconman.2025.120492",
+  "title": "Integrating solutions for enabling the sustainable development of energy, water and environment systems"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.enconman.2025.119990",
+  "title": "Geospatial and technoeconomic analysis of renewable data centers to reduce energy inequities in the least developed countries"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.enconman.2026.121411",
+  "title": "Thermodynamic optimization of adsorption cooling for low-grade data center waste heat: A calibrated white-box modeling approach"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.enconman.2026.121349",
+  "title": "Double-layer multi-objective optimization for combined cooling and waste heat recovery systems in data centers"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.enconman.2026.121433",
+  "title": "Beyond perfect foresight: Sequential investment optimization for district heating capacity expansion"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.enconman.2026.121062",
+  "title": "Comparative experimental study on integrated radiative and evaporative cooling: Performance and economic benefits"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1016/j.enconman.2025.120349",
+  "title": "A simplified thermal model with robust extrapolation performance for cooling towers"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.enconman.2026.122025",
+  "title": "Thermal design-based waste heat utilization strategies for liquid-cooled data centers in third-generation district heating networks"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.enconman.2026.121486",
+  "title": "Towards energy efficiency and thermal reliability in hybrid-cooled data center operation through multi-objective model predictive control"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.enconman.2026.122323",
+  "title": "Thermal microgrid network layout simplification in the presence of data center waste heat"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.enconman.2026.122281",
+  "title": "Fuel blending impact on decarbonizing cold energy for district cooling and data centers"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.enconman.2026.122157",
+  "title": "Fabrication and performance characterization of a phase-change thermal diode using scaly-finned fibers as the wick"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.enconman.2026.122020",
+  "title": "Synergistic enhancement and flow-thermal interaction of jet-fin hybrid microchannel heat sinks for multi-source non-uniform heat loads"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.enconman.2026.121581",
+  "title": "Deep reinforcement learning for energy-efficient air-cooled servers: Algorithms and applications"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122376",
+  "title": "Techno-economic boundary analysis of small modular reactor cogeneration for hyperscale data center IT and cooling loads"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122284",
+  "title": "Distribution-system planning of small modular reactors, renewable generation and battery storage for data-centre resilience"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122246",
+  "title": "Evaluating working fluids and radial inflow turbine configurations for the design of efficient organic Rankine cycles in data center waste heat recovery"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122287",
+  "title": "Small-sample fault diagnosis of the dual-cycle dehumidifier based on its operating mechanism"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122260",
+  "title": "Corrigendum to “Comparative analysis of scenarios of data center waste heat utilization for district heating networks of different generations“ [Energy Convers. Manag. 334 (2025) 119856]"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122180",
+  "title": "Research on cascade energy utilization in artificial intelligence data center energy systems for regional energy supply"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.122151",
+  "title": "Lab-to-field performance translation of hybrid evaporative cooling for hot-humid climates"
+ },
+ {
+  "journal": "Energy Conv Manag",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.enconman.2026.121955",
+  "title": "Thermodynamic Analysis and Performance Evaluation of Slurry Air Energy Storage System"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2024,
+  "cites": 39,
+  "doi": "10.1109/tsg.2024.3482390",
+  "title": "Privacy-Preserving Energy Sharing Among Cloud Service Providers via Collaborative Job Scheduling"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 28,
+  "doi": "10.1109/tsg.2025.3623107",
+  "title": "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2024,
+  "cites": 23,
+  "doi": "10.1109/tsg.2024.3498945",
+  "title": "Joint Energy-Computation Management for Electric Vehicles Under Coordination of Power Distribution Networks and Computing Power Networks"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2023,
+  "cites": 23,
+  "doi": "10.1109/tsg.2023.3321376",
+  "title": "Computation-Power Coupled Modeling for IDCs and Collaborative Optimization in ADNs"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 22,
+  "doi": "10.1109/tsg.2025.3598070",
+  "title": "Learning-Enabled Adaptive Power Capping Scheme for Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2024,
+  "cites": 22,
+  "doi": "10.1109/tsg.2024.3509675",
+  "title": "LPPMM-DA: Lightweight Privacy-Preserving Multi-Dimensional and Multi-Subset Data Aggregation for Smart Grid"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2024,
+  "cites": 21,
+  "doi": "10.1109/tsg.2024.3478844",
+  "title": "Electrical Circuit Analogy-Based Maximum Latency Calculation Method of Internet Data Centers in Power-Communication Network"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 19,
+  "doi": "10.1109/tsg.2025.3620106",
+  "title": "Multi-Objective Low-Carbon Scheduling Method for Data Centers Based on Ensemble Reinforcement Learning"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 16,
+  "doi": "10.1109/tsg.2025.3612048",
+  "title": "Game-Based Optimization Method for Geo-Distributed Data Centers Under Customer Directrix Load Demand Response Mechanism"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 15,
+  "doi": "10.1109/tsg.2025.3648617",
+  "title": "Spatial Flexibility Provision From Geographically Dispersed Data Centers Enabling Coordinated Operation of Multi-Local Flexibility Markets"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1109/tsg.2025.3630667",
+  "title": "Constrained Semi-MDP Formulation and Perception-Enhanced Safe Policy Learning for Efficient Dynamic Task Scheduling of Data Centers"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1109/tsg.2025.3573211",
+  "title": "Hierarchical Control of Internet Data Centers for Providing Fast Electricity-Heat Regulation Services"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1109/tsg.2025.3603107",
+  "title": "Synergising Hierarchical Data Centers and Power Networks: A Privacy-Preserving Approach"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1109/tsg.2026.3698492",
+  "title": "Co-Optimization of Coincident Peak Management and Ancillary Services for Flexible Data Centers"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1109/tsg.2026.3757191",
+  "title": "From Tokens to Energy Flexibility: Quantization-Enabled Demand Response for Data Centers with LLM Inference Workloads"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2024,
+  "cites": 4,
+  "doi": "10.1109/tsg.2024.3459653",
+  "title": "Co-Optimizing Power-Transportation Networks With Circulating Loads and Particle-Like Stochastic Motion"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1109/tsg.2026.3692769",
+  "title": "AI Data Center Load Forecasting: A Liquid Neural Network Approach"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1109/tsg.2026.3661490",
+  "title": "Triple-Stage Collaborative Optimization Method for Cross-Regional Data Centers Considering Optimal Coalition Matching"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1109/tsg.2026.3674957",
+  "title": "Market-Driven Joint Trading Strategy for Computing Service and Electricity in Cloud-Edge Collaborative Systems"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tsg.2025.3646335",
+  "title": "Optimal Renewable Power Purchase Agreements for Data Centers"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3706721",
+  "title": "Edge AI-Enabled PMU Event Classification With Knowledge Distillation and Federated Learning"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3736427",
+  "title": "Coordinated Scheduling and Energy Storage Planning for Grid-AIDC Systems Considering Heterogeneous Tasks"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3737507",
+  "title": "Energy-Workload Coupled Migration for Virtual Power Plants With Data Centers Under Customer Directrix Load-Based Demand Response"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3738063",
+  "title": "Optimal Operation of Data Center Microgrids Based on the Dynamic Surrogate Models of Server Power Consumption"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3738792",
+  "title": "Joint Planning–Operation of Hybrid-Energy Data Centers via Federated Constrained Reinforcement Learning"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3746322",
+  "title": "Multi-Orbit Availability-Aware Coordinated Optimization of Space-Ground Computing-Electricity Microgrids"
+ },
+ {
+  "journal": "IEEE TSG",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsg.2026.3750936",
+  "title": "Optimal Planning of Data Center Coupled with On-site Electricity–Heat–Cooling Conversion"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2023,
+  "cites": 138,
+  "doi": "10.1016/j.apenergy.2023.122258",
+  "title": "A data-driven DRL-based home energy management system optimization framework considering uncertain household parameters"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 98,
+  "doi": "10.1016/j.apenergy.2025.125734",
+  "title": "Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 97,
+  "doi": "10.1016/j.apenergy.2025.125489",
+  "title": "Data centers waste heat recovery technologies: Review and evaluation"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 89,
+  "doi": "10.1016/j.apenergy.2024.124697",
+  "title": "Mitigating power grid impact from proactive data center workload shifts: A coordinated scheduling strategy integrating synergistic traffic - data - power networks"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 82,
+  "doi": "10.1016/j.apenergy.2025.125454",
+  "title": "A novel two-stage energy sharing model for data center cluster considering integrated demand response of multiple loads"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 80,
+  "doi": "10.1016/j.apenergy.2024.123101",
+  "title": "Real-time optimization of the liquid-cooled data center based on cold plates under different ambient temperatures and thermal loads"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 78,
+  "doi": "10.1016/j.apenergy.2024.124366",
+  "title": "The role of nuclear energy and baseload demand in capacity expansion planning for low-carbon power systems"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 76,
+  "doi": "10.1016/j.apenergy.2025.126095",
+  "title": "Data center load modeling through optimal energy consumption characteristics: A path to simultaneously enhance energy efficiency and demand response quality"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2023,
+  "cites": 73,
+  "doi": "10.1016/j.apenergy.2023.122406",
+  "title": "Bi-level planning approach for incorporating the demand-side flexibility of cloud data centers under electricity-carbon markets"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 72,
+  "doi": "10.1016/j.apenergy.2024.122672",
+  "title": "Radiative free cooling for energy and water saving in data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 64,
+  "doi": "10.1016/j.apenergy.2024.124568",
+  "title": "Multi-scale collaborative modeling and deep learning-based thermal prediction for air-cooled data centers: An innovative insight for thermal management"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2023,
+  "cites": 62,
+  "doi": "10.1016/j.apenergy.2023.122470",
+  "title": "A fast battery balance method for a modular-reconfigurable battery energy storage system"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 61,
+  "doi": "10.1016/j.apenergy.2024.123840",
+  "title": "Digital twin-driven energy consumption management of integrated heat pipe cooling system for a data center"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2023,
+  "cites": 61,
+  "doi": "10.1016/j.apenergy.2023.122473",
+  "title": "Innovative approaches for deep decarbonization of data centers and building space heating networks: Modeling and comparison of novel waste heat recovery systems for liquid cooling systems"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 58,
+  "doi": "10.1016/j.apenergy.2024.122769",
+  "title": "Managing data center cluster as non-wire alternative: A case in balancing market"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 54,
+  "doi": "10.1016/j.apenergy.2024.123581",
+  "title": "Demand response for residential buildings using hierarchical nonlinear model predictive control for plug-and-play"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2023,
+  "cites": 54,
+  "doi": "10.1016/j.apenergy.2023.121875",
+  "title": "Experimental research and energy saving analysis of an integrated data center cooling and waste heat recovery system"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 51,
+  "doi": "10.1016/j.apenergy.2025.125858",
+  "title": "Techno-economic performance of reservoir thermal energy storage for data center cooling system"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 48,
+  "doi": "10.1016/j.apenergy.2024.124637",
+  "title": "Adaptive physically consistent neural networks for data center thermal dynamics modeling"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 44,
+  "doi": "10.1016/j.apenergy.2025.126522",
+  "title": "Facility-level energy-driven water footprint and scarcity implications of Chinese data centers: a bottom-up analysis and scenario-based projection"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 44,
+  "doi": "10.1016/j.apenergy.2025.126020",
+  "title": "Decarbonizing data centers through regional bits migration: A comprehensive assessment of China's ‘eastern data, Western computing’ initiative and its global implications"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 43,
+  "doi": "10.1016/j.apenergy.2024.124360",
+  "title": "Optimal scheduling of a cascade hydro-thermal-wind power system integrating data centers and considering the spatiotemporal asynchronous transfer of energy resources"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 39,
+  "doi": "10.1016/j.apenergy.2025.127320",
+  "title": "Internet data centers and industrial parks as flexibility providers in modern power systems: An ADMM-based coordination mechanism"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 34,
+  "doi": "10.1016/j.apenergy.2025.127288",
+  "title": "Generative AI impact assessment through a life cycle analysis of multiple data center typologies"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 34,
+  "doi": "10.1016/j.apenergy.2024.124606",
+  "title": "A decentralized optimization approach for scalable agent-based energy dispatch and congestion management"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 33,
+  "doi": "10.1016/j.apenergy.2025.126895",
+  "title": "Distributionally robust optimization scheduling model for electric power and computing power coordination considering spatiotemporal response"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 32,
+  "doi": "10.1016/j.apenergy.2025.126984",
+  "title": "Physics-guided deep reinforcement learning for optimized data center cooling and waste heat recovery utilizing aquifer thermal energy storage"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 32,
+  "doi": "10.1016/j.apenergy.2024.122983",
+  "title": "Optimizing performance for cooling electronic components using innovative heterogeneous materials"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 31,
+  "doi": "10.1016/j.apenergy.2024.124753",
+  "title": "Advancing energy system optimization via data-centric task-oriented forecasting: An application in PV-battery operation"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 28,
+  "doi": "10.1016/j.apenergy.2025.126407",
+  "title": "Switchable multistage absorption chiller for ultra-low-grade waste heat driven cooling in data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 28,
+  "doi": "10.1016/j.apenergy.2024.123372",
+  "title": "Optimal expansion planning of 5G and distribution systems considering source-network-load-storage coordination"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 27,
+  "doi": "10.1016/j.apenergy.2025.127061",
+  "title": "Operational analysis of the cooling system in a direct liquid-cooled data center: a measurement and simulation study on the impact of supply water temperature"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 27,
+  "doi": "10.1016/j.apenergy.2025.126975",
+  "title": "Physics informed machine learning based predictive control for intelligent operation of edge datacenters"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 27,
+  "doi": "10.1016/j.apenergy.2025.126360",
+  "title": "Establishing nationwide power system vulnerability index across US counties using interpretable machine learning"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 27,
+  "doi": "10.1016/j.apenergy.2024.123733",
+  "title": "Characterization and application of flexible operation region of virtual power plant"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 26,
+  "doi": "10.1016/j.apenergy.2025.127056",
+  "title": "A few-shot learning framework for HVAC fault diagnosis in data centers with minimal data required"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 24,
+  "doi": "10.1016/j.apenergy.2025.126442",
+  "title": "Comprehensive evaluation of all-element flexibility resources in data centers: considering synergistic benefits of computing, electricity, and heat"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 24,
+  "doi": "10.1016/j.apenergy.2025.126289",
+  "title": "Towards carbon neutrality: An advanced hybrid indirect evaporative cooling solution for data centers in hot and humid regions"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 24,
+  "doi": "10.1016/j.apenergy.2024.124397",
+  "title": "To boost waste heat harvesting and power generation through a portable heat pipe battery during high efficient electronics cooling"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 24,
+  "doi": "10.1016/j.apenergy.2024.123666",
+  "title": "Community-based transactive energy market concept for 5th generation district heating and cooling through distributed optimization"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 24,
+  "doi": "10.1016/j.apenergy.2023.122590",
+  "title": "A novel 4-level joint optimal dispatch for demand response of data centers with district autonomy realization"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 23,
+  "doi": "10.1016/j.apenergy.2024.124592",
+  "title": "Multistage data center cooling system for temperature gradation and matching"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 23,
+  "doi": "10.1016/j.apenergy.2024.123967",
+  "title": "Decarbonization by digits: How data factors drive nonlinear sustainable dynamics in manufacturing"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 21,
+  "doi": "10.1016/j.apenergy.2025.127154",
+  "title": "Numerical investigation on a high-temperature data center cooled by combined liquid-cooling and free-cooling - a comprehensive case study"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 21,
+  "doi": "10.1016/j.apenergy.2024.125100",
+  "title": "AlphaDataCenterCooling: A virtual testbed for evaluating operational strategies in data center cooling plants"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 21,
+  "doi": "10.1016/j.apenergy.2024.123798",
+  "title": "Game theory-based virtual machine migration for energy sustainability in cloud data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 20,
+  "doi": "10.1016/j.apenergy.2025.125343",
+  "title": "Privacy-preserving coordinated operation of cross-enterprise data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 20,
+  "doi": "10.1016/j.apenergy.2024.124032",
+  "title": "Waste-heat recovery utilisation for district heating systems under diverse pricing schemes: A bi-level modelling approach"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2023,
+  "cites": 20,
+  "doi": "10.1016/j.apenergy.2023.121990",
+  "title": "Data center excess heat for mealworm farming, an applied analysis for sustainable protein production"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 19,
+  "doi": "10.1016/j.apenergy.2024.123815",
+  "title": "Optimal dynamic thermal management for data center via soft actor-critic algorithm with dynamic control interval and combined-value state space"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 18,
+  "doi": "10.1016/j.apenergy.2025.125973",
+  "title": "Combining direct and indirect free cooling for data centers via transformation into a building-scale heat exchanger"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 17,
+  "doi": "10.1016/j.apenergy.2026.127479",
+  "title": "Advanced phase change material-thermal energy storage for low-carbon heat: materials, reliability, and AI-driven system integration for industry, buildings, and data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 17,
+  "doi": "10.1016/j.apenergy.2025.126031",
+  "title": "Green optimization for micro data centers: Task scheduling for a combined energy consumption strategy"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 16,
+  "doi": "10.1016/j.apenergy.2025.126971",
+  "title": "Harvesting spatial-temporal load migration flexibility of data centers: A chance-constrained bi-level optimization model with endogenously formed risk-reflective locational prices"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 16,
+  "doi": "10.1016/j.apenergy.2025.127049",
+  "title": "From servers to services: modeling data centers as heat-active urban energy prosumers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 16,
+  "doi": "10.1016/j.apenergy.2024.125215",
+  "title": "Evaluation of the cooling effectiveness of air-cooled data centers by energy diagram"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 16,
+  "doi": "10.1016/j.apenergy.2024.124377",
+  "title": "Evaluating seasonal chiller performance using operational data"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 15,
+  "doi": "10.1016/j.apenergy.2024.124820",
+  "title": "Path signature-based life prognostics of Li-ion battery using pulse test data"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 14,
+  "doi": "10.1016/j.apenergy.2026.127561",
+  "title": "Mixture-of-experts based multi-critic deep reinforcement learning for sustainable management of data center microgrids"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 14,
+  "doi": "10.1016/j.apenergy.2026.127510",
+  "title": "Optimal energy portfolio investment strategies for data centers under deep market uncertainty"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 12,
+  "doi": "10.1016/j.apenergy.2026.127495",
+  "title": "Toward a new spatial paradigm of electricity–computing synergy under renewable energy endowments and geographical environmental constraints"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.apenergy.2025.126097",
+  "title": "Enhanced precision data center server power consumption model with temperature estimation based on CPU operating statues"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 11,
+  "doi": "10.1016/j.apenergy.2026.127929",
+  "title": "Toward intelligent and resilient microgrids: A survey of machine learning approaches for renewable energy integration"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 10,
+  "doi": "10.1016/j.apenergy.2026.127841",
+  "title": "Integrated planning of wind–solar–storage–grid systems for private-wire supplied data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 10,
+  "doi": "10.1016/j.apenergy.2026.127679",
+  "title": "Exploring the Demand Response Potential of Liquid-Cooled Data Centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1016/j.apenergy.2025.127177",
+  "title": "Flexible operation of virtual power plant enabled integrated electricity-heating system under multiple uncertainties via distributionally robust model predictive control"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 10,
+  "doi": "10.1016/j.apenergy.2024.123925",
+  "title": "Combined cloud and electricity portfolio optimization for cloud service providers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 9,
+  "doi": "10.1016/j.apenergy.2026.128587",
+  "title": "Huber-CVaR-based distributionally robust bilevel optimization for energy hubs integrating heterogeneous flexibility resources"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.apenergy.2025.127132",
+  "title": "Low-carbon and QoS-aware operation of data centers by AI task splitting and allocation"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.apenergy.2025.126660",
+  "title": "Model predictive control incorporating data correction for LHTES power controlling: Deployment and case study in data center"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.apenergy.2025.126272",
+  "title": "Market-government dual-driven framework for reliability-centric planning of a computation-energy integrated system with data centers"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 9,
+  "doi": "10.1016/j.apenergy.2024.123629",
+  "title": "Superconducting magnetic energy storage based modular interline dynamic voltage restorer for renewable-based MTDC network"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 8,
+  "doi": "10.1016/j.apenergy.2026.127509",
+  "title": "Hybrid power purchase agreements for flexible 24/7 Energy delivery – A comprehensive review of current practices and research pathways"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 8,
+  "doi": "10.1016/j.apenergy.2024.122655",
+  "title": "Efficient harvesting of renewable evaporative energy from atmospheric air through hierarchical nano/microscale shaping of air-water interface"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 7,
+  "doi": "10.1016/j.apenergy.2026.128180",
+  "title": "Revolutionizing thermal Management in Next-Generation AI data centers: Challenges and breakthrough innovations"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1016/j.apenergy.2025.126393",
+  "title": "CAPER: Dual-level physics-data fusion with modular metamodels for reliable generalization in predictive digital twins"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.apenergy.2026.127904",
+  "title": "Quantitative impacts of energy system flexibility provision and design/operation on data center reliability and the key influential parameters"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.apenergy.2026.127454",
+  "title": "Energy-optimized operation of a distributed data center infrastructure located in wind farms: a multi-agent system approach"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.apenergy.2026.127428",
+  "title": "Enabling grid-interactive data center-desalination coordination through thermo-electric coupling-based waste heat utilization"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.apenergy.2026.127369",
+  "title": "Bi-level planning of data centers with coupled electricity-heat-computation system using data-driven scenario generation for representing uncertainties"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.apenergy.2026.128351",
+  "title": "A resilience-aware methodology to support data center optimal allocation considering the transmission grid’s hosting capacity"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.apenergy.2026.127930",
+  "title": "A Bi-level two-stage computing-electric power coupled scheduling model of data center cluster with shared energy storage incorporating non-cooperative and cooperative game"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1016/j.apenergy.2025.126415",
+  "title": "Low‑carbon coordinated operation of data centers and district heating network with heating recovery"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1016/j.apenergy.2026.128231",
+  "title": "Hosting capacity of AI training data centers with PEM support: A two-level optimization approach"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1016/j.apenergy.2026.127371",
+  "title": "Energy optimization for data centers via carbon-aware multi-energy market coordination"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1016/j.apenergy.2026.127448",
+  "title": "Transient power unit efficiency prediction of a small data center through thermal and energetic analyses"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1016/j.apenergy.2026.128414",
+  "title": "Physics-informed machine learning-based adaptive predictive control for energy-efficient hybrid-cooled data centers management"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1016/j.apenergy.2026.128208",
+  "title": "Uncertainty-aware reinforcement learning for joint optimization of data center operations and electricity market bidding"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1016/j.apenergy.2026.127734",
+  "title": "Towards cost-optimal joint electricity-computation management: A novel predict-then-optimize framework"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1016/j.apenergy.2025.127156",
+  "title": "High-speed REPTA algorithm for performance cost optimization in data centers considering workload delay tolerances"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1016/j.apenergy.2025.125931",
+  "title": "AutoPQ: Automating quantile estimation from point forecasts in the context of sustainability"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.apenergy.2026.128861",
+  "title": "The potential welfare gains from curtailment trading under non-firm interconnection"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.apenergy.2026.128842",
+  "title": "Grid-interactive data centers for sustainable and resilient energy systems: Evolution, trends, and future directions"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.apenergy.2026.128499",
+  "title": "A bi-level planning model of integrated energy capacity configuration for data center cluster considering computing-electricity coupling operation and supply-demand uncertainties"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.apenergy.2026.128322",
+  "title": "Beyond arbitrage: How PUE-linked electricity pricing reshapes the selection of data center waste heat recovery strategies in China"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.apenergy.2026.128156",
+  "title": "PLF-IADP-based coordinated scheduling optimization for multiple data centers considering cheating behaviors"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.apenergy.2026.127984",
+  "title": "Temporal causal feature selection for robust machine learning modelling of data center operations"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.apenergy.2026.128836",
+  "title": "Risk-aware coordinated scheduling of battery storage and AI data centers with decoupled multi-layer AI workload models"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.apenergy.2026.128678",
+  "title": "Coordinating electricity and computility in economic dispatch by embedding quantile convex latency surrogates"
+ },
+ {
+  "journal": "Applied Energy",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.apenergy.2026.128602",
+  "title": "Bi-timescale distributionally robust optimization for power-computing-carbon coordination in multi-microgrids with data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 221,
+  "doi": "10.1016/j.energy.2024.132846",
+  "title": "Enhancing data center cooling efficiency and ability: A comprehensive review of direct liquid cooling technologies"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 123,
+  "doi": "10.1016/j.energy.2025.134511",
+  "title": "Unlocking the flexibilities of data centers for smart grid services: Optimal dispatch and design of energy storage systems under progressive loading"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 104,
+  "doi": "10.1016/j.energy.2024.130516",
+  "title": "Development of green data center by configuring photovoltaic power generation and compressed air energy storage systems"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 103,
+  "doi": "10.1016/j.energy.2024.131195",
+  "title": "Experimental study on the immersion liquid cooling performance of high-power data center servers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 64,
+  "doi": "10.1016/j.energy.2023.129679",
+  "title": "Life-cycle-based multi-objective optimal design and analysis of distributed multi-energy systems for data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 59,
+  "doi": "10.1016/j.energy.2024.130462",
+  "title": "Research on collaborative scheduling of internet data center and regional integrated energy system based on electricity-heat-water coupling"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 58,
+  "doi": "10.1016/j.energy.2024.132977",
+  "title": "An Alternative Reinforcement Learning (ARL) control strategy for data center air-cooled HVAC systems"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 57,
+  "doi": "10.1016/j.energy.2024.130304",
+  "title": "An advanced control strategy of hybrid cooling system with cold water storage system in data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 53,
+  "doi": "10.1016/j.energy.2024.134013",
+  "title": "Enhancing third-generation district heating networks with data centre waste heat recovery: analysis of a case study in Italy"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 51,
+  "doi": "10.1016/j.energy.2024.132325",
+  "title": "Performance analysis of compression-assisted absorption refrigeration-heating system for waste heat recovery of liquid-cooling data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 51,
+  "doi": "10.1016/j.energy.2023.129370",
+  "title": "Balanced comparative assessment of thermal performance and energy efficiency for three cooling solutions in data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 49,
+  "doi": "10.1016/j.energy.2023.129889",
+  "title": "Experimental study on direct evaporative cooling for free cooling of data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 45,
+  "doi": "10.1016/j.energy.2024.130925",
+  "title": "A global optimization method for data center air conditioning water systems based on predictive optimization control"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 43,
+  "doi": "10.1016/j.energy.2023.129641",
+  "title": "Enhancing energy efficiency of air conditioning system through optimization of PCM-based cold energy storage tank: A data center case study"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 40,
+  "doi": "10.1016/j.energy.2024.131395",
+  "title": "Comprehensive transferability assessment of short-term cross-building-energy prediction using deep adversarial network transfer learning"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 39,
+  "doi": "10.1016/j.energy.2025.136400",
+  "title": "Integrated management of workloads and energy system for data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 37,
+  "doi": "10.1016/j.energy.2023.129522",
+  "title": "Cooperative online schedule of interconnected data center microgrids with shared energy storage"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 36,
+  "doi": "10.1016/j.energy.2025.136621",
+  "title": "Experimental proof of a model-based real-time control of adsorption chillers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 36,
+  "doi": "10.1016/j.energy.2023.130195",
+  "title": "Performance prediction and optimization of annular thermoelectric generators based on a comprehensive surrogate model"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 35,
+  "doi": "10.1016/j.energy.2024.132037",
+  "title": "Experimental study on the thermal performance of aluminum three-dimensional vapor chamber heat sink with a louvered-fin stacked evaporator wick for data center servers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 34,
+  "doi": "10.1016/j.energy.2025.134934",
+  "title": "A new framework for evaluating and enhancing the performance of district heating systems integrated with data centres using short-term thermal energy storage"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 34,
+  "doi": "10.1016/j.energy.2024.130294",
+  "title": "A novel data center air conditioner and its application scheme balancing high-efficiency cooling and waste heat recovery: Environmental and economic analysis"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 33,
+  "doi": "10.1016/j.energy.2025.136206",
+  "title": "A novel multi-objective Stackelberg game model for multi-energy dynamic pricing and flexible scheduling in distributed multi-energy system"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 33,
+  "doi": "10.1016/j.energy.2024.132958",
+  "title": "Techno-economic analysis on a hybrid system with carbon capture and energy storage for liquefied natural gas cold energy utilization"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 32,
+  "doi": "10.1016/j.energy.2025.137934",
+  "title": "A multi-objective bilevel planning for data center integrated energy systems with waste heat utilization"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 32,
+  "doi": "10.1016/j.energy.2023.130185",
+  "title": "Distributionally robust planning for data center park considering operational economy and reliability"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 31,
+  "doi": "10.1016/j.energy.2025.136536",
+  "title": "Thermodynamic analysis and evaluation of a sub-ambient synergistic Carnot battery for external waste heat recovery and data-center cooling: A preliminary investigation"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 31,
+  "doi": "10.1016/j.energy.2024.131637",
+  "title": "Study of dynamic performance of PEMFC-based CCHP system in a data center based on real-time load and a novel synergistic control method with variable working conditions"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 29,
+  "doi": "10.1016/j.energy.2025.137110",
+  "title": "Multi-objective multi-stage distributionally robust chance-constrained low-carbon planning model for a novel integrated multi-energy microgrids incorporating data center considering real-time workload response and multiple uncertainties"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 29,
+  "doi": "10.1016/j.energy.2025.135838",
+  "title": "Dynamic performance of an integrated heat pump system coupled free cooling and waste heat recovery in data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 28,
+  "doi": "10.1016/j.energy.2025.134823",
+  "title": "MILP optimization of the multi-heat pump waste heat recovery system integrated with full-free cooling data center through lake water"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 27,
+  "doi": "10.1016/j.energy.2024.133991",
+  "title": "A novel two-stage energy sharing method for data center cluster considering ‘Carbon-Green Certificate’ coupling mechanism"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 25,
+  "doi": "10.1016/j.energy.2025.138509",
+  "title": "A Stackelberg-game based bi-level scheduling model of data center combined with shared energy storage considering price linkage and demand response"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 25,
+  "doi": "10.1016/j.energy.2025.135853",
+  "title": "Heat transfer dependence of power usage effectiveness of an augmented two-phase immersion cooling system for high-power servers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 25,
+  "doi": "10.1016/j.energy.2023.129336",
+  "title": "Study on the impacts of refrigerant leakage on the performance and reliability of datacenter composite air conditioning system"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 23,
+  "doi": "10.1016/j.energy.2025.139888",
+  "title": "Collaborative model predictive control for indirect evaporative cooling systems in data centers based on dynamic hot-spot tracking"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 23,
+  "doi": "10.1016/j.energy.2025.136936",
+  "title": "Impact of coolant distribution design on server-level thermal management in data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 23,
+  "doi": "10.1016/j.energy.2025.135385",
+  "title": "Feasibility analysis of multi-mode data center liquid cooling system integrated with Carnot battery energy storage module"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 22,
+  "doi": "10.1016/j.energy.2024.133391",
+  "title": "High-power-density adsorption chiller driven by data center waste heat using encapsulated composite as adsorbent"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 21,
+  "doi": "10.1016/j.energy.2025.137232",
+  "title": "Optimal coordinated management of integrated electricity-heat-computation systems in geographically distributed data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 21,
+  "doi": "10.1016/j.energy.2024.133846",
+  "title": "Data-driven optimization of two novel geothermal-powered systems integrating LNG regasification with thermoelectric generation for eco-friendly seawater desalination and data center cooling"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 20,
+  "doi": "10.1016/j.energy.2025.139240",
+  "title": "Comprehensive assessment of coolants used single-phase immersion cooling data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 20,
+  "doi": "10.1016/j.energy.2025.138925",
+  "title": "Reinforcing operational performance through a robust hybrid control approach for hydrogen and photovoltaic systems integration in sustainable energy networks"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 20,
+  "doi": "10.1016/j.energy.2024.132575",
+  "title": "Optimization operation of data Center's distributed air conditioning system based on supply-demand matching"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 19,
+  "doi": "10.1016/j.energy.2025.135802",
+  "title": "Research on collaborative control strategy of cold storage and IT workload migration in data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 18,
+  "doi": "10.1016/j.energy.2023.129797",
+  "title": "Optimal supply air temperature with respect to data center operational stability and energy efficiency in a row-based cooling system under fault conditions"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 18,
+  "doi": "10.1016/j.energy.2023.129392",
+  "title": "Visualization study of co-existing boiling and condensation heat transfer in a confined flat thermosyphon"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 17,
+  "doi": "10.1016/j.energy.2025.138398",
+  "title": "Development of a robust data-driven surrogate model to improve energy flexibility of an integrated district heating system with a thermal storage system"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 17,
+  "doi": "10.1016/j.energy.2025.136066",
+  "title": "Experimental study on the heat transfer performance of a gravity-assisted separated heat pipe for high-power chip cooling"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 17,
+  "doi": "10.1016/j.energy.2024.133866",
+  "title": "The influence of uncertainty parameters on the double-layer model predictive control strategy for the collaborative operation of chiller and cold storage tank in data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 15,
+  "doi": "10.1016/j.energy.2026.140076",
+  "title": "Large-scale long-distance data center waste heat district heating system: Exergy analysis, system performance, and application"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 15,
+  "doi": "10.1016/j.energy.2025.138723",
+  "title": "Simulation and optimization research of coupled heating system using data center waste heat and solar energy based on seasonal soil heat storage"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2026.140267",
+  "title": "Equilibrium-based electricity-computation collaborative scheduling for data centers integrated with seawater pumped storage hydropower"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2025.139523",
+  "title": "Performance of a hybrid cold plate system with waste heat recovery in data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2025.138411",
+  "title": "Bias calibration and error propagation adjustment for ML-based time series forecasting: A systematic study for PJM’s electricity load forecast amid Virginia’s data center surge"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2025.138389",
+  "title": "Optimization of a free cooling system integrated with cold thermal energy storage in data center based on model predictive control"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2025.137502",
+  "title": "Energy-efficient optimization method for air conditioning terminal systems in IDC based on genetic algorithm"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2024.132821",
+  "title": "Physics-based machine learning optimization of thermoelectric assembly for maximizing waste heat recovery"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2024.131392",
+  "title": "Multi-source self-supervised domain adaptation network for VRLA battery anomaly detection of data center under non-ideal conditions"
+ },
+ {
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 14,
+  "doi": "10.1016/j.energy.2023.129513",
+  "title": "A new data mining strategy for performance evaluation of a shared energy recovery system integrated with data centres and district heating networks"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1016/j.energy.2025.138647",
+  "title": "Absorption refrigeration heating pump system for year-round waste heat recovery in liquid-cooled data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1016/j.energy.2025.137478",
+  "title": "Experimental study of a dual-loop cooling system for data centers: A combined active and passive cooling approach"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1016/j.energy.2025.135714",
+  "title": "Online energy conservation scheduling for geo-distributed data centers with hybrid data-driven and knowledge-driven approach"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 13,
+  "doi": "10.1016/j.energy.2024.133540",
+  "title": "Energy saving potential of passive radiative cool coating in high-rise data center with neighboring infrastructure"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.energy.2025.138648",
+  "title": "Multi-objective optimal design of hybrid liquid cooling system with manifold microchannels for data center server thermal management"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.energy.2025.138395",
+  "title": "A novel two-stage multi-energy sharing model for data center-based microgrids considering joint grouping and matching priority"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.energy.2025.137689",
+  "title": "Bi-level optimization and sustainability assessment of data center integrated energy system based on emergy theory"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.energy.2025.136476",
+  "title": "Experience knowledge decomposition – Data generation: Enhanced multi-step short-term cooling load predictions in data centres with data shortage issues"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1016/j.energy.2025.136407",
+  "title": "Energy-exergy-emergy optimization analysis designed for combined cooling and power systems driven by proton-exchange membrane fuel cell"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2026.141277",
+  "title": "Sustainable digital infrastructure and firm-level energy consumption: Evidence from China’s manufacturing sector"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2026.140214",
+  "title": "Experimental study on the energy harvesting performance of semi-active oscillating hydrofoils"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2026.139965",
+  "title": "Co-optimization of thermal-aware workload scheduling with deep reinforcement learning-based cooling control in data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2025.139432",
+  "title": "Experimental investigation of a dual-evaporator pump-driven loop heat pipe composite system for data centers cooling"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2025.135706",
+  "title": "Experimental study on free cooling performance of an integrated cooling system based on loop thermosyphon for data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2025.134427",
+  "title": "Mesoporous silica gels for waste heat recovery and adsorption cooling of Big Data Centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 11,
+  "doi": "10.1016/j.energy.2024.133968",
+  "title": "Holistic method for determining the techno-economic feasibility of waste heat for the planning of the low-temperature district heating systems"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.energy.2025.137400",
+  "title": "High-precision vehicle engine fuel consumption model based on data augmentation"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 9,
+  "doi": "10.1016/j.energy.2025.136188",
+  "title": "Experimental and numerical study on the thermal performance of microencapsulated phase change material slurry (MEPCS) for closed-loop thermosyphon cooling in a data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 9,
+  "doi": "10.1016/j.energy.2024.131398",
+  "title": "The capacity degradation path prediction for the prismatic lithium-ion batteries based on the multi-features extraction with SGPR"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 8,
+  "doi": "10.1016/j.energy.2026.140696",
+  "title": "Multidimensional evaluation of a wind farm-data center hybrid energy storage system considering full life cycle carbon emissions"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 8,
+  "doi": "10.1016/j.energy.2026.140315",
+  "title": "Integrated CFD modeling and experimental validation of single-phase immersion cooling for data center thermal management"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 8,
+  "doi": "10.1016/j.energy.2025.139582",
+  "title": "Enhancing data centre energy efficiency and reliability through hybrid cooling: A topology-optimized integrated cold plate approach"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 8,
+  "doi": "10.1016/j.energy.2025.137510",
+  "title": "A deep agent reinforcement learning-based early adaptive multivariate state estimation fault diagnosis method for multi-mode cooling system in data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 8,
+  "doi": "10.1016/j.energy.2025.137489",
+  "title": "Robust optimal control method based on constrained neural network for liquid-cooled data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 7,
+  "doi": "10.1016/j.energy.2026.141024",
+  "title": "Techno-economic feasibility of a renewable baseload power supply for data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 7,
+  "doi": "10.1016/j.energy.2026.140367",
+  "title": "Comparative energy performance evaluation of high-density data centers using air- and immersion-cooling systems with various economizers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1016/j.energy.2025.139552",
+  "title": "Capacity configuration and optimization of PV/T coupled gas turbine multi-energy cogeneration system for data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1016/j.energy.2025.139324",
+  "title": "Developing an active heat recovery system to boost data centre waste heat utilization: a novel and cost-effective solution for building decarbonisation"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1016/j.energy.2025.137902",
+  "title": "Optimization of energy system retrofitting in urban industrial symbiosis: A case study of heat recovery from a data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1016/j.energy.2025.137773",
+  "title": "Overall-load performance and optimum operation strategy of gas turbine-based combined cooling and power systems considering energy price"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1016/j.energy.2025.137037",
+  "title": "A baseline slope index to detect natural gas microleakage-stressed vegetation considering shadow removal in hyperspectral imagery"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1016/j.energy.2025.135822",
+  "title": "Self-triggered model predictive control for the thermal comfort and energy saving of office buildings"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2026.141426",
+  "title": "Nuclear-driven integrated energy systems to enhance data center sustainability: Multi-objective optimization of energy scheduling, economic performance, and carbon footprint"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2026.141042",
+  "title": "Laser-textured two-phase heat-sink surfaces with cavity-size matching and capillarity-dynamics coupling for high-flux immersion cooling"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2026.140741",
+  "title": "Experimental and numerical investigation of standalone PCM-based cooling for data centers"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2026.140323",
+  "title": "Influence of component arrangement on thermal management in immersion-cooled server boards"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2026.140262",
+  "title": "Investigation of the variable conductance heat pipe (VCHP) for natural cooling in a data center"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2025.139247",
+  "title": "Impact of artificial intelligence energy management technologies on commercial multi-energy consumption"
+ },
+ {
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1016/j.energy.2025.137715",
+  "title": "Performance and carbon emission study of composite air conditioning systems oriented toward oil-free terminal and refrigerant replacement"
+ },
+ {
+  "journal": "Energy",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1016/j.energy.2026.141474",
+  "title": "Enhancing data center energy efficiency: Optimal workload scheduling for integrated power-computing-cooling management"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 239,
+  "doi": "10.1016/j.rser.2023.113777",
+  "title": "Waste heat recoveries in data centers: A review"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 180,
+  "doi": "10.1016/j.rser.2023.114236",
+  "title": "A review of borehole thermal energy storage and its integration into district heating systems"
+ },
+ {
+  "journal": "RSER",
+  "year": 2024,
+  "cites": 173,
+  "doi": "10.1016/j.rser.2024.115039",
+  "title": "Review of thermal management of electronics and phase change materials"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 114,
+  "doi": "10.1016/j.rser.2025.115863",
+  "title": "Data center waste heat for district heating networks: A review"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 102,
+  "doi": "10.1016/j.rser.2023.114019",
+  "title": "A review on the decarbonization of high-performance computing centers"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 101,
+  "doi": "10.1016/j.rser.2023.113882",
+  "title": "Review of enhancing boiling and condensation heat transfer: Surface modification"
+ },
+ {
+  "journal": "RSER",
+  "year": 2024,
+  "cites": 84,
+  "doi": "10.1016/j.rser.2024.114793",
+  "title": "Application of robust optimized spatiotemporal load management of data centers for renewable curtailment mitigation"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 73,
+  "doi": "10.1016/j.rser.2023.113707",
+  "title": "Thermal management in legacy air-cooled data centers: An overview and perspectives"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 68,
+  "doi": "10.1016/j.rser.2025.116097",
+  "title": "Integration and interaction of next-generation AI-focused data centers with smart grids and district energy systems: The state-of-the-art, opportunities and challenges"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 58,
+  "doi": "10.1016/j.rser.2023.113761",
+  "title": "Dynamic thermal environment management technologies for data center: A review"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 56,
+  "doi": "10.1016/j.rser.2025.116159",
+  "title": "A systematic review of electricity demand for large language models: evaluations, challenges, and solutions"
+ },
+ {
+  "journal": "RSER",
+  "year": 2024,
+  "cites": 55,
+  "doi": "10.1016/j.rser.2024.114992",
+  "title": "Reducing district heating carbon dioxide emissions with data center waste heat – Region perspective"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 52,
+  "doi": "10.1016/j.rser.2025.116664",
+  "title": "Toward sustainable data center operation: A review on existing infrastructures, integrated smart energy management frameworks, and future perspectives"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 52,
+  "doi": "10.1016/j.rser.2025.115994",
+  "title": "Efficient two-phase liquid cooling and optimization technology on the chip side based on high-power data centers: Summary and prospects"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 37,
+  "doi": "10.1016/j.rser.2026.116729",
+  "title": "Microchannel heat sinks for cold plate liquid cooling in data centers: Advances, evaluations and prospects"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 36,
+  "doi": "10.1016/j.rser.2026.116861",
+  "title": "Reviewing the socio-technical dynamics of AI, data centers and digitalization on energy and the environment"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 34,
+  "doi": "10.1016/j.rser.2025.115615",
+  "title": "A review of flow boiling heat transfer: Theories, new methods and emerging applications"
+ },
+ {
+  "journal": "RSER",
+  "year": 2024,
+  "cites": 31,
+  "doi": "10.1016/j.rser.2024.114619",
+  "title": "Potential of solar photovoltaics and waste heat utilization in cold climate data centers. Case study: Finland and northern Japan"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 21,
+  "doi": "10.1016/j.rser.2025.115832",
+  "title": "Utilization of low-grade thermal energy for residential applications: A review of the existing and potential technologies"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 20,
+  "doi": "10.1016/j.rser.2026.116734",
+  "title": "Review of recent advancing pool boiling heat transfer through surface engineering"
+ },
+ {
+  "journal": "RSER",
+  "year": 2024,
+  "cites": 19,
+  "doi": "10.1016/j.rser.2024.114875",
+  "title": "Geospatial characterization of low-temperature heating and cooling demand in residential, commercial, manufacturing, agricultural, and data center sectors for potential geothermal applications in the United States"
+ },
+ {
+  "journal": "RSER",
+  "year": 2023,
+  "cites": 19,
+  "doi": "10.1016/j.rser.2023.113857",
+  "title": "Spatial parameters and methodological approaches in solar potential assessment - State-of-the-art"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 18,
+  "doi": "10.1016/j.rser.2026.116786",
+  "title": "Single-phase immersion cooling for data centers and HPC: Recent advances and system-level challenges"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 18,
+  "doi": "10.1016/j.rser.2025.116176",
+  "title": "Guidelines for assessments of the global information and communication technology sector's direct energy use and climate impact: Key aspects and future scenarios"
+ },
+ {
+  "journal": "RSER",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1016/j.rser.2025.116688",
+  "title": "Heat pipe integration in vapour compression refrigeration: Refrigerant-side enhancement, air-side heat recovery, and electronics thermal management"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 6,
+  "doi": "10.1016/j.rser.2026.117298",
+  "title": "Evolving from heavy power burden to grid resilience supporter: A review of the role of data centers interacting with power grid"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.rser.2026.117213",
+  "title": "Can renewable energy meet the surging power demand of artificial intelligence? A systematic review"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.rser.2026.117165",
+  "title": "A review on AI-powered safety management of battery energy storage system"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1016/j.rser.2026.117103",
+  "title": "Advances in cooling technologies for data center: From carbon source to carbon sink"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.rser.2026.117394",
+  "title": "Financial participation and compensation schemes in the European wind energy sector: A systematic classification and assessment (2006–2025)"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.rser.2026.117252",
+  "title": "Microchannel cooling for high heat flux electronics and sustainable energy systems: Structures, mechanisms, and engineering challenges"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.rser.2026.116852",
+  "title": "From water to dielectric fluids: Pool boiling research under pressure and subcooling for next-generation cooling"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.rser.2026.117569",
+  "title": "Energy infrastructure for AI data centers: A critical review of grid integration, techno-economic challenges, and future pathways"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.rser.2026.117302",
+  "title": "Engineering two-phase cooling for high-flux electronics: From nucleation dynamics to transport-limited CHF and physics-informed design"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.rser.2026.117000",
+  "title": "Review of tools and methods to identify excess heat potentials in district heating"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.rser.2026.117694",
+  "title": "Cybersecurity in DC microgrids: Threat taxonomy, detection techniques, resilient control, and open challenges"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.rser.2026.117531",
+  "title": "A comprehensive review of phase change heat transfer enhancement with particular focus on nano/microscale liquid film"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.rser.2026.117529",
+  "title": "Deep underground energy storage solutions for data centers driven by artificial intelligence energy consumption"
+ },
+ {
+  "journal": "RSER",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.rser.2026.117460",
+  "title": "Data centers in integrated energy systems: A comprehensive review of sustainability evaluation, multi-energy coupling, and cross-timescale flexibility"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1016/j.crsus.2026.100823",
+  "title": "Strategic data center siting can mitigate trade-offs between decarbonization and digitalization in Japan"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1016/j.crsus.2026.100755",
+  "title": "Workload-flexible data centers reduce renewable curtailment in Europe’s net-zero energy system"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 2,
+  "doi": "10.1016/j.crsus.2026.100788",
+  "title": "Theoretical limits and reform needed for AI data center-grid interconnection"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.crsus.2026.100865",
+  "title": "The case for integrated assessment to design data centers of the future"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.crsus.2026.100862",
+  "title": "Targeted energy system interventions offer a path to lower data center emissions in China"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.crsus.2026.100870",
+  "title": "The data center dilemma"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.crsus.2026.100855",
+  "title": "Data centers’ environmental impacts extend beyond carbon emissions"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.crsus.2026.100866",
+  "title": "Making sustainability central to the data centers of the future"
+ },
+ {
+  "journal": "Cell Rep Sustain",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1016/j.crsus.2026.100820",
+  "title": "The role of small modular reactors in powering data centers for a sustainable digital economy"
+ },
+ {
+  "journal": "Joule",
+  "year": 2026,
+  "cites": 66,
+  "doi": "10.1016/j.joule.2026.102430",
+  "title": "Energy use of AI inference, efficiency pathways, and test-time scaling"
+ },
+ {
+  "journal": "Joule",
+  "year": 2024,
+  "cites": 58,
+  "doi": "10.1016/j.joule.2024.07.018",
+  "title": "To better understand AI’s growing energy use, analysts need a data revolution"
+ },
+ {
+  "journal": "Joule",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1016/j.joule.2026.102647",
+  "title": "Governing AI infrastructure on decarbonizing grids"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 179,
+  "doi": "10.1109/tpds.2024.3360448",
+  "title": "Multi-Agent Deep Reinforcement Learning Framework for Renewable Energy-Aware Workflow Scheduling on Distributed Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2023,
+  "cites": 66,
+  "doi": "10.1109/tpds.2023.3311767",
+  "title": "Joint Deployment and Request Routing for Microservice Call Graphs in Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 38,
+  "doi": "10.1109/tpds.2024.3357715",
+  "title": "EvoGWP: Predicting Long-Term Changes in Cloud Workloads Using Deep Graph-Evolution Learning"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 29,
+  "doi": "10.1109/tpds.2024.3470074",
+  "title": "GreenFlow: A Carbon-Efficient Scheduler for Deep Learning Workloads"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 27,
+  "doi": "10.1109/tpds.2024.3425931",
+  "title": "Adaptive QoS-Aware Microservice Deployment With Excessive Loads via Intra- and Inter-Datacenter Scheduling"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 21,
+  "doi": "10.1109/tpds.2024.3467212",
+  "title": "Two-Timescale Joint Optimization of Task Scheduling and Resource Scaling in Multi-Data Center System Based on Multi-Agent Deep Reinforcement Learning"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 17,
+  "doi": "10.1109/tpds.2024.3371332",
+  "title": "HitGNN: High-Throughput GNN Training Framework on CPU+Multi-FPGA Heterogeneous Platform"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 16,
+  "doi": "10.1109/tpds.2025.3538525",
+  "title": "Energy Efficient and Multi-Resource Optimization for Virtual Machine Placement by Improving MOEA/D"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 13,
+  "doi": "10.1109/tpds.2024.3497792",
+  "title": "The Impact of Service Demand Variability on Data Center Performance"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 12,
+  "doi": "10.1109/tpds.2025.3631654",
+  "title": "D3T: Dual-Timescale Optimization of Task Scheduling and Thermal Management for Energy Efficient Geo-Distributed Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 11,
+  "doi": "10.1109/tpds.2024.3521582",
+  "title": "Co-Designing Transformer Architectures for Distributed Inference With Low Communication"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 11,
+  "doi": "10.1109/tpds.2024.3494879",
+  "title": "Retrospecting Available CPU Resources: SMT-Aware Scheduling to Prevent SLA Violations in Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 11,
+  "doi": "10.1109/tpds.2024.3493959",
+  "title": "Edge Data Deduplication Under Uncertainties: A Robust Optimization Approach"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 11,
+  "doi": "10.1109/tpds.2024.3367933",
+  "title": "INT-Label: Lightweight In-Band Network-Wide Telemetry via Distributed Labeling"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1109/tpds.2025.3527649",
+  "title": "Chasing Common Knowledge: Joint Large Model Selection and Pulling in MEC With Parameter Sharing"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 9,
+  "doi": "10.1109/tpds.2024.3522085",
+  "title": "Online Elastic Resource Provisioning With QoS Guarantee in Container-Based Cloud Computing"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 9,
+  "doi": "10.1109/tpds.2024.3521016",
+  "title": "AsyncFedGAN: An Efficient and Staleness-Aware Asynchronous Federated Learning Framework for Generative Adversarial Networks"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 9,
+  "doi": "10.1109/tpds.2024.3477431",
+  "title": "FastLoad: Speeding Up Data Loading of Both Sparse Matrix and Vector for SpMV on GPUs"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 8,
+  "doi": "10.1109/tpds.2024.3470532",
+  "title": "GeoDeploy: Geo-Distributed Application Deployment Using Benchmarking"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tpds.2025.3566766",
+  "title": "An Acceleration Framework for Deep Reinforcement Learning Using Heterogeneous Systems"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tpds.2025.3532467",
+  "title": "Monte: SFCs Migration Scheme in the Distributed Programmable Data Plane"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1109/tpds.2024.3466891",
+  "title": "VisionAGILE: A Versatile Domain-Specific Accelerator for Computer Vision Tasks"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1109/tpds.2024.3357532",
+  "title": "CloudSimPer: Simulating Geo-Distributed Datacenters Powered by Renewable Energy Mix"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 6,
+  "doi": "10.1109/tpds.2025.3639682",
+  "title": "A Survey on Machine Learning-Based HPC I/O Analysis and Optimization"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1109/tpds.2025.3557610",
+  "title": "Distributed and Adaptive Partitioning for Large Graphs in Geo-Distributed Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 5,
+  "doi": "10.1109/tpds.2024.3462092",
+  "title": "Efficient Inference for Pruned CNN Models on Mobile Devices With Holistic Sparsity Alignment"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 5,
+  "doi": "10.1109/tpds.2024.3404394",
+  "title": "RR-Compound: RDMA-Fused gRPC for Low Latency, High Throughput, and Easy Interface"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1109/tpds.2026.3674891",
+  "title": "Scalable and Efficient Reinforcement Learning for Virtual Machine Rescheduling in Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 4,
+  "doi": "10.1109/tpds.2025.3597149",
+  "title": "Rethinking Virtual Machines Live Migration for Memory Disaggregation"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 4,
+  "doi": "10.1109/tpds.2025.3558885",
+  "title": "Symmetric Properties and Two Variants of Shuffle-Cubes"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 4,
+  "doi": "10.1109/tpds.2024.3453872",
+  "title": "Towards Efficient Graph Processing in Geo-Distributed Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1109/tpds.2026.3668647",
+  "title": "UniOrch: A Unified Mixed Framework for High-Efficiency LLM Training on Heterogeneous AI Chips"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1109/tpds.2025.3574481",
+  "title": "GIF-FHE: A Comprehensive Implementation and Evaluation of GPU-Accelerated FHE With Integer and Floating-Point Computing Power"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 3,
+  "doi": "10.1109/tpds.2025.3563457",
+  "title": "Beehive: Decentralised High-Frequency Small Tasks Scheduling in Large Clusters"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 3,
+  "doi": "10.1109/tpds.2024.3508275",
+  "title": "Slark: A Performance Robust Decentralized Inter-Datacenter Deadline-Aware Coflows Scheduling Framework With Local Information"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 3,
+  "doi": "10.1109/tpds.2024.3354418",
+  "title": "Suppressing the Interference Within a Datacenter: Theorems, Metric and Strategy"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tpds.2025.3624245",
+  "title": "Kairos: Deterministic Scheduling Enhanced by User Collaboration for Deep Learning Workloads"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tpds.2025.3620384",
+  "title": "FEditor: Consecutive Task Placement With Adjustable Shapes Using FPGA State Frames"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tpds.2025.3549310",
+  "title": "Productivity, Portability, Performance, and Reproducibility: Data-Centric Python"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 2,
+  "doi": "10.1109/tpds.2024.3400594",
+  "title": "AdaptChain: Adaptive Data Sharing and Synchronization for NFV Systems on Heterogeneous Architectures"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 2,
+  "doi": "10.1109/tpds.2024.3366571",
+  "title": "Analysis and Reproducibility of “Productivity, Portability, Performance: Data-Centric Python”"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tpds.2026.3704709",
+  "title": "MAX-SM: High-Utilization Dynamic SM Partitioning for Heterogeneous Workloads on Multitasking Chiplet-Based GPUs"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tpds.2026.3690672",
+  "title": "A Rescheduling Mechanism for Cloud Data Centers Leveraging Dynamic Fault-Tolerant Classification"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tpds.2026.3692348",
+  "title": "Geo-Distributed Leader Management of Consensus Protocol: Modeling, Analysis, and Implementation"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tpds.2026.3657959",
+  "title": "On the Performance of SMASH: A Non-Preemptive Window-Based Scheduler for Multiserver Jobs"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 1,
+  "doi": "10.1109/tpds.2025.3638703",
+  "title": "Scheduling Jobs Under a Variable Number of Processors"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 1,
+  "doi": "10.1109/tpds.2025.3539534",
+  "title": "Flips: A Flexible Partitioning Strategy Near Memory Processing Architecture for Recommendation System"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 1,
+  "doi": "10.1109/tpds.2024.3418620",
+  "title": "Pyxis: Scheduling Mixed Tasks in Disaggregated Datacenters"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2023,
+  "cites": 1,
+  "doi": "10.1109/tpds.2023.3336703",
+  "title": "Understanding the Impact of Arbitration in MZI-Based Beneš Switching Fabrics"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tpds.2026.3754137",
+  "title": "INSANE: Cloud-Native Kernel-Bypass Networking Made Easy"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tpds.2026.3728847",
+  "title": "Collaborative Large Model Caching and Inference Offloading With Parameter Sharing in MEC"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tpds.2026.3672185",
+  "title": "Unlocking SSD Parallelism: A High-Performance B$^\\epsilon$ε-Tree Framework for OCSSDs"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tpds.2026.3658162",
+  "title": "Flexible Performant Tensor Contractions on GPUs"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tpds.2026.3758869",
+  "title": "Morpheus: Dynamic-Granularity DRAM Cache for CXL-Based Disaggregated Memory"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 0,
+  "doi": "10.1109/tpds.2025.3639066",
+  "title": "Cross-Rack Aware Recycle Technique in Erasure-Coded Data Centers"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2025,
+  "cites": 0,
+  "doi": "10.1109/tpds.2025.3549281",
+  "title": "Guest Editorial:Special Section on SC22 Student Cluster Competition"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 0,
+  "doi": "10.1109/tpds.2024.3372291",
+  "title": "Critique of “Productivity, Portability, Performance Data-Centric Python” by SCC Team From Sun Yat-sen University"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2024,
+  "cites": 0,
+  "doi": "10.1109/tpds.2024.3355441",
+  "title": "Reproducing Performance of Data-Centric Python by SCC Team From National Tsing Hua University"
+ },
+ {
+  "journal": "IEEE TPDS",
+  "year": 2023,
+  "cites": 0,
+  "doi": "10.1109/tpds.2023.3333805",
+  "title": "Critique of “Productivity, Portability, Performance: Data-Centric Python” by SCC Team From Zhejiang University"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2023,
+  "cites": 54,
+  "doi": "10.1109/tsusc.2023.3346332",
+  "title": "Thermal Modeling and Thermal-Aware Energy Saving Methods for Cloud Data Centers: A Review"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2024,
+  "cites": 47,
+  "doi": "10.1109/tsusc.2024.3391791",
+  "title": "CFWS: DRL-Based Framework for Energy Cost and Carbon Footprint Optimization in Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 42,
+  "doi": "10.1109/tsusc.2025.3542779",
+  "title": "Power Management Optimization for Data Centers: A Power Supply Perspective"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2024,
+  "cites": 42,
+  "doi": "10.1109/tsusc.2024.3520969",
+  "title": "Game-Theoretic Deep Reinforcement Learning to Minimize Carbon Emissions and Energy Costs for AI Inference Workloads in Geo-Distributed Data Centers"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 29,
+  "doi": "10.1109/tsusc.2025.3526192",
+  "title": "Adaptive Capacity Provisioning for Carbon-Aware Data Centers: A Digital Twin-Based Approach"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 25,
+  "doi": "10.1109/tsusc.2025.3538817",
+  "title": "Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 21,
+  "doi": "10.1109/tsusc.2025.3544430",
+  "title": "Training Green AI Models Using Elite Samples"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2024,
+  "cites": 20,
+  "doi": "10.1109/tsusc.2024.3379550",
+  "title": "Impacts of Increasing Temperature and Relative Humidity in Air-Cooled Tropical Data Centers"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 19,
+  "doi": "10.1109/tsusc.2025.3611272",
+  "title": "Sustainable AI: Emerging Trends, Impacts, and Future Challenges"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 17,
+  "doi": "10.1109/tsusc.2025.3549001",
+  "title": "An Energy-aware Virtual Machine Scheduling Approach for Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 15,
+  "doi": "10.1109/tsusc.2025.3549687",
+  "title": "$x$PUE: Extending Power Usage Effectiveness Metrics for Cloud Infrastructures"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2023,
+  "cites": 9,
+  "doi": "10.1109/tsusc.2023.3336801",
+  "title": "Is Hot IT a False Economy? An Analysis of Server and Data Center Energy Efficiency as Temperatures Rise"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 8,
+  "doi": "10.1109/tsusc.2025.3542563",
+  "title": "Working Smarter Not Harder: Hybrid Cooling for Deep Learning in Edge Datacenters"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2024,
+  "cites": 6,
+  "doi": "10.1109/tsusc.2024.3351684",
+  "title": "Towards Energy-Efficient and Thermal-Aware Data Placement for Storage Clusters"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2023,
+  "cites": 6,
+  "doi": "10.1109/tsusc.2023.3303637",
+  "title": "A Safe Virtual Machine Scheduling Strategy for Energy Conservation and Privacy Protection of Server Clusters in Cloud Data Centers"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 5,
+  "doi": "10.1109/tsusc.2026.3665882",
+  "title": "Robust Spatiotemporal Optimal Scheduling for Distributed Data Centers With Multiple Uncertainties"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 4,
+  "doi": "10.1109/tsusc.2026.3666670",
+  "title": "Toward a More Effective and Comprehensive Assessment of Data Center Environmental Impact"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 4,
+  "doi": "10.1109/tsusc.2025.3591510",
+  "title": "Adaptive Deep Reinforcement Learning for Efficient Task Scheduling in Green Energy Powered Cloud Data Center"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1109/tsusc.2026.3702249",
+  "title": "Modeling Scenarios for Carbon-Aware Geographic Load Shifting of Compute Workloads"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 3,
+  "doi": "10.1109/tsusc.2026.3660014",
+  "title": "Energy-Aware VM Consolidation Using Similarity-Driven Intelligence in Green Cloud Environments"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2025,
+  "cites": 2,
+  "doi": "10.1109/tsusc.2025.3645150",
+  "title": "Formal Modeling and Analysis of Small-Scale Data Centers Integrating Renewable Energy Using Timed Automata"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tsusc.2026.3695348",
+  "title": "ITD-Aware CPU Power Modeling to Identify Peak-Efficiency Thermal Regions for Sustainable Data Center Operation"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2024,
+  "cites": 1,
+  "doi": "10.1109/tsusc.2024.3392480",
+  "title": "Qin: Unified Hierarchical Cluster-Node Scheduling for Heterogeneous Datacenters"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsusc.2026.3720619",
+  "title": "A Transportation Problem–Based Heuristic for Energy-Efficient Scheduling of Serverless Workflow Applications"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsusc.2026.3755693",
+  "title": "DecFLDiff: Decentralized Semi-Supervised Federated Learning for Vehicular Networks Based on Diffusion Model"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsusc.2026.3759473",
+  "title": "Data Center Demand Response With QoS Assurance Under Performance Variation"
+ },
+ {
+  "journal": "IEEE TSUSC",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tsusc.2026.3760403",
+  "title": "Energy Efficiency Optimization of Data Center Liquid Cooling Systems via Offline Multi-Agent Reinforcement Learning"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 70,
+  "doi": "10.1109/tii.2024.3393569",
+  "title": "A Privacy-Preserving Distributed Economic Dispatch Method for Integrated Port Microgrid and Computing Power Network"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 35,
+  "doi": "10.1109/tii.2024.3476516",
+  "title": "Chaotic Encryption Using Hybrid Evolution Cellular Automata and 4D Modulation for Data Centers"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2023,
+  "cites": 31,
+  "doi": "10.1109/tii.2023.3313655",
+  "title": "Cross-Sensor Correlative Feature Learning and Fusion for Intelligent Fault Diagnosis"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 23,
+  "doi": "10.1109/tii.2024.3495759",
+  "title": "SRCC: Sub-RTT Congestion Control for Lossless Datacenter Networks"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 18,
+  "doi": "10.1109/tii.2024.3384610",
+  "title": "KD-ViT: A Lightweight Method for Online Wear State Recognition of Key Friction Pairs in Axial Piston Pump"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 15,
+  "doi": "10.1109/tii.2024.3435398",
+  "title": "Joint Network Expansion Planning With Internet Data Center and Charging Stations for EV Sharing System"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 13,
+  "doi": "10.1109/tii.2025.3567376",
+  "title": "ARS: Adaptive Routing System for Heterogeneous Traffic in Industrial Data Centers"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 12,
+  "doi": "10.1109/tii.2024.3405002",
+  "title": "User-Centric HetNet Handover in Industrial Context Based on Pareto-Efficient Multiagent Transformer"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 12,
+  "doi": "10.1109/tii.2024.3393560",
+  "title": "Low-Energy Resource Classification Algorithm for Cross-Regional Cloud Data Centers Based on K-Means Clustering Algorithm"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 12,
+  "doi": "10.1109/tii.2024.3370215",
+  "title": "HG: Leveraging Hybrid Switching Granularity to Balance Heterogeneous Data Center Traffic Load for Cloud-Based Industrial Applications"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1109/tii.2025.3594051",
+  "title": "Traffic-Aware Load Balancing Based on Deep Reinforcement Learning in Cloud-Based Industrial Data Centers"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 10,
+  "doi": "10.1109/tii.2025.3537291",
+  "title": "The Alliance of SDN and MQTT for the Web of Industrial Things"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 8,
+  "doi": "10.1109/tii.2025.3545092",
+  "title": "Data Purification for Improved Power Dispatch Against Renewable Uncertainty"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 7,
+  "doi": "10.1109/tii.2025.3528574",
+  "title": "Memory Priority Scheduling Algorithm for Cloud Data Center Based on Machine Learning Dynamic Clustering Algorithm"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2024,
+  "cites": 7,
+  "doi": "10.1109/tii.2024.3503776",
+  "title": "Q-Learning-Based Workload Consolidation for Data Centers With Composable Architecture"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1109/tii.2025.3556031",
+  "title": "RasPiDets: A Quasi-Real-Time Defect Detection Method With End-Edge-Cloud Collaboration"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1109/tii.2025.3552709",
+  "title": "PMU Data Compression in Power Systems Using Adaptive Rank-Based Tensor Ring"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 5,
+  "doi": "10.1109/tii.2025.3534404",
+  "title": "Multi-Tasks Joint Network for Anomaly Diagnosis and Inconsistent Identification of VRLA Battery in Large Data Center"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tii.2026.3687574",
+  "title": "TACOS: A Topology-Aware Cooperative Multiagent Framework for Power-Computing Coscheduling in Data Center Microgrids"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tii.2026.3659301",
+  "title": "Reordering-Resilient Multipath Transport for RDMA-Enabled Cloud Datacenters"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 1,
+  "doi": "10.1109/tii.2026.3712050",
+  "title": "Joint Energy Management and Coordinated AIGC Workload Scheduling for Distributed Data Centers: A Diffusion-Aided Reward Shaping Approach"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2025,
+  "cites": 1,
+  "doi": "10.1109/tii.2025.3639439",
+  "title": "In-Network Load Balancing With Fast Congestion Flow Detection for Lossless Data Center Networks"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3694875",
+  "title": "Ensemble Data-Centric Process Monitoring Based on Self-Training Random Subspace PCA Model"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3692684",
+  "title": "PoCo: Joint Optimization of Power and Cooling for Low-Carbon CCHP-Integrated Data Centers"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3714231",
+  "title": "Physics-Embedded Hypermodulated Neural Operator: Enabling Real-Time Thermal Digital Twins in Data Centers"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3725105",
+  "title": "Multiobjective Optimization of Data Center Microgrids via Large Language Model-Assisted Deep Reinforcement Learning"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3733615",
+  "title": "Physics-Informed Distributed Model Predictive Control for Thermally Aware Energy Management in Hyperscale Artificial Intelligence Data Centers"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3741845",
+  "title": "Autonomous Concept Drift Adaptation in Industrial Visual Inspection: A Dual-Memory Active Learning MLOps Framework"
+ },
+ {
+  "journal": "IEEE TII",
+  "year": 2026,
+  "cites": 0,
+  "doi": "10.1109/tii.2026.3734341",
+  "title": "Industrial Informatics Interface for Grid Planning: Data Centers as Virtual Energy Storage via Workload Orchestration"
+ }
+]

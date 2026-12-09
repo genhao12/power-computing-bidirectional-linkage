@@ -1,0 +1,67 @@
+﻿FAIL IEEE Trans. Power Systems data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Power Systems computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Power Systems workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+IEEE Trans. Power Systems              +0
+FAIL IEEE Trans. Smart Grid data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Smart Grid computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Smart Grid workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+IEEE Trans. Smart Grid                 +0
+FAIL IEEE Trans. Sustainable Energy data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Sustainable Energy computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Sustainable Energy workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+IEEE Trans. Sustainable Energy         +0
+FAIL Applied Energy data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Applied Energy computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Applied Energy workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Applied Energy                         +0
+FAIL Energy data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Energy computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Energy workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Energy                                 +0
+FAIL Renewable Energy data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Renewable Energy computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Renewable Energy workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Renewable Energy                       +0
+FAIL Renew. Sustain. Energy Rev. data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Renew. Sustain. Energy Rev. computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Renew. Sustain. Energy Rev. workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Renew. Sustain. Energy Rev.            +0
+FAIL Advances in Applied Energy data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Advances in Applied Energy computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Advances in Applied Energy workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Advances in Applied Energy             +0
+FAIL Cell Reports Sustainability data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Cell Reports Sustainability computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Cell Reports Sustainability workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Cell Reports Sustainability            +0
+FAIL Nature Energy data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Nature Energy computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Nature Energy                          +0
+FAIL Joule data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Joule                                  +5
+FAIL Nature Communications data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Nature Communications computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Nature Communications workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Nature Communications                  +0
+FAIL IEEE Trans. Parallel Distrib. Syst. data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Parallel Distrib. Syst. computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Parallel Distrib. Syst. workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+IEEE Trans. Parallel Distrib. Syst.    +0
+FAIL IEEE Trans. Cloud Computing data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Cloud Computing computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Cloud Computing workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+IEEE Trans. Cloud Computing            +0
+FAIL IEEE Trans. Sustainable Computing data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Sustainable Computing computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL IEEE Trans. Sustainable Computing workload migration JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+IEEE Trans. Sustainable Computing      +0
+FAIL Energy Conversion and Management data center JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL Energy Conversion and Management computing power JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+Energy Conversion and Management       +1
+TOTAL 6
+2026|Energy Conversion and Management|Modelling of self-heating in open-air woodchip storage piles: an ambient humidity-sensitive approach to predict moisture migration and temperature dynamics
+2026|Joule|Disentangling ion migration from artifacts in high-fidelity ToF-SIMS depth profiling of perovskite solar cells
+2025|Joule|Carboxyl-functionalized perovskite enables ALD growth of a compact and uniform ion migration barrier
+2025|Joule|Surveying the potential of flexible and high-specific-power photovoltaic assemblies and arrays for space applications
+2024|Joule|Overcoming ionic migration in perovskite solar cells through alkali metals
+2024|Joule|Toolsets for assessing ionic migration in halide perovskites

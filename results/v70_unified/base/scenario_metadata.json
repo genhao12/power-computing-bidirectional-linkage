@@ -1,0 +1,12 @@
+{
+  "name": "base",
+  "seed": 20261207,
+  "slots": 24,
+  "dt_hours": 1.0,
+  "total_system_load_mwh": 5853.502351016621,
+  "total_renewable_available_mwh": 2891.5314433204985,
+  "total_interactive_mwh": 150.0,
+  "total_batch_mwh": 362.48940000000005,
+  "n_tasks": 30,
+  "n_sites": 3
+}

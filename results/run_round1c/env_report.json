@@ -1,0 +1,49 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+  "python_executable": "D:\\Anaconda\\python.exe",
+  "packages": {
+    "numpy": {
+      "installed": true,
+      "version": "1.24.4"
+    },
+    "pandas": {
+      "installed": true,
+      "version": "2.3.3"
+    },
+    "scipy": {
+      "installed": true,
+      "version": "1.11.4"
+    },
+    "gurobipy": {
+      "installed": true,
+      "version": "10.0.1"
+    },
+    "pypower": {
+      "installed": true,
+      "version": "5.1.19"
+    },
+    "yaml": {
+      "installed": true,
+      "version": "6.0"
+    },
+    "matplotlib": {
+      "installed": true,
+      "version": "3.5.2"
+    }
+  },
+  "gurobi": {
+    "license_file_found": "D:\\Programs\\gurobi\\win64\\bin\\gurobi.lic",
+    "env_GRB_LICENSE_FILE": "D:\\Programs\\gurobi\\win64\\bin\\gurobi.lic",
+    "gurobipy_version": "10.0.1",
+    "ok": true,
+    "status": 2,
+    "status_text": "OPTIMAL",
+    "obj": 1.0,
+    "solver_version": "10.0.1"
+  },
+  "code_sha256": {
+    "code/download_data.py": "82346989ed391c20867627d7b138d05263b564c0bd49049a7b24644c092f572c",
+    "code/env_check.py": "d6a903c39657cbddb4bd7cd31e919ea959fe312f56342ddcf4c52cc826b15087"
+  }
+}

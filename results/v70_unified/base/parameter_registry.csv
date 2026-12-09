@@ -1,0 +1,41 @@
+﻿group,parameter,value,unit,source,note
+network,case,MATPOWER case14 / IEEE 14-bus,-,[IEEE14],"MATPOWER data/case14.m, cdf2matp rev.2393, 100 MVA"
+network,base_mva,100.0,MVA,[IEEE14],MATPOWER mpc.baseMVA
+network,branch_rating_mva,"[200.0, 120.0, 110.0, 95.0, 85.0, 65.0, 85.0, 55.0, 45.0, 75.0, 45.0, 45.0, 55.0, 40.0, 40.0, 45.0, 45.0, 25.0, 30.0, 30.0]",MVA,[SUBSTITUTE],case14 rateA=0 (not provided); ratings self-set so that base load is secure and renewable/DC congestion is possible
+network,vg_cap,1.03,pu,[SUBSTITUTE],"case14 Vg bus8 = 1.09 > Vmax 1.06; generator set-points capped at 1.03 so that full renewable injection keeps AC voltages within [0.94,1.06]"
+network,v_min/v_max,"[0.94, 1.06]",pu,[IEEE14],MATPOWER case14 Vmin/Vmax columns
+generation,"quadratic cost coefficients (c2,c1,c0)","[[0.0430292599, 20.0, 0.0], [0.25, 20.0, 0.0], [0.01, 40.0, 0.0], [0.01, 40.0, 0.0], [0.01, 40.0, 0.0]]",CNY/h per MW / CNY/h,[IEEE14],MATPOWER case14 gencost (converted to convex piecewise linear)
+generation,emission_factor_t_per_mwh,"[0.95, 0.55, 0.45, 0.2, 0.05]",tCO2/MWh,[SUBSTITUTE],coal/gas/gas/hydro/low-carbon proxy factors; Liu values not public
+time,"slots, dt_hours","[24, 1.0]","slots, h",[SUBSTITUTE],Liu time horizon not public; adopted 24h/1h (Song Eq.(8) implies hours)
+load,daily_shape,"[0.82, 0.78, 0.75, 0.74, 0.76, 0.82, 0.9, 0.97, 1.02, 1.05, 1.06, 1.04, 1.0, 0.98, 0.99, 1.03, 1.08, 1.12, 1.1, 1.05, 0.98, 0.92, 0.88, 0.85]",per-unit,[SUBSTITUTE],"synthetic system load shape, peak 1.12 / valley 0.74"
+renewables,capacity_mw,"[['W1', 3, 'wind', 120.0], ['W2', 8, 'wind', 50.0], ['PV1', 12, 'pv', 40.0], ['PV2', 6, 'pv', 30.0]]",MW,[SUBSTITUTE],Liu renewable sites/capacity not public
+workload,interactive_daily_mwh,"{'DC-N': 60.0, 'DC-C': 50.0, 'DC-S': 40.0}",MWh(IT)/day,[SUBSTITUTE],Liu workload data not public
+workload,batch_energy_mwh_range,"[6.0, 18.0]",MWh(IT)/task,[SUBSTITUTE],batch tasks generated with fixed seed
+workload,batch_delay_range,"[2, 8]",h,[SUBSTITUTE],deferral window (Song Eq.(6) effective delay window)
+workload,wan_bandwidth_gb_per_h,"{'DC-N|DC-C': 200.0, 'DC-N|DC-S': 160.0, 'DC-C|DC-S': 180.0}",GB/h,[SUBSTITUTE],Song Eq.(9) WAN bandwidth constraint analogue
+sites,bus assignment,"[['DC-N', 4, 1.35], ['DC-C', 9, 1.3], ['DC-S', 13, 1.4]]",- / pu,[SUBSTITUTE],Liu IDC bus assignment/PUE not public
+sites,server_count_bounds,"[['DC-N', 400, 2400], ['DC-C', 400, 2200], ['DC-S', 400, 1800]]",servers,[SUBSTITUTE],Song slow-timescale integer server count analogue
+sites,p_idle_kw_per_server / p_load_kw_per_server,"[[2.5, 7.5], [2.5, 7.5], [2.5, 7.5]]",kW/server,[SUBSTITUTE],Song Eq.(10) idle-plus-load power model
+sites,battery,"[{'power_mw': 8.0, 'energy_mwh': 32.0, 'eta_ch': 0.95, 'eta_dis': 0.95, 'soc_min': 0.1, 'soc_max': 0.9, 'soc_init': 0.5, 'cost_cny_per_mwh': 6.0}, {'power_mw': 6.0, 'energy_mwh': 24.0, 'eta_ch': 0.95, 'eta_dis': 0.95, 'soc_min': 0.1, 'soc_max': 0.9, 'soc_init': 0.5, 'cost_cny_per_mwh': 6.0}, {'power_mw': 5.0, 'energy_mwh': 20.0, 'eta_ch': 0.95, 'eta_dis': 0.95, 'soc_min': 0.1, 'soc_max': 0.9, 'soc_init': 0.5, 'cost_cny_per_mwh': 6.0}]",-,[LIU-ABS]/[SUBSTITUTE],Liu abstract confirms electrical energy storage; parameters self-set
+sites,ice storage,"[{'power_mw': 4.0, 'energy_mwh': 24.0, 'eta_ch': 0.9, 'eta_dis': 0.9, 'soc_min': 0.05, 'soc_max': 0.95, 'soc_init': 0.5, 'cost_cny_per_mwh': 4.0, 'cooling_ratio': 0.35, 'enabled': True}, {'power_mw': 3.0, 'energy_mwh': 18.0, 'eta_ch': 0.9, 'eta_dis': 0.9, 'soc_min': 0.05, 'soc_max': 0.95, 'soc_init': 0.5, 'cost_cny_per_mwh': 4.0, 'cooling_ratio': 0.35, 'enabled': True}, {'power_mw': 2.5, 'energy_mwh': 15.0, 'eta_ch': 0.9, 'eta_dis': 0.9, 'soc_min': 0.05, 'soc_max': 0.95, 'soc_init': 0.5, 'cost_cny_per_mwh': 4.0, 'cooling_ratio': 0.35, 'enabled': True}]",-,[LIU-ABS]/[SUBSTITUTE],Liu abstract confirms ice-storage air-conditioner; parameters self-set
+carbon,budget_reduction,0.03,-,[ASSUMPTION],system carbon cap = (1-reduction) x no-budget emissions
+carbon,carbon_price_cny_per_t,50.0,CNY/tCO2,[SUBSTITUTE],secondary objective / carbon signal price
+carbon,cef_method,"carbon emission flow (proportional sharing, receiving-end measured flows)",-,[LIU-ABS]/[C-OPF],Liu abstract implies dynamic carbon intensity; CEF equations follow Chen et al. C-OPF (arXiv:2308.03240)
+ac_feedback,max_iterations,4,-,[ASSUMPTION],AC violation -> sensitivity-based load bounds -> re-solve
+ac_feedback,violation_tolerance,0.005,-,[ASSUMPTION],loading 0.5% / voltage 0.005 pu
+objective,weights,"[1.0, 1e-06, 2e-06, 0.0002]",-,[ASSUMPTION],curtailment primary; cost and emissions as MWh-equivalent secondary terms; w_nodal is the dynamic nodal carbon signal tie-breaker
+objective,loss_allowance,3% of hourly load at slack bus,MW,[SUBSTITUTE],DC OPF approximates AC losses at the slack bus; updated from AC audits each iteration
+ac_feedback,feedback weights,load cap : renewable curtailment = 1 : 50,-,[ASSUMPTION],feedback prefers moving batch load over curtailing renewables; the emergency fallback reverses the weights (10 : 1) to protect SLA
+ac_feedback,final strict check,"loading <= 1.00, V in [0.94,1.06] (zero tolerance)",-,[ASSUMPTION],delivered AC checks are strict; tiny residual overload is cleared by an additional renewable curtailment step recorded as strict_renewable_mwh
+storage,terminal SOC,end-of-day SOC >= initial SOC (0.50),-,[ASSUMPTION],enforced in day-ahead and in every rolling window via soc_terminal
+carbon,budget calibration,cap = (1 - 3%) x no-budget executed emissions,tCO2,[ASSUMPTION],task book allows the same-scenario feasible baseline as the initial budget
+model,emergency task-gap penalty,50.0,MWh-equiv/MWh,[ASSUMPTION],only activated when a rolling window is otherwise infeasible; normal windows enforce hard task completion
+experiment,modes,"['benchmark', 'linked', 'no_line_feedback', 'no_carbon_budget']",-,[ASSUMPTION],benchmark + full linkage + line-feedback ablation + carbon-budget ablation
+experiment,package_version,v70_lcc_v3,-,[ASSUMPTION],independent versioned package; results under results/v70_lcc_v3
+benchmark,fixed-load policy,"origin site, flattened over [arrival, deadline], no migration, no storage dispatch",-,[SUBSTITUTE],fixed compute-load benchmark required by the acceptance task
+benchmark,AC security,"same renewable input, grid limits, final AC audit and fallback as linked arms; grid-side actions only (vset, branch-derated redispatch, renewable curtailment); compute load is never shed",-,[ASSUMPTION],infeasible slots are recorded with constrained branches/buses and solver status
+benchmark,task completion,served batch energy / planned batch energy,MWh,[ASSUMPTION],"fixed policy may spill energy; served energy is tracked, not hard-coded"
+benchmark,storage initial/final SOC,"[0.5, 0.5]",fraction,[ASSUMPTION],benchmark does not dispatch storage; SOC kept at the same initial value as the arms
+emissions,method,sum(emission_factor * final executed AC generation) * dt; external purchase = 0,tCO2,[ASSUMPTION],recomputed from the final AC power-flow generation after fallback
+green,matching rate,green attributable data-centre energy / data-centre energy; proportional green attribute flow from renewable injections to loads,fraction,[ASSUMPTION],per-slot values in slots.csv green_matching; source: scenario renewables + CEF
+analysis,load rebound,"positive executed-vs-plan batch deviation after a cumulative compute deficit, capped by that deficit",MWh,[ASSUMPTION],hourly analysis in tradeoff_analysis.md

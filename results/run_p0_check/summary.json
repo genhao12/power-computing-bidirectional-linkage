@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "tag": "p0_check",
+    "created": "2026-12-08T20:25:20+0800",
+    "config_sha256": "252bbb033e9fc3e8c71cb6d737bfbd56d7c7a02bd17554f746d9c0e2d39548aa",
+    "input_fingerprint": {
+      "config": "252bbb033e9fc3e8c71cb6d737bfbd56d7c7a02bd17554f746d9c0e2d39548aa",
+      "re_profile": "2d45383fd1df7e7f3ebe97f841b8281382461facb05583072487eb841c6e0186",
+      "tasks": "0a4ec607e3befea16e20d8d0786cecc6f7fb628f1b8b0b84ed279dc3f3811a1d",
+      "case14": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+      "scenario_main": "64e5cb23f5c8d9030821f670f4790e7ddec5cdab188aca57fbbb01dc19aa6e76",
+      "scenario_stress": "1b91360429d5f9bc1dc16945f25654bd16414ee68682b0495921d03932061995"
+    },
+    "env_report": "results/env_report.json",
+    "implementation": "独立实现（工作区未提供 V7.0 v2 源码，按实施方案与任务书重建）",
+    "solver": "Gurobi 10.0.1"
+  },
+  "groups": [
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "status": "AC_PASS",
+      "ac_pass": true,
+      "curtail_mwh": 83.9981,
+      "curtail_rate": 0.101125,
+      "avail_mwh": 830.638,
+      "cost": 290604.213,
+      "emissions_tco2": 2988.6241,
+      "task_completion_rate": 1.0,
+      "tasks_completed": 600,
+      "n_tasks": 600,
+      "ac_max_loading": 0.9908,
+      "ac_worst_hour": 18,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "ac_min_loadbus_vm": 1.02093,
+      "ac_max_loadbus_vm": 1.0612,
+      "ac_avg_loss_mw": 3.324,
+      "rounds": 4,
+      "rollbacks": 0,
+      "solve_elapsed_s": 1.225,
+      "candidate_curtail_mwh": 3.9273,
+      "dc_energy_by_site_mwh": [
+        141.97,
+        141.63,
+        213.68
+      ],
+      "task_frozen": false
+    },
+    {
+      "scenario": "main",
+      "strategy": "B",
+      "status": "AC_PASS",
+      "ac_pass": true,
+      "curtail_mwh": 68.8926,
+      "curtail_rate": 0.082939,
+      "avail_mwh": 830.638,
+      "cost": 289888.57,
+      "emissions_tco2": 2979.5632,
+      "task_completion_rate": 1.0,
+      "tasks_completed": 600,
+      "n_tasks": 600,
+      "ac_max_loading": 0.98446,
+      "ac_worst_hour": 17,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "ac_min_loadbus_vm": 1.02402,
+      "ac_max_loadbus_vm": 1.06033,
+      "ac_avg_loss_mw": 3.292,
+      "rounds": 3,
+      "rollbacks": 0,
+      "solve_elapsed_s": 1.193,
+      "candidate_curtail_mwh": 0.0,
+      "dc_energy_by_site_mwh": [
+        173.41,
+        157.29,
+        166.58
+      ],
+      "task_frozen": true
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "status": "AC_PASS",
+      "ac_pass": true,
+      "curtail_mwh": 0.0,
+      "curtail_rate": 0.0,
+      "avail_mwh": 830.638,
+      "cost": 287040.815,
+      "emissions_tco2": 2938.2253,
+      "task_completion_rate": 1.0,
+      "tasks_completed": 600,
+      "n_tasks": 600,
+      "ac_max_loading": 1.00435,
+      "ac_worst_hour": 7,
+      "ac_branch_violations": 0,
+      "ac_voltage_violations": 0,
+      "ac_gen_violations": 0,
+      "ac_min_loadbus_vm": 1.02415,
+      "ac_max_loadbus_vm": 1.06029,
+      "ac_avg_loss_mw": 3.305,
+      "rounds": 3,
+      "rollbacks": 0,
+      "solve_elapsed_s": 2.733,
+      "candidate_curtail_mwh": 0.0,
+      "dc_energy_by_site_mwh": [
+        233.26,
+        126.56,
+        137.46
+      ],
+      "task_frozen": false
+    }
+  ],
+  "pairs": [
+    {
+      "scenario": "main",
+      "A_curtail": 83.9981,
+      "B_curtail": 68.8926,
+      "C_curtail": 0.0,
+      "A_minus_B_MWh": 15.1055,
+      "B_minus_C_MWh": 68.8926,
+      "A_candidate": 3.9273,
+      "B_candidate": 0.0,
+      "C_candidate": 0.0,
+      "caps": {
+        "cost": 348725.08876449114,
+        "emissions": 3586.349445278614
+      },
+      "valid_pair": true
+    }
+  ],
+  "caps": {
+    "main": {
+      "cost": 348725.08876449114,
+      "emissions": 3586.349445278614
+    }
+  }
+}

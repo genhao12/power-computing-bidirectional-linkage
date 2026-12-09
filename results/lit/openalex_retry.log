@@ -1,0 +1,132 @@
+﻿IEEE TSG             count=27   new=27
+Applied Energy       count=121  new=100
+Energy               count=155  new=100
+RSER                 count=39   new=39
+Cell Rep Sustain     count=9    new=9
+Joule                count=3    new=3
+IEEE TPDS            count=59   new=59
+IEEE TSUSC           count=27   new=27
+IEEE TII             count=29   new=29
+
+### IEEE TSG 27
+2024| 39|10.1109/tsg.2024.3482390|Privacy-Preserving Energy Sharing Among Cloud Service Providers via Collaborative Job Scheduling
+2025| 28|10.1109/tsg.2025.3623107|Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation
+2024| 23|10.1109/tsg.2024.3498945|Joint Energy-Computation Management for Electric Vehicles Under Coordination of Power Distribution Networks and Computing Power Networks
+2023| 23|10.1109/tsg.2023.3321376|Computation-Power Coupled Modeling for IDCs and Collaborative Optimization in ADNs
+2025| 22|10.1109/tsg.2025.3598070|Learning-Enabled Adaptive Power Capping Scheme for Cloud Data Centers
+2024| 22|10.1109/tsg.2024.3509675|LPPMM-DA: Lightweight Privacy-Preserving Multi-Dimensional and Multi-Subset Data Aggregation for Smart Grid
+2024| 21|10.1109/tsg.2024.3478844|Electrical Circuit Analogy-Based Maximum Latency Calculation Method of Internet Data Centers in Power-Communication Network
+2025| 19|10.1109/tsg.2025.3620106|Multi-Objective Low-Carbon Scheduling Method for Data Centers Based on Ensemble Reinforcement Learning
+2025| 16|10.1109/tsg.2025.3612048|Game-Based Optimization Method for Geo-Distributed Data Centers Under Customer Directrix Load Demand Response Mechanism
+2025| 15|10.1109/tsg.2025.3648617|Spatial Flexibility Provision From Geographically Dispersed Data Centers Enabling Coordinated Operation of Multi-Local Flexibility Markets
+2025| 13|10.1109/tsg.2025.3630667|Constrained Semi-MDP Formulation and Perception-Enhanced Safe Policy Learning for Efficient Dynamic Task Scheduling of Data Centers
+2025| 12|10.1109/tsg.2025.3573211|Hierarchical Control of Internet Data Centers for Providing Fast Electricity-Heat Regulation Services
+2025| 10|10.1109/tsg.2025.3603107|Synergising Hierarchical Data Centers and Power Networks: A Privacy-Preserving Approach
+2026|  4|10.1109/tsg.2026.3698492|Co-Optimization of Coincident Peak Management and Ancillary Services for Flexible Data Centers
+2026|  4|10.1109/tsg.2026.3757191|From Tokens to Energy Flexibility: Quantization-Enabled Demand Response for Data Centers with LLM Inference Workloads
+2024|  4|10.1109/tsg.2024.3459653|Co-Optimizing Power-Transportation Networks With Circulating Loads and Particle-Like Stochastic Motion
+2026|  3|10.1109/tsg.2026.3692769|AI Data Center Load Forecasting: A Liquid Neural Network Approach
+2026|  3|10.1109/tsg.2026.3661490|Triple-Stage Collaborative Optimization Method for Cross-Regional Data Centers Considering Optimal Coalition Matching
+2026|  2|10.1109/tsg.2026.3674957|Market-Driven Joint Trading Strategy for Computing Service and Electricity in Cloud-Edge Collaborative Systems
+2025|  2|10.1109/tsg.2025.3646335|Optimal Renewable Power Purchase Agreements for Data Centers
+2026|  0|10.1109/tsg.2026.3706721|Edge AI-Enabled PMU Event Classification With Knowledge Distillation and Federated Learning
+2026|  0|10.1109/tsg.2026.3736427|Coordinated Scheduling and Energy Storage Planning for Grid-AIDC Systems Considering Heterogeneous Tasks
+2026|  0|10.1109/tsg.2026.3737507|Energy-Workload Coupled Migration for Virtual Power Plants With Data Centers Under Customer Directrix Load-Based Demand Response
+2026|  0|10.1109/tsg.2026.3738063|Optimal Operation of Data Center Microgrids Based on the Dynamic Surrogate Models of Server Power Consumption
+2026|  0|10.1109/tsg.2026.3738792|Joint Planning�COperation of Hybrid-Energy Data Centers via Federated Constrained Reinforcement Learning
+2026|  0|10.1109/tsg.2026.3746322|Multi-Orbit Availability-Aware Coordinated Optimization of Space-Ground Computing-Electricity Microgrids
+2026|  0|10.1109/tsg.2026.3750936|Optimal Planning of Data Center Coupled with On-site Electricity�CHeat�CCooling Conversion
+
+### Applied Energy 100
+2023|138|10.1016/j.apenergy.2023.122258|A data-driven DRL-based home energy management system optimization framework considering uncertain household parameters
+2025| 98|10.1016/j.apenergy.2025.125734|Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap
+2025| 97|10.1016/j.apenergy.2025.125489|Data centers waste heat recovery technologies: Review and evaluation
+2024| 89|10.1016/j.apenergy.2024.124697|Mitigating power grid impact from proactive data center workload shifts: A coordinated scheduling strategy integrating synergistic traffic - data - power networks
+2025| 82|10.1016/j.apenergy.2025.125454|A novel two-stage energy sharing model for data center cluster considering integrated demand response of multiple loads
+2024| 80|10.1016/j.apenergy.2024.123101|Real-time optimization of the liquid-cooled data center based on cold plates under different ambient temperatures and thermal loads
+2024| 78|10.1016/j.apenergy.2024.124366|The role of nuclear energy and baseload demand in capacity expansion planning for low-carbon power systems
+2025| 76|10.1016/j.apenergy.2025.126095|Data center load modeling through optimal energy consumption characteristics: A path to simultaneously enhance energy efficiency and demand response quality
+2023| 73|10.1016/j.apenergy.2023.122406|Bi-level planning approach for incorporating the demand-side flexibility of cloud data centers under electricity-carbon markets
+2024| 72|10.1016/j.apenergy.2024.122672|Radiative free cooling for energy and water saving in data centers
+2024| 64|10.1016/j.apenergy.2024.124568|Multi-scale collaborative modeling and deep learning-based thermal prediction for air-cooled data centers: An innovative insight for thermal management
+2023| 62|10.1016/j.apenergy.2023.122470|A fast battery balance method for a modular-reconfigurable battery energy storage system
+2024| 61|10.1016/j.apenergy.2024.123840|Digital twin-driven energy consumption management of integrated heat pipe cooling system for a data center
+2023| 61|10.1016/j.apenergy.2023.122473|Innovative approaches for deep decarbonization of data centers and building space heating networks: Modeling and comparison of novel waste heat recovery systems for liquid cooling systems
+2024| 58|10.1016/j.apenergy.2024.122769|Managing data center cluster as non-wire alternative: A case in balancing market
+2024| 54|10.1016/j.apenergy.2024.123581|Demand response for residential buildings using hierarchical nonlinear model predictive control for plug-and-play
+2023| 54|10.1016/j.apenergy.2023.121875|Experimental research and energy saving analysis of an integrated data center cooling and waste heat recovery system
+2025| 51|10.1016/j.apenergy.2025.125858|Techno-economic performance of reservoir thermal energy storage for data center cooling system
+2024| 48|10.1016/j.apenergy.2024.124637|Adaptive physically consistent neural networks for data center thermal dynamics modeling
+2025| 44|10.1016/j.apenergy.2025.126522|Facility-level energy-driven water footprint and scarcity implications of Chinese data centers: a bottom-up analysis and scenario-based projection
+2025| 44|10.1016/j.apenergy.2025.126020|Decarbonizing data centers through regional bits migration: A comprehensive assessment of China's ��eastern data, Western computing�� initiative and its global implications
+2024| 43|10.1016/j.apenergy.2024.124360|Optimal scheduling of a cascade hydro-thermal-wind power system integrating data centers and considering the spatiotemporal asynchronous transfer of energy resources
+2026| 39|10.1016/j.apenergy.2025.127320|Internet data centers and industrial parks as flexibility providers in modern power systems: An ADMM-based coordination mechanism
+2025| 34|10.1016/j.apenergy.2025.127288|Generative AI impact assessment through a life cycle analysis of multiple data center typologies
+2024| 34|10.1016/j.apenergy.2024.124606|A decentralized optimization approach for scalable agent-based energy dispatch and congestion management
+2025| 33|10.1016/j.apenergy.2025.126895|Distributionally robust optimization scheduling model for electric power and computing power coordination considering spatiotemporal response
+2025| 32|10.1016/j.apenergy.2025.126984|Physics-guided deep reinforcement learning for optimized data center cooling and waste heat recovery utilizing aquifer thermal energy storage
+2024| 32|10.1016/j.apenergy.2024.122983|Optimizing performance for cooling electronic components using innovative heterogeneous materials
+2024| 31|10.1016/j.apenergy.2024.124753|Advancing energy system optimization via data-centric task-oriented forecasting: An application in PV-battery operation
+2025| 28|10.1016/j.apenergy.2025.126407|Switchable multistage absorption chiller for ultra-low-grade waste heat driven cooling in data centers
+2024| 28|10.1016/j.apenergy.2024.123372|Optimal expansion planning of 5G and distribution systems considering source-network-load-storage coordination
+2025| 27|10.1016/j.apenergy.2025.127061|Operational analysis of the cooling system in a direct liquid-cooled data center: a measurement and simulation study on the impact of supply water temperature
+2025| 27|10.1016/j.apenergy.2025.126975|Physics informed machine learning based predictive control for intelligent operation of edge datacenters
+2025| 27|10.1016/j.apenergy.2025.126360|Establishing nationwide power system vulnerability index across US counties using interpretable machine learning
+2024| 27|10.1016/j.apenergy.2024.123733|Characterization and application of flexible operation region of virtual power plant
+2025| 26|10.1016/j.apenergy.2025.127056|A few-shot learning framework for HVAC fault diagnosis in data centers with minimal data required
+2025| 24|10.1016/j.apenergy.2025.126442|Comprehensive evaluation of all-element flexibility resources in data centers: considering synergistic benefits of computing, electricity, and heat
+2025| 24|10.1016/j.apenergy.2025.126289|Towards carbon neutrality: An advanced hybrid indirect evaporative cooling solution for data centers in hot and humid regions
+2024| 24|10.1016/j.apenergy.2024.124397|To boost waste heat harvesting and power generation through a portable heat pipe battery during high efficient electronics cooling
+2024| 24|10.1016/j.apenergy.2024.123666|Community-based transactive energy market concept for 5th generation district heating and cooling through distributed optimization
+2024| 24|10.1016/j.apenergy.2023.122590|A novel 4-level joint optimal dispatch for demand response of data centers with district autonomy realization
+2024| 23|10.1016/j.apenergy.2024.124592|Multistage data center cooling system for temperature gradation and matching
+2024| 23|10.1016/j.apenergy.2024.123967|Decarbonization by digits: How data factors drive nonlinear sustainable dynamics in manufacturing
+2025| 21|10.1016/j.apenergy.2025.127154|Numerical investigation on a high-temperature data center cooled by combined liquid-cooling and free-cooling - a comprehensive case study
+2024| 21|10.1016/j.apenergy.2024.125100|AlphaDataCenterCooling: A virtual testbed for evaluating operational strategies in data center cooling plants
+2024| 21|10.1016/j.apenergy.2024.123798|Game theory-based virtual machine migration for energy sustainability in cloud data centers
+2025| 20|10.1016/j.apenergy.2025.125343|Privacy-preserving coordinated operation of cross-enterprise data centers
+2024| 20|10.1016/j.apenergy.2024.124032|Waste-heat recovery utilisation for district heating systems under diverse pricing schemes: A bi-level modelling approach
+2023| 20|10.1016/j.apenergy.2023.121990|Data center excess heat for mealworm farming, an applied analysis for sustainable protein production
+2024| 19|10.1016/j.apenergy.2024.123815|Optimal dynamic thermal management for data center via soft actor-critic algorithm with dynamic control interval and combined-value state space
+2025| 18|10.1016/j.apenergy.2025.125973|Combining direct and indirect free cooling for data centers via transformation into a building-scale heat exchanger
+2026| 17|10.1016/j.apenergy.2026.127479|Advanced phase change material-thermal energy storage for low-carbon heat: materials, reliability, and AI-driven system integration for industry, buildings, and data centers
+2025| 17|10.1016/j.apenergy.2025.126031|Green optimization for micro data centers: Task scheduling for a combined energy consumption strategy
+2025| 16|10.1016/j.apenergy.2025.126971|Harvesting spatial-temporal load migration flexibility of data centers: A chance-constrained bi-level optimization model with endogenously formed risk-reflective locational prices
+2025| 16|10.1016/j.apenergy.2025.127049|From servers to services: modeling data centers as heat-active urban energy prosumers
+2024| 16|10.1016/j.apenergy.2024.125215|Evaluation of the cooling effectiveness of air-cooled data centers by energy diagram
+2024| 16|10.1016/j.apenergy.2024.124377|Evaluating seasonal chiller performance using operational data
+2024| 15|10.1016/j.apenergy.2024.124820|Path signature-based life prognostics of Li-ion battery using pulse test data
+2026| 14|10.1016/j.apenergy.2026.127561|Mixture-of-experts based multi-critic deep reinforcement learning for sustainable management of data center microgrids
+2026| 14|10.1016/j.apenergy.2026.127510|Optimal energy portfolio investment strategies for data centers under deep market uncertainty
+2026| 12|10.1016/j.apenergy.2026.127495|Toward a new spatial paradigm of electricity�Ccomputing synergy under renewable energy endowments and geographical environmental constraints
+2025| 12|10.1016/j.apenergy.2025.126097|Enhanced precision data center server power consumption model with temperature estimation based on CPU operating statues
+2026| 11|10.1016/j.apenergy.2026.127929|Toward intelligent and resilient microgrids: A survey of machine learning approaches for renewable energy integration
+2026| 10|10.1016/j.apenergy.2026.127841|Integrated planning of wind�Csolar�Cstorage�Cgrid systems for private-wire supplied data centers
+2026| 10|10.1016/j.apenergy.2026.127679|Exploring the Demand Response Potential of Liquid-Cooled Data Centers
+2025| 10|10.1016/j.apenergy.2025.127177|Flexible operation of virtual power plant enabled integrated electricity-heating system under multiple uncertainties via distributionally robust model predictive control
+2024| 10|10.1016/j.apenergy.2024.123925|Combined cloud and electricity portfolio optimization for cloud service providers
+2026|  9|10.1016/j.apenergy.2026.128587|Huber-CVaR-based distributionally robust bilevel optimization for energy hubs integrating heterogeneous flexibility resources
+2025|  9|10.1016/j.apenergy.2025.127132|Low-carbon and QoS-aware operation of data centers by AI task splitting and allocation
+2025|  9|10.1016/j.apenergy.2025.126660|Model predictive control incorporating data correction for LHTES power controlling: Deployment and case study in data center
+2025|  9|10.1016/j.apenergy.2025.126272|Market-government dual-driven framework for reliability-centric planning of a computation-energy integrated system with data centers
+2024|  9|10.1016/j.apenergy.2024.123629|Superconducting magnetic energy storage based modular interline dynamic voltage restorer for renewable-based MTDC network
+2026|  8|10.1016/j.apenergy.2026.127509|Hybrid power purchase agreements for flexible 24/7 Energy delivery �C A comprehensive review of current practices and research pathways
+2024|  8|10.1016/j.apenergy.2024.122655|Efficient harvesting of renewable evaporative energy from atmospheric air through hierarchical nano/microscale shaping of air-water interface
+2026|  7|10.1016/j.apenergy.2026.128180|Revolutionizing thermal Management in Next-Generation AI data centers: Challenges and breakthrough innovations
+2025|  7|10.1016/j.apenergy.2025.126393|CAPER: Dual-level physics-data fusion with modular metamodels for reliable generalization in predictive digital twins
+2026|  6|10.1016/j.apenergy.2026.127904|Quantitative impacts of energy system flexibility provision and design/operation on data center reliability and the key influential parameters
+2026|  6|10.1016/j.apenergy.2026.127454|Energy-optimized operation of a distributed data center infrastructure located in wind farms: a multi-agent system approach
+python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 129
++ ... ew($false); & "D:\Anaconda\python.exe" scripts\lit_openalex_retry.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026|  6|10.1016/j.apenergy.2026.127428|Enabling grid-interactive data center-desalination coordination through thermo-electric coupling-based waste heat utilization
+2026|  6|10.1016/j.apenergy.2026.127369|Bi-level planning of data centers with coupled electricity-heat-computation system using data-driven scenario generation for representing uncertainties
+2026|  5|10.1016/j.apenergy.2026.128351|A resilience-aware methodology to support data center optimal allocation considering the transmission grid��s hosting capacity
+2026|  5|10.1016/j.apenergy.2026.127930|A Bi-level two-stage computing-electric power coupled scheduling model of data center cluster with shared energy storage incorporating non-cooperative and cooperative game
+  File "R:\�̵����ɵĵ���-����˫���������ط���\scripts\lit_openalex_retry.py", line 69, in <module>
+    print("%s|%3s|%s|%s" % (r["year"], r["cites"], r["doi"], r["title"]))
+UnicodeEncodeError: 'gbk' codec can't encode character '\u2011' in position 43: illegal multibyte sequence
