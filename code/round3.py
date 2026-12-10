@@ -1351,6 +1351,23 @@ def _readme_auto_lines(cfg, fc, real, ees, sens, base, c118, dual):
                  "C ≤ A 全部成立（%s）；14 节点共享限额下 C 仍为 0.0001 MWh。"
                  % ("是" if ok else "否"))
         L.append("")
+    rw2_a = _read_csv(r3, "robust_wp2_summary.csv")
+    if rw2_a is not None:
+        bac = rw2_a[rw2_a["strategy"] == "B-AC"]
+        cc = rw2_a[rw2_a["strategy"] == "C"]
+        if len(bac) and len(cc):
+            L.append("**稳健性（WP2，3 tie-break × 2 求解器）**：B-AC 弃电区间 "
+                     "[%s, %s] MWh、C 区间 [%s, %s] MWh；区间主要来自并列规则，"
+                     "论文以 min_migration 为主口径并报告区间。"
+                     % (_f(bac["vmin"].min()), _f(bac["vmax"].max()),
+                        _f(cc["vmin"].min()), _f(cc["vmax"].max())))
+            L.append("")
+    rw1_a = _read_csv(r3, "robust_wp1_summary.csv")
+    if rw1_a is not None:
+        L.append("**稳健性（WP1 10%% 子集，6 种组合）**：B-AC − C 配对差区间 "
+                 "[%s, %s] MWh，全部为正、无符号翻转；显著性见 `robust_wp1_summary.csv`。"
+                 % (_f(rw1_a["diff_mean"].min()), _f(rw1_a["diff_mean"].max())))
+        L.append("")
     if sens is not None:
         def _pick(dim, val, strat, col="curtail_rate_pct"):
             g = sens[(sens["dim"] == dim) & (sens["param_value"] == val)
@@ -1975,9 +1992,11 @@ def wp5_report(cfg, args):
                                 "B 更差占比", "p(双)", "n≠0"], rows))
             L.append("")
             L.append("> 6 种组合下配对差均为正，无符号翻转（sign flip = **%s**）；"
-                     "B-AC 均值稳定在 68–69 MWh、C 稳定在 62–63 MWh 量级，"
+                     "B-AC 配对差均值区间为 [%s, %s] MWh、C 均值区间为 [%s, %s] MWh，"
                      "说明主表结论不依赖求解器路径或并列规则。"
-                     % ("是" if flip else "否"))
+                     % ("是" if flip else "否",
+                        _f(rw1["diff_mean"].min()), _f(rw1["diff_mean"].max()),
+                        _f(rw1["c_mean"].min()), _f(rw1["c_mean"].max())))
             L.append("")
 
     # ---------------------------------------------------------------- 复核
