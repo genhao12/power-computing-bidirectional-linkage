@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T00:01:35+0800",
+  "created": "2026-12-10T23:09:23+0800",
   "mode": "round3",
   "executions": [
     {
@@ -150,9 +150,9 @@
       "label": "wp2/realistic/main/mc0/B-AC",
       "status": "AC_PASS",
       "sol_available": true,
-      "power_balance_max_abs": 2.3874235921539366e-12,
+      "power_balance_max_abs": 4.092726157978177e-12,
       "power_balance_ok": true,
-      "task_relative_err": 2.063074591576694e-14,
+      "task_relative_err": 1.8055299947645815e-14,
       "task_ok": true,
       "tasks_late": 0,
       "deadline_ok": true,
@@ -162,11 +162,11 @@
       "lock_share_ok": true,
       "ees_soc_ok": true,
       "ac_ok": true,
-      "ac_max_loading": 1.003346,
+      "ac_max_loading": 1.000737,
       "ac_branch_violations": 0,
       "ac_voltage_violations": 0,
-      "curtail_recomputed": 4.7754,
-      "curtail_stored": 4.7754,
+      "curtail_recomputed": 4.8557,
+      "curtail_stored": 4.8557,
       "reproduction_ok": true,
       "all_ok": true
     },
@@ -198,9 +198,9 @@
       "label": "wp3/branch_limit_scale/1.00/B-AC",
       "status": "AC_PASS",
       "sol_available": true,
-      "power_balance_max_abs": 2.7284841053187847e-12,
+      "power_balance_max_abs": 2.5011104298755527e-12,
       "power_balance_ok": true,
-      "task_relative_err": 2.3293641377109322e-14,
+      "task_relative_err": 1.4414881746819667e-13,
       "task_ok": true,
       "tasks_late": 0,
       "deadline_ok": true,
@@ -210,11 +210,11 @@
       "lock_share_ok": true,
       "ees_soc_ok": true,
       "ac_ok": true,
-      "ac_max_loading": 0.999839,
+      "ac_max_loading": 0.998595,
       "ac_branch_violations": 0,
       "ac_voltage_violations": 0,
-      "curtail_recomputed": 4.9645,
-      "curtail_stored": 4.9645,
+      "curtail_recomputed": 4.6501,
+      "curtail_stored": 4.6501,
       "reproduction_ok": true,
       "all_ok": true
     },
@@ -385,6 +385,31 @@
       "issues": []
     }
   ],
+  "derived": [
+    {
+      "label": "oracle/ho_00/C-perfect",
+      "recomputed": 61.078471,
+      "stored": 61.0785,
+      "diff": -2.938e-05,
+      "ac_ok": true,
+      "all_ok": true
+    },
+    {
+      "label": "r2bac/main/B-AC-unified",
+      "recomputed": 4.650107,
+      "stored": 4.6501,
+      "diff": 7.33e-06,
+      "ac_ok": true,
+      "all_ok": true
+    },
+    {
+      "label": "shared_limit/monotonic_C<=A",
+      "violations": [],
+      "n_cases": 4,
+      "all_ok": true
+    }
+  ],
+  "derived_all_ok": true,
   "n_executions": 11,
   "n_exec_ok": 11,
   "all_ok": true

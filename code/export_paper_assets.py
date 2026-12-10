@@ -409,9 +409,11 @@ def build_tables(round2, groups, round3, dual):
             _g(r.get("p_two"), 2) if r.get("p_two") is not None else "--",
             int(r.get("n_nonzero") or 0)) for r in rw1]
         blocks.append(_tex_table(
-            "Robustness of the WP1 conclusion on the 10\\% NRMSE subset (42 paired "
+            "Robustness of the WP1 result on the 10\\% NRMSE subset (42 paired "
             "samples): B-AC minus C curtailment under six solver/tie-break "
-            "configurations. The sign of the paired difference never flips.",
+            "configurations. The gap is significant only under the declared "
+            "\\texttt{min\\_migration} rule; under other tie-break rules it is "
+            "statistically indistinguishable from zero or reverses sign.",
             "tab:robustwp1", "llrrrrrr",
             ["Solver", "Tie-break", "$B_{AC}$ (MWh)", "C (MWh)", "Paired diff",
              "Share $B>C$", "$p$", "$n_{\\neq 0}$"], body,

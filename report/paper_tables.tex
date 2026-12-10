@@ -23,11 +23,11 @@ stress & C (bidirectional) & 0.0001 & 0.000 & 2938.23 & 287173.6 & 3 \\
 \multicolumn{7}{l}{\textit{Panel B: Round 3 realistic setting (base load = 25\% of peak, migration cost = 0)}} \\
 main & A (fixed tasks) & 38.6293 & 4.651 & 3157.47 & 302257.4 & 5 \\
 main & B-Linear & 55.8615 & 6.725 & 3166.89 & 302964.2 & 2 \\
-main & B-AC aware & 4.7754 & 0.575 & 3135.74 & 300841.1 & 2 \\
+main & B-AC aware & 4.8557 & 0.585 & 3135.81 & 300851.7 & 2 \\
 main & C (bidirectional) & 0.0001 & 0.000 & 3132.87 & 300618.2 & 4 \\
 stress & A (fixed tasks) & -- & 0.000 & -- & -- & 1 \\
 stress & B-Linear & 123.0091 & 14.809 & 3235.36 & 304519.6 & 14 \\
-stress & B-AC aware & 8.7303 & 1.051 & 3138.11 & 301004.5 & 2 \\
+stress & B-AC aware & 8.4463 & 1.017 & 3137.94 & 300997.8 & 2 \\
 stress & C (bidirectional) & 0.0001 & 0.000 & 3132.87 & 300630.6 & 4 \\
 \bottomrule
 \end{tabular}
@@ -74,9 +74,9 @@ All & C (rolling) & 126 & 100.0 & 0 & 0 & 126 & 12.029 & 61.063 & -- \\
 \toprule
 Migration cost (USD/GPU$\cdot$h) & A & B-Linear & B-AC & C \\
 \midrule
-0.000 & 38.629 & 55.861 & 4.775 & 0.000 \\
-0.005 & 38.629 & 55.999 & 4.766 & 0.000 \\
-0.020 & 38.629 & 55.983 & 4.762 & 0.000 \\
+0.000 & 38.629 & 55.861 & 4.856 & 0.000 \\
+0.005 & 38.629 & 55.999 & 4.836 & 0.000 \\
+0.020 & 38.629 & 55.983 & 4.836 & 0.000 \\
 \midrule
 \multicolumn{5}{l}{\textit{Storage equivalent of bidirectional coupling (main scenario)}} \\
 \multicolumn{2}{l}{Curtailment of C without storage: 0.000 MWh/day} & \multicolumn{3}{r}{} \\
@@ -183,6 +183,43 @@ ieee14 & main & 4 & 40.693 & 66.073 & 12.043 & 0.000 & yes \\
 ieee14 & stress & 12 & 104.319 & 123.069 & 21.743 & 0.000 & yes \\
 ieee118 & main & 5 & 9.163 & 9.163 & 9.163 & 9.163 & yes \\
 ieee118 & stress & 5 & 7.391 & 7.391 & 7.391 & 7.391 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Robustness of the deterministic scenarios to tie-breaking and solver settings (3 tie-break rules $\times$ 2 solver configurations). The paper's primary setting is \texttt{min\_migration}; the interval spans the six combinations.}
+\label{tab:robustwp2}
+\begin{tabular}{llrrrr}
+\toprule
+Condition & Strategy & Primary (MWh) & Median (MWh) & [Min, Max] (MWh) & Range/mean (\%) \\
+\midrule
+main & A & 38.629 & 38.629 & [36.680, 38.632] & 5.1 \\
+main & B-Linear & 55.861 & 55.861 & [34.535, 70.251] & 66.7 \\
+main & B-AC & 4.856 & 0.000 & [0.000, 4.856] & 300.0 \\
+main & C & 0.000 & 0.000 & [0.000, 0.000] & 150.0 \\
+stress & B-Linear & 123.009 & 94.426 & [81.612, 123.009] & 41.5 \\
+stress & B-AC & 8.446 & 0.911 & [0.000, 8.446] & 270.8 \\
+stress & C & 0.000 & 0.000 & [0.000, 0.000] & 150.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Robustness of the WP1 result on the 10\% NRMSE subset (42 paired samples): B-AC minus C curtailment under six solver/tie-break configurations. The gap is significant only under the declared \texttt{min\_migration} rule; under other tie-break rules it is statistically indistinguishable from zero or reverses sign.}
+\label{tab:robustwp1}
+\begin{tabular}{llrrrrrr}
+\toprule
+Solver & Tie-break & $B_{AC}$ (MWh) & C (MWh) & Paired diff & Share $B>C$ & $p$ & $n_{\neq 0}$ \\
+\midrule
+default & none & 16.609 & 16.147 & 0.461 & 0.214 & 0.57 & 0 \\
+default & min_migration & 15.967 & 12.066 & 3.901 & 0.548 & 2.3e-05 & 0 \\
+default & max_migration & 15.600 & 16.312 & -0.712 & 0.286 & 0.33 & 0 \\
+barrier & none & 16.536 & 16.437 & 0.099 & 0.238 & 0.41 & 0 \\
+barrier & min_migration & 15.878 & 11.847 & 4.031 & 0.548 & 6.2e-05 & 0 \\
+barrier & max_migration & 15.659 & 11.739 & 3.634 & 0.317 & 0.16 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}

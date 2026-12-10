@@ -1,11 +1,11 @@
 {
-  "created": "2026-12-09T23:09:17+0800",
+  "created": "2026-12-10T23:11:16+0800",
   "reference": "results/round2/canonical/groups.csv",
   "tol": 0.0001,
   "n_groups": 6,
   "n_match": 6,
   "all_match": true,
-  "elapsed_s": 25.259,
+  "elapsed_s": 14.59,
   "rows": [
     {
       "scenario": "main",

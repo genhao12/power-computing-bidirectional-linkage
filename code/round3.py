@@ -1364,9 +1364,14 @@ def _readme_auto_lines(cfg, fc, real, ees, sens, base, c118, dual):
             L.append("")
     rw1_a = _read_csv(r3, "robust_wp1_summary.csv")
     if rw1_a is not None:
-        L.append("**稳健性（WP1 10%% 子集，6 种组合）**：B-AC − C 配对差区间 "
-                 "[%s, %s] MWh，全部为正、无符号翻转；显著性见 `robust_wp1_summary.csv`。"
-                 % (_f(rw1_a["diff_mean"].min()), _f(rw1_a["diff_mean"].max())))
+        prim = rw1_a[(rw1_a["solver"] == "default")
+                     & (rw1_a["tie_break"] == "min_migration")]
+        L.append("**稳健性（WP1 10%% 子集，6 种组合）**：配对差区间 [%s, %s] MWh。"
+                 "仅 `min_migration` 主口径下显著为正（+%s MWh，p<1e-4）；"
+                 "`none`/`max_migration` 下不显著甚至可为负——**B-AC 相对 C 的劣势依赖并列规则**，"
+                 "正文须声明主口径并同时给出区间；C 相对 A 的优势在所有组合下成立。"
+                 % (_f(rw1_a["diff_mean"].min()), _f(rw1_a["diff_mean"].max()),
+                    _f(prim["diff_mean"].iloc[0]) if len(prim) else "—"))
         L.append("")
     if sens is not None:
         def _pick(dim, val, strat, col="curtail_rate_pct"):
@@ -1976,7 +1981,9 @@ def wp5_report(cfg, args):
             L.append("")
             L.append("> 区间主要来自并列规则（tie-break）而非求解器本身：B-Linear/B-AC 对"
                      "并列解敏感，A 与 C 基本稳定。论文以 `min_migration` 为主口径，"
-                     "并在正文报告该区间，避免把单点值当作唯一真值。")
+                     "并在正文报告该区间，避免把单点值当作唯一真值。"
+                     "压力工况 A 组在 6 种设置下均无交流可行调度，故不在表中列出"
+                     "（与 §2 的可行性结论一致）。")
             L.append("")
         if rw1 is not None:
             flip = bool(rw1j.get("sign_flip")) if isinstance(rw1j, dict) else None
@@ -1991,12 +1998,28 @@ def wp5_report(cfg, args):
             L.append(_md_table(["求解器", "tie-break", "B-AC 均值", "C 均值", "配对差",
                                 "B 更差占比", "p(双)", "n≠0"], rows))
             L.append("")
-            L.append("> 6 种组合下配对差均为正，无符号翻转（sign flip = **%s**）；"
-                     "B-AC 配对差均值区间为 [%s, %s] MWh、C 均值区间为 [%s, %s] MWh，"
-                     "说明主表结论不依赖求解器路径或并列规则。"
-                     % ("是" if flip else "否",
+            prim = rw1[(rw1["solver"] == "default")
+                       & (rw1["tie_break"] == "min_migration")]
+            sig = rw1[(rw1["p_two"].notna()) & (rw1["p_two"] < 0.05)
+                      & (rw1["diff_mean"] > 0)]
+            L.append("> **稳健性结论（需在正文明确写出）**：6 种组合中，只有论文主口径"
+                     " `min_migration` 下 B-AC − C 的配对差显著为正（+%s / +%s MWh，"
+                     "p<1e-4）；`none` 与 `max_migration` 下差值缩到 %s–%s MWh 且不显著，"
+                     "其中 `max_migration + default solver` 甚至为负（%s MWh）。"
+                     "即：**B-AC 相对 C 的劣势依赖于并列规则**（分歧来自冻结计划在"
+                     "并列最优间的选点），而 C 相对 A（44.1 MWh）的优势在所有组合下都成立。"
+                     "正文应把 `min_migration` 声明为唯一主口径并同时报告该区间，"
+                     "不应把“B-AC 一定差于 C”写成无条件结论。"
+                     % (_f(prim["diff_mean"].iloc[0]) if len(prim) else "—",
+                        _f(rw1[(rw1["solver"] == "barrier")
+                               & (rw1["tie_break"] == "min_migration")]["diff_mean"].iloc[0])
+                        if len(rw1[(rw1["solver"] == "barrier")
+                                   & (rw1["tie_break"] == "min_migration")]) else "—",
                         _f(rw1["diff_mean"].min()), _f(rw1["diff_mean"].max()),
-                        _f(rw1["c_mean"].min()), _f(rw1["c_mean"].max())))
+                        _f(rw1[(rw1["solver"] == "default")
+                               & (rw1["tie_break"] == "max_migration")]["diff_mean"].iloc[0])
+                        if len(rw1[(rw1["solver"] == "default")
+                                   & (rw1["tie_break"] == "max_migration")]) else "—"))
             L.append("")
 
     # ---------------------------------------------------------------- 复核
@@ -2709,48 +2732,55 @@ def robust_wp1_10pct(cfg, net, args):
     margin = float(cfg["objective"]["cap_margin"])
     rows = []
     out_path = os.path.join(root, "robust_wp1_10pct_%d.csv" % i)
-    done_windows = set()
+    done_keys = set()
     if os.path.exists(out_path):
         prev = pd.read_csv(out_path)
         rows = prev.to_dict("records")
-        done_windows = set(prev["window_id"].astype(str))
-        print("[robust-wp1] combo=%d 续跑：已有 %d 行，%d 个窗口"
-              % (i, len(rows), len(done_windows)))
+        done_keys = set((str(a), int(b)) for a, b in
+                        zip(prev["window_id"], prev["seed"]))
+        print("[robust-wp1] combo=%d 续跑：已有 %d 行，%d 个（窗口,种子）"
+              % (i, len(rows), len(done_keys)))
+    seeds = [int(s) for s in cfg["forecast"]["seeds"]]
     t0 = time.time()
     for w in wins:
         wid = w["window_id"]
-        if str(wid) in done_windows:
-            continue
         base, _, _ = _scenario_from_window(cfg, net, w["tasks"], w["re_date"], wid)
-        fcast = rolling.build_forecast(base["wind_avail"], base["pv_avail"],
-                                       base["wind_capacity"], base["pv_capacity"],
-                                       nrmse, rho=rho, seed=42)
-        scen_da = rolling.scenario_with_avail(base, fcast["wind_avail"],
-                                              fcast["pv_avail"], name="%s_da" % wid)
-        lim = qa.add_qaware_limits(cfg, scen_da)
-        if lim:
-            scen_da["rate_mw_qaware"] = lim["rate_mw_qaware"]
-        a_da = rolling.ac_loop(scen_da, outc, rolling._rates(scen_da, "naive"),
-                               "fixed", tie_break=tb)
+        # A 组真实风光执行与预测误差无关，按窗口复用
         a_rt = rolling.ac_loop(base, outc, rolling._rates(base, "naive"), "fixed",
                                tie_break=tb)
-        caps_da = _caps(a_da, margin)
         caps_rt = _caps(a_rt, margin)
-        out = rolling.run_sample(base, scen_da, outc, caps_da=caps_da,
-                                 caps_rt=caps_rt, tie_break=tb,
-                                 strategies=("B-AC", "C-Rolling"))
-        for s, res in out.items():
-            rows.append(dict(window_id=wid, seed=42, nrmse_pct=round(100.0 * nrmse),
-                             solver=sname, tie_break=tname, strategy=s,
-                             curtail_mwh=_r(res.get("curtail_mwh")),
-                             cost_usd=_r(res.get("cost"), 3),
-                             emissions_tco2=_r(res.get("emissions_tco2")),
-                             ac_ok=bool(res.get("ac_ok")), status=res.get("status")))
-        pd.DataFrame(rows).to_csv(out_path, index=False, encoding="utf-8-sig")
-        print("[robust-wp1] combo=%d(%s,%s) %s B-AC=%s C=%s (%.0fs)"
-              % (i, sname, tname, wid,
-                 _f(rows[-2]["curtail_mwh"], 3) if len(rows) >= 2 else "-",
-                 _f(rows[-1]["curtail_mwh"], 3), time.time() - t0))
+        for seed in seeds:
+            if (str(wid), int(seed)) in done_keys:
+                continue
+            fcast = rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                           base["wind_capacity"], base["pv_capacity"],
+                                           nrmse, rho=rho, seed=seed)
+            scen_da = rolling.scenario_with_avail(base, fcast["wind_avail"],
+                                                  fcast["pv_avail"],
+                                                  name="%s_da" % wid)
+            lim = qa.add_qaware_limits(cfg, scen_da)
+            if lim:
+                scen_da["rate_mw_qaware"] = lim["rate_mw_qaware"]
+            a_da = rolling.ac_loop(scen_da, outc, rolling._rates(scen_da, "naive"),
+                                   "fixed", tie_break=tb)
+            caps_da = _caps(a_da, margin)
+            out = rolling.run_sample(base, scen_da, outc, caps_da=caps_da,
+                                     caps_rt=caps_rt, tie_break=tb,
+                                     strategies=("B-AC", "C-Rolling"))
+            for s, res in out.items():
+                rows.append(dict(window_id=wid, seed=int(seed),
+                                 nrmse_pct=round(100.0 * nrmse),
+                                 solver=sname, tie_break=tname, strategy=s,
+                                 curtail_mwh=_r(res.get("curtail_mwh")),
+                                 cost_usd=_r(res.get("cost"), 3),
+                                 emissions_tco2=_r(res.get("emissions_tco2")),
+                                 ac_ok=bool(res.get("ac_ok")),
+                                 status=res.get("status")))
+            pd.DataFrame(rows).to_csv(out_path, index=False, encoding="utf-8-sig")
+            print("[robust-wp1] combo=%d(%s,%s) %s seed=%d B-AC=%s C=%s (%.0fs)"
+                  % (i, sname, tname, wid, seed,
+                     _f(rows[-2]["curtail_mwh"], 3) if len(rows) >= 2 else "-",
+                     _f(rows[-1]["curtail_mwh"], 3), time.time() - t0))
     df = pd.DataFrame(rows)
     p = os.path.join(root, "robust_wp1_10pct_%d.csv" % i)
     df.to_csv(p, index=False, encoding="utf-8-sig")
