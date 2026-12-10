@@ -1,0 +1,15 @@
+﻿window_id,c_err_mean,c_perfect,gap,anomaly
+ho_00,61.6503,61.0785,0.5718,False
+ho_01,105.6499,106.2555,-0.6056,True
+ho_02,0.5732,0.0001,0.5731,False
+ho_03,0.0,0.0,0.0,False
+ho_04,0.0,0.0,0.0,False
+ho_05,0.0,0.0,0.0,False
+ho_06,0.0,0.0,0.0,False
+ho_07,0.0,0.0,0.0,False
+ho_08,0.0,0.0,0.0,False
+ho_09,0.0,0.0,0.0,False
+ho_10,0.0,0.0,0.0,False
+ho_11,0.0,0.0,0.0,False
+ho_12,0.5322,0.2325,0.2997,False
+ho_13,0.0,0.0,0.0,False

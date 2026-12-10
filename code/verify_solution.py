@@ -348,10 +348,75 @@ def verify_round3(out_path=None):
           % ("C", "OK" if entry.get("all_ok") else "FAIL", entry.get("ac_ok"),
              sum(1 for a in art_checks if a["all_ok"]), len(art_checks)))
 
+    # ---------- 派生实验复核（步骤 1、3、4 的可复现性与单调性）
+    derived = []
+    # (a) C-perfect oracle：重算 ho_00 并与 wp1_oracle.csv 比较
+    orc_p = common.path("results", "round3", "wp1_oracle.csv")
+    if os.path.exists(orc_p):
+        orc = pd.read_csv(orc_p)
+        row = orc[(orc["basis"] == "perfect_foresight")
+                  & (orc["window_id"] == "ho_00")]
+        if len(row):
+            net0 = bi_mod.build_network(cfg0)
+            w0 = R.load_windows(cfg0)["windows"][0]
+            base, _, _ = R._scenario_from_window(cfg0, net0, w0["tasks"],
+                                                 w0["re_date"], "ho_00")
+            res = rolling.ac_loop(base, cfg0, rolling._rates(base, "naive"), "flex",
+                                  tie_break=R.TIE_BREAK)
+            got = float(res.get("curtail_mwh") or 0.0)
+            exp = float(row.iloc[0]["curtail_mwh"])
+            ok = bool(abs(got - exp) <= 1e-4 and res.get("ac_ok"))
+            derived.append(dict(label="oracle/ho_00/C-perfect", recomputed=round(got, 6),
+                                stored=exp, diff=round(got - exp, 8),
+                                ac_ok=bool(res.get("ac_ok")), all_ok=ok))
+            print("[r3-derived] oracle ho_00 got=%.6f stored=%.6f %s"
+                  % (got, exp, "OK" if ok else "FAIL"))
+    # (b) Round 2 B-AC 统一口径：重算 main 并比较
+    r2p = common.path("results", "round3", "r2_bac_unified.csv")
+    if os.path.exists(r2p):
+        r2 = pd.read_csv(r2p)
+        row = r2[r2["scenario"] == "main"]
+        if len(row):
+            scen = common.load_json(common.path("data", "processed", "scenario_main.json"))
+            cfg_r2 = bi_mod.load_config(common.path("config", "case14.yaml"))
+            m2 = float(cfg_r2["objective"]["cap_margin"])
+            a_free = R.experiment.run_group(scen, "A", cfg_r2, caps=None, out_dir=None,
+                                            tie_break=R.TIE_BREAK)
+            caps = R._caps(a_free, m2)
+            res = R._qaware_execute(scen, cfg_r2, caps, tie_break=R.TIE_BREAK,
+                                    max_rounds=int(cfg_r2["experiment"]["max_rounds"]))
+            got = float(res.get("curtail_mwh") or 0.0)
+            exp = float(row.iloc[0]["new_bac_curtail_mwh"])
+            ok = bool(abs(got - exp) <= 1e-4 and res.get("ac_ok"))
+            derived.append(dict(label="r2bac/main/B-AC-unified", recomputed=round(got, 6),
+                                stored=exp, diff=round(got - exp, 8),
+                                ac_ok=bool(res.get("ac_ok")), all_ok=ok))
+            print("[r3-derived] r2bac main got=%.6f stored=%.6f %s"
+                  % (got, exp, "OK" if ok else "FAIL"))
+    # (c) 共享限额协议：C <= A 单调性（确定性比较）
+    shp = common.path("results", "round3", "shared_limit_all.csv")
+    if os.path.exists(shp):
+        sh = pd.read_csv(shp)
+        bad = []
+        for (grid, sc), g in sh.groupby(["grid", "scenario"]):
+            a = g[g["strategy"] == "A"]["curtail_mwh"]
+            c = g[g["strategy"] == "C"]["curtail_mwh"]
+            if len(a) and len(c) and not bool(c.iloc[0] <= a.iloc[0] + 1e-6):
+                bad.append("%s/%s" % (grid, sc))
+        ok = not bad
+        derived.append(dict(label="shared_limit/monotonic_C<=A", violations=bad,
+                            n_cases=int(sh.groupby(["grid", "scenario"]).ngroups),
+                            all_ok=bool(ok)))
+        print("[r3-derived] shared-limit monotonic %s (%d cases)"
+              % ("OK" if ok else "FAIL:%s" % bad,
+                 int(sh.groupby(["grid", "scenario"]).ngroups)))
+    rep["derived"] = derived
+    rep["derived_all_ok"] = bool(all(d.get("all_ok") for d in derived)) if derived else True
     rep["n_executions"] = len(ex)
     rep["n_exec_ok"] = int(sum(1 for e in ex if e.get("all_ok")))
     rep["all_ok"] = bool(all(s.get("ok") for s in rep["structural"])
-                         and rep["n_exec_ok"] == rep["n_executions"])
+                         and rep["n_exec_ok"] == rep["n_executions"]
+                         and rep.get("derived_all_ok", True))
     p = out_path or common.path("results", "round3", "verify_round3.json")
     common.dump_json(rep, p)
     print("[verify-r3] %d/%d executions all_ok; 结构检查 %d 文件; -> %s"

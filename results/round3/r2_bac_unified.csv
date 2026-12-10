@@ -1,0 +1,3 @@
+﻿scenario,old_bac_curtail_mwh,new_bac_curtail_mwh,delta_mwh,old_semantics,new_semantics,rounds,ac_ok,status,old_source
+main,4.7439,4.6501,-0.0938,qaware_plan_and_execute,qaware_plan_true_limit_execute,2,True,AC_PASS,results/round2/qaware/main_B_result.json
+stress,2.2503,2.2065,-0.0438,qaware_plan_and_execute,qaware_plan_true_limit_execute,2,True,AC_PASS,results/round2/qaware/stress_B_result.json

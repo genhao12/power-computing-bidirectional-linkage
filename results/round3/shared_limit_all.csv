@@ -1,0 +1,17 @@
+﻿scenario,strategy,rounds,curtail_mwh,curtail_rate_pct,ac_ok,ac_max_loading,basis,grid
+main,A,4,40.6931,4.899,True,0.998317,shared_limits,ieee14
+main,B-Linear,4,66.0735,7.9545,True,0.995318,shared_limits,ieee14
+main,B-AC,4,12.0425,1.4498,True,0.987087,shared_limits,ieee14
+main,C,4,0.0001,0.0,True,1.000752,shared_limits,ieee14
+stress,A,12,104.3192,12.5589,False,1.020762,shared_limits,ieee14
+stress,B-Linear,12,123.0693,14.8162,False,1.009706,shared_limits,ieee14
+stress,B-AC,12,21.7431,2.6176,True,0.983851,shared_limits,ieee14
+stress,C,12,0.0001,0.0,True,0.981158,shared_limits,ieee14
+main,A,5,9.163,0.1103,True,0.997676,shared_limits,ieee118
+main,B-Linear,5,9.1631,0.1103,True,0.997982,shared_limits,ieee118
+main,B-AC,5,9.163,0.1103,True,0.997943,shared_limits,ieee118
+main,C,5,9.163,0.1103,True,1.004224,shared_limits,ieee118
+stress,A,5,7.3909,0.089,True,0.999166,shared_limits,ieee118
+stress,B-Linear,5,7.3909,0.089,True,0.997678,shared_limits,ieee118
+stress,B-AC,5,7.3909,0.089,True,0.997683,shared_limits,ieee118
+stress,C,5,7.3909,0.089,True,1.004398,shared_limits,ieee118

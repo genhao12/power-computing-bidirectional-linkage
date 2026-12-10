@@ -112,3 +112,77 @@ stress & C (bidirectional) & 0.000 & 0.000 & 41371.35 & 3202181.3 & yes & 2.97 \
 \end{tabular}
 \par\vspace{2pt}\footnotesize Baselines are evaluated under the same realistic setting; a missing AC-feasible dispatch is marked ``no''.
 \end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Information versus flexibility decomposition under perfect information (C-perfect oracle). EVPI is $C_{\mathrm{err}}-C_{\mathrm{perfect}}$ and the frozen-plan cost is $B_{\mathrm{err}}-C_{\mathrm{err}}$; both are reported per forecast-error level and metric.}
+\label{tab:oracle}
+\begin{tabular}{llrrrrrrr}
+\toprule
+NRMSE & Metric & A & $C_{\mathrm{perf}}$ & $C_{\mathrm{err}}$ & $B_{\mathrm{err}}$ & EVPI & Frozen & Total \\
+\midrule
+5\% & Curtailment (MWh) & 44.10 & 11.97 & 11.71 & 13.33 & -0.26 & 1.62 & 1.37 \\
+5\% & Cost (USD) & 302416.40 & 301080.67 & 301064.51 & 301180.85 & -16.16 & 116.33 & 100.17 \\
+5\% & Emissions (tCO$_2$) & 3160.95 & 3139.68 & 3139.68 & 3140.95 & -0.00 & 1.27 & 1.27 \\
+\midrule
+10\% & Curtailment (MWh) & 44.10 & 11.97 & 12.03 & 15.88 & 0.06 & 3.86 & 3.91 \\
+10\% & Cost (USD) & 302416.40 & 301080.67 & 301078.25 & 301283.57 & -2.43 & 205.33 & 202.90 \\
+10\% & Emissions (tCO$_2$) & 3160.95 & 3139.68 & 3139.87 & 3142.94 & 0.19 & 3.07 & 3.26 \\
+\midrule
+15\% & Curtailment (MWh) & 44.10 & 11.97 & 12.35 & 19.66 & 0.38 & 7.31 & 7.69 \\
+15\% & Cost (USD) & 302416.40 & 301080.67 & 301094.18 & 301436.13 & 13.51 & 341.95 & 355.45 \\
+15\% & Emissions (tCO$_2$) & 3160.95 & 3139.68 & 3140.07 & 3145.80 & 0.39 & 5.73 & 6.12 \\
+\midrule
+All & Curtailment (MWh) & 44.10 & 11.97 & 12.03 & 16.29 & 0.06 & 4.26 & 4.32 \\
+All & Cost (USD) & 302416.40 & 301080.67 & 301078.98 & 301300.18 & -1.69 & 221.20 & 219.51 \\
+All & Emissions (tCO$_2$) & 3160.95 & 3139.68 & 3139.87 & 3143.23 & 0.19 & 3.36 & 3.55 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize Perfect information makes the frozen and rolling strategies coincide, so C-perfect is also the B-perfect bound.
+\end{table}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Paired bootstrap 95\% confidence intervals and two-sided Wilcoxon signed-rank $p$-values for curtailment differences (MWh/day), paired by hold-out window and seed.}
+\label{tab:wp1stats}
+\begin{tabular}{lp{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+\toprule
+Comparison & 5\% & 10\% & 15\% & All \\
+\midrule
+$B_{\mathrm{AC}}-C$ & 1.62 [0.53, 2.98] (p=0.0001) & 3.86 [1.60, 6.58] (p=6.7e-05) & 7.31 [3.56, 11.49] (p=5.3e-05) & 4.26 [2.70, 6.01] (p=0) \\
+$B_{\mathrm{lin}}-C$ & 18.74 [8.79, 29.86] (p=2.3e-06) & 20.41 [9.83, 32.28] (p=2.6e-05) & 22.40 [10.59, 35.63] (p=0.00013) & 20.52 [14.32, 27.47] (p=0) \\
+$C-C_{\mathrm{perf}}$ & -0.26 [-0.58, -0.00] (p=0.31) & 0.06 [-0.25, 0.31] (p=0.084) & 0.38 [-0.10, 0.91] (p=0.041) & 0.06 [-0.15, 0.28] (p=0.099) \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize 10{,}000 bootstrap resamples with a fixed seed; paired differences use the common feasible set.
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{B-AC execution semantics across rounds. The legacy Round-2 semantics applied the AC-aware derating to both planning and execution; the unified Round-3 semantics plans with the derating and executes against true limits. Frozen Round-2 artefacts are unchanged.}
+\label{tab:r2bac}
+\begin{tabular}{lrrrrr}
+\toprule
+Condition & Legacy (MWh) & Unified (MWh) & Delta (MWh) & Rounds & AC \\
+\midrule
+main & 4.7439 & 4.6501 & -0.0938 & 2 & yes \\
+stress & 2.2503 & 2.2065 & -0.0438 & 2 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Common-limit protocol: all four strategies operate under the same tightened branch-rating vector (union of violations per round). Under identical information the rolling strategy weakly dominates the fixed-task strategy in curtailment ($C\leq A$).}
+\label{tab:shared}
+\begin{tabular}{llrrrrrr}
+\toprule
+Grid & Condition & Rounds & A & B-Linear & B-AC & C & $C\leq A$ \\
+\midrule
+ieee14 & main & 4 & 40.693 & 66.073 & 12.043 & 0.000 & yes \\
+ieee14 & stress & 12 & 104.319 & 123.069 & 21.743 & 0.000 & yes \\
+ieee118 & main & 5 & 9.163 & 9.163 & 9.163 & 9.163 & yes \\
+ieee118 & stress & 5 & 7.391 & 7.391 & 7.391 & 7.391 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+{
+  "created": "2026-12-10T20:44:26+0800",
+  "note": "旧口径见 results/round2/qaware（冻结不改动）；新口径为 Round 3 采用的唯一物理定义",
+  "rows": [
+    {
+      "scenario": "main",
+      "old_bac_curtail_mwh": 4.7439,
+      "new_bac_curtail_mwh": 4.6501,
+      "delta_mwh": -0.0938,
+      "old_semantics": "qaware_plan_and_execute",
+      "new_semantics": "qaware_plan_true_limit_execute",
+      "rounds": 2,
+      "ac_ok": true,
+      "status": "AC_PASS",
+      "old_source": "results/round2/qaware/main_B_result.json"
+    },
+    {
+      "scenario": "stress",
+      "old_bac_curtail_mwh": 2.2503,
+      "new_bac_curtail_mwh": 2.2065,
+      "delta_mwh": -0.0438,
+      "old_semantics": "qaware_plan_and_execute",
+      "new_semantics": "qaware_plan_true_limit_execute",
+      "rounds": 2,
+      "ac_ok": true,
+      "status": "AC_PASS",
+      "old_source": "results/round2/qaware/stress_B_result.json"
+    }
+  ]
+}

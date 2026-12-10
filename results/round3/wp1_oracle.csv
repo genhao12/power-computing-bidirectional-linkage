@@ -1,0 +1,17 @@
+﻿basis,scenario,window_id,re_date,curtail_mwh,curtail_rate_pct,cost_usd,emissions_tco2,rounds,ac_ok,status
+perfect_foresight,wp1,ho_00,2020-01-01,61.0785,8.4528,294111.038,3039.7078,2,True,AC_PASS
+perfect_foresight,wp1,ho_01,2020-01-28,106.2555,10.212,282877.744,2876.0632,2,True,AC_PASS
+perfect_foresight,wp1,ho_02,2020-02-25,0.0001,0.0,289391.505,2971.1466,2,True,AC_PASS
+perfect_foresight,wp1,ho_03,2020-03-24,0.0,0.0,304398.639,3187.6266,3,True,AC_PASS
+perfect_foresight,wp1,ho_04,2020-04-21,0.0,0.0,305588.419,3204.4505,2,True,AC_PASS
+perfect_foresight,wp1,ho_05,2020-05-19,0.0,0.0,305443.86,3203.1448,3,True,AC_PASS
+perfect_foresight,wp1,ho_06,2020-06-16,0.0,0.0,300199.655,3126.6336,2,True,AC_PASS
+perfect_foresight,wp1,ho_07,2020-07-14,0.0,0.0,299750.579,3121.142,3,True,AC_PASS
+perfect_foresight,wp1,ho_08,2020-08-11,0.0,0.0,298614.843,3104.5905,2,True,AC_PASS
+perfect_foresight,wp1,ho_09,2020-09-08,0.0,0.0,305803.087,3208.3207,1,True,AC_PASS
+perfect_foresight,wp1,ho_10,2020-10-06,0.0,0.0,308391.573,3244.7938,4,True,AC_PASS
+perfect_foresight,wp1,ho_11,2020-11-03,0.0,0.0,309073.89,3254.61,5,True,AC_PASS
+perfect_foresight,wp1,ho_12,2020-12-01,0.2325,0.0434,299388.99,3115.5576,3,True,AC_PASS
+perfect_foresight,wp1,ho_13,2020-12-29,0.0,0.0,312095.593,3297.7158,3,True,AC_PASS
+deterministic,main,-,-,0.0001,0.0,300618.186,3132.8744,4,True,AC_PASS
+deterministic,stress,-,-,0.0001,0.0,300630.561,3132.8744,4,True,AC_PASS

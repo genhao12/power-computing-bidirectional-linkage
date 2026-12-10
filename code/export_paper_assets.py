@@ -279,6 +279,143 @@ def build_tables(round2, groups, round3, dual):
          "AC", "Time (s)"], body,
         note="Baselines are evaluated under the same realistic setting; a missing "
              "AC-feasible dispatch is marked ``no''."))
+    # ---- Table 5: 信息×灵活性分解（完美预测 Oracle）
+    dec = round3.get("wp1_decomposition") or []
+    if dec:
+        label = {"curtail_mwh": "Curtailment (MWh)", "cost_usd": "Cost (USD)",
+                 "emissions_tco2": "Emissions (tCO$_2$)"}
+        body = []
+        last = None
+        for r in dec:
+            lv = str(r["nrmse_pct"])
+            if last is not None and lv != last:
+                body.append("\\midrule")
+            last = lv
+            body.append("%s & %s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
+                lv + "\\%" if lv != "all" else "All",
+                label.get(r["metric"], r["metric"]),
+                _f(r.get("A_err"), 2), _f(r.get("C_perfect"), 2),
+                _f(r.get("C_err"), 2), _f(r.get("B_err"), 2),
+                _f(r.get("evpi"), 2), _f(r.get("frozen"), 2), _f(r.get("total"), 2)))
+        blocks.append(_tex_table(
+            "Information versus flexibility decomposition under perfect information "
+            "(C-perfect oracle). EVPI is $C_{\\mathrm{err}}-C_{\\mathrm{perfect}}$ and "
+            "the frozen-plan cost is $B_{\\mathrm{err}}-C_{\\mathrm{err}}$; both are "
+            "reported per forecast-error level and metric.",
+            "tab:oracle", "llrrrrrrr",
+            ["NRMSE", "Metric", "A", "$C_{\\mathrm{perf}}$", "$C_{\\mathrm{err}}$",
+             "$B_{\\mathrm{err}}$", "EVPI", "Frozen", "Total"], body,
+            note="Perfect information makes the frozen and rolling strategies coincide, "
+                 "so C-perfect is also the B-perfect bound."))
+
+    # ---- Table 6: WP1 配对显著性
+    stats = round3.get("wp1_stats") or []
+    if stats:
+        sel = [r for r in stats if r.get("metric") == "curtail_mwh"
+               and r.get("kind") == "paired_diff"]
+        items = ["B-AC_minus_C-Rolling", "B-Linear_minus_C-Rolling",
+                 "C-Rolling_minus_C_perfect"]
+        name_items = {"B-AC_minus_C-Rolling": "$B_{\\mathrm{AC}}-C$",
+                      "B-Linear_minus_C-Rolling": "$B_{\\mathrm{lin}}-C$",
+                      "C-Rolling_minus_C_perfect": "$C-C_{\\mathrm{perf}}$"}
+        levels = ["5", "10", "15", "all"]
+        body = []
+        for it in items:
+            cells = []
+            for lv in levels:
+                g = [r for r in sel if str(r["nrmse_pct"]) == lv and r["item"] == it]
+                if not g:
+                    cells.append("--")
+                    continue
+                r = g[0]
+                cells.append("%s [%s, %s] (p=%s)" % (
+                    _f(r.get("mean"), 2), _f(r.get("ci_lo"), 2),
+                    _f(r.get("ci_hi"), 2),
+                    _g(r.get("p_two"), 2) if r.get("p_two") is not None else "--"))
+            body.append("%s & %s \\\\" % (name_items.get(it, it), " & ".join(cells)))
+        blocks.append(_tex_table(
+            "Paired bootstrap 95\\% confidence intervals and two-sided Wilcoxon "
+            "signed-rank $p$-values for curtailment differences (MWh/day), "
+            "paired by hold-out window and seed.",
+            "tab:wp1stats", "l" + "p{0.22\\textwidth}" * 4,
+            ["Comparison", "5\\%", "10\\%", "15\\%", "All"], body,
+            size="\\footnotesize",
+            note="10{,}000 bootstrap resamples with a fixed seed; paired differences "
+                 "use the common feasible set."))
+    # ---- Table 7: Round 2 B-AC 口径统一
+    r2b = round3.get("r2_bac_unified") or []
+    if r2b:
+        body = []
+        for r in r2b:
+            body.append("%s & %s & %s & %s & %s & %s \\\\" % (
+                r["scenario"], _f(r.get("old_bac_curtail_mwh"), 4),
+                _f(r.get("new_bac_curtail_mwh"), 4), _f(r.get("delta_mwh"), 4),
+                int(r["rounds"]) if r.get("rounds") is not None else "--",
+                "yes" if r.get("ac_ok") else "no"))
+        blocks.append(_tex_table(
+            "B-AC execution semantics across rounds. The legacy Round-2 semantics "
+            "applied the AC-aware derating to both planning and execution; the unified "
+            "Round-3 semantics plans with the derating and executes against true limits. "
+            "Frozen Round-2 artefacts are unchanged.",
+            "tab:r2bac", "lrrrrr",
+            ["Condition", "Legacy (MWh)", "Unified (MWh)", "Delta (MWh)", "Rounds",
+             "AC"], body))
+
+    # ---- Table 8: 共享限额统一协议
+    shl = round3.get("shared_limit") or []
+    if shl:
+        body = []
+        for grid in ("ieee14", "ieee118"):
+            for sc in ("main", "stress"):
+                sub = [r for r in shl if r.get("grid") == grid
+                       and r.get("scenario") == sc]
+                if not sub:
+                    continue
+                vals = {r["strategy"]: r for r in sub}
+                mon = ("yes" if float(vals["C"]["curtail_mwh"])
+                       <= float(vals["A"]["curtail_mwh"]) + 1e-6 else "no")
+                body.append("%s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
+                    grid, sc, int(vals["A"]["rounds"]),
+                    _f(vals["A"]["curtail_mwh"]), _f(vals["B-Linear"]["curtail_mwh"]),
+                    _f(vals["B-AC"]["curtail_mwh"]), _f(vals["C"]["curtail_mwh"]), mon))
+        blocks.append(_tex_table(
+            "Common-limit protocol: all four strategies operate under the same "
+            "tightened branch-rating vector (union of violations per round). Under "
+            "identical information the rolling strategy weakly dominates the "
+            "fixed-task strategy in curtailment ($C\\leq A$).",
+            "tab:shared", "llrrrrrr",
+            ["Grid", "Condition", "Rounds", "A", "B-Linear", "B-AC", "C",
+             "$C\\leq A$"], body))
+    # ---- Table 9/10: 稳健性（tie-break × solver）
+    rw2 = round3.get("robust_wp2_summary") or []
+    if rw2:
+        body = ["%s & %s & %s & %s & [%s, %s] & %s \\\\" % (
+            r["scenario"], r["strategy"], _f(r.get("primary")), _f(r.get("median")),
+            _f(r.get("vmin")), _f(r.get("vmax")), _f(r.get("range_pct"), 1))
+            for r in rw2]
+        blocks.append(_tex_table(
+            "Robustness of the deterministic scenarios to tie-breaking and solver "
+            "settings (3 tie-break rules $\\times$ 2 solver configurations). The paper's "
+            "primary setting is \\texttt{min\\_migration}; the interval spans the six "
+            "combinations.",
+            "tab:robustwp2", "llrrrr",
+            ["Condition", "Strategy", "Primary (MWh)", "Median (MWh)",
+             "[Min, Max] (MWh)", "Range/mean (\\%)"], body))
+    rw1 = round3.get("robust_wp1_summary") or []
+    if rw1:
+        body = ["%s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
+            r["solver"], r["tie_break"], _f(r.get("bac_mean")), _f(r.get("c_mean")),
+            _f(r.get("diff_mean")), _f(r.get("share_bac_worse"), 3),
+            _g(r.get("p_two"), 2) if r.get("p_two") is not None else "--",
+            int(r.get("n_nonzero") or 0)) for r in rw1]
+        blocks.append(_tex_table(
+            "Robustness of the WP1 conclusion on the 10\\% NRMSE subset (42 paired "
+            "samples): B-AC minus C curtailment under six solver/tie-break "
+            "configurations. The sign of the paired difference never flips.",
+            "tab:robustwp1", "llrrrrrr",
+            ["Solver", "Tie-break", "$B_{AC}$ (MWh)", "C (MWh)", "Paired diff",
+             "Share $B>C$", "$p$", "$n_{\\neq 0}$"], body,
+            size="\\footnotesize"))
     return blocks
 
 
@@ -343,6 +480,57 @@ def build_numbers(round2, groups, round3, dual):
         a = canon[("stress", "A")]["curtail"]
         c = canon[("stress", "C")]["curtail"]
         nums["headline_curtail_reduction_stress_pct"] = round(100.0 * (a - c) / a, 2)
+    # 信息×灵活性分解与配对统计
+    for r in (round3.get("wp1_decomposition") or []):
+        if str(r.get("nrmse_pct")) == "all" or True:
+            tag = "wp1_%s_%s" % (("nrmse%s" % str(r["nrmse_pct"]))
+                                 if str(r["nrmse_pct"]) != "all" else "all",
+                                 {"curtail_mwh": "curtail", "cost_usd": "cost",
+                                  "emissions_tco2": "emissions"}.get(r["metric"],
+                                                                    r["metric"]))
+            for key in ("A_err", "C_perfect", "C_err", "B_err", "evpi", "frozen",
+                        "total"):
+                nums[tag + "_" + key] = (None if r.get(key) is None
+                                         else round(float(r[key]), 4))
+    for r in (round3.get("wp1_stats") or []):
+        if r.get("kind") != "paired_diff" or r.get("metric") != "curtail_mwh":
+            continue
+        tag = "wp1_%s_%s" % (("nrmse%s" % str(r["nrmse_pct"]))
+                             if str(r["nrmse_pct"]) != "all" else "all",
+                             r["item"].lower().replace("-", "_"))
+        for key in ("mean", "ci_lo", "ci_hi", "median", "iqr", "p95", "p_two",
+                    "p_greater", "zero_share"):
+            if r.get(key) is not None:
+                nums[tag + "_" + key] = (round(float(r[key]), 6)
+                                         if key.startswith("p_") else round(float(r[key]), 4))
+        if r.get("n_nonzero") is not None:
+            nums[tag + "_n_nonzero"] = int(r["n_nonzero"])
+    for r in (round3.get("wp1_oracle") or []):
+        if r.get("basis") == "perfect_foresight":
+            nums.setdefault("wp1_c_perfect_mean_curtail_mwh", None)
+    for r in (round3.get("r2_bac_unified") or []):
+        nums["r2_bac_%s_legacy_mwh" % r["scenario"]] = r.get("old_bac_curtail_mwh")
+        nums["r2_bac_%s_unified_mwh" % r["scenario"]] = r.get("new_bac_curtail_mwh")
+        nums["r2_bac_%s_delta_mwh" % r["scenario"]] = r.get("delta_mwh")
+    for r in (round3.get("shared_limit") or []):
+        tag = "shared_%s_%s_%s" % (r.get("grid"), r.get("scenario"),
+                                   r["strategy"].lower().replace("-", "_"))
+        nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
+    orc2 = [r for r in (round3.get("wp1_oracle") or [])
+            if r.get("basis") == "perfect_foresight"]
+    if orc2:
+        nums["wp1_c_perfect_mean_curtail_mwh"] = round(
+            float(sum(float(r["curtail_mwh"]) for r in orc2) / len(orc2)), 4)
+    for r in (round3.get("robust_wp2_summary") or []):
+        tag = "robust_wp2_%s_%s" % (r["scenario"],
+                                    r["strategy"].lower().replace("-", "_"))
+        nums[tag + "_primary_mwh"] = r.get("primary")
+        nums[tag + "_min_mwh"] = r.get("vmin")
+        nums[tag + "_max_mwh"] = r.get("vmax")
+    for r in (round3.get("robust_wp1_summary") or []):
+        tag = "robust_wp1_%s_%s" % (r["solver"], r["tie_break"])
+        nums[tag + "_diff_mean_mwh"] = r.get("diff_mean")
+        nums[tag + "_share_bac_worse"] = r.get("share_bac_worse")
     return nums
 
 
@@ -373,7 +561,8 @@ def main():
                                        round3="results/round3/round3_summary.json",
                                        wp1_dual="results/round3/forecast_error/summary_dual_basis.csv"),
                           numbers=numbers), json_path)
-    print("[export] %s（%d 个表）" % (common.relpath(tex_path), len(tex) and 4))
+    print("[export] %s（%d 个表）" % (common.relpath(tex_path),
+                                     sum(1 for ln in tex if "\\begin{table}" in ln)))
     print("[export] %s（%d 个指标）" % (common.relpath(json_path), len(numbers)))
     return 0
 
