@@ -351,3 +351,15 @@ C-Rolling 逐时揭示真实风光、锁定已执行轨迹并对剩余时段联�
 | 图 3 | 边际碳因子聚峰机理：(a) 平均碳强度（均值 0.505）vs 逐时 MEF（主/压均值 0.790/0.798，峰谷 0.92/0.57）的陡峭度差异；(b) 24 h 数据中心聚合 IT 功率（B-Carbon-avg 峰值 51.6 MW 可行、B-Carbon-MEF 峰值 67.6 MW 且 `RT_SOLVE_INFEASIBLE`、C 闭环峰值 40.1 MW 可行） | `report/figures_round4/fig_r4_3_mef_peaking.{pdf,png}` |
 
 生成与核对：`python code/plot_round4_figures.py`。绘图数值只读自 `results/round3/`、`results/round4/` 与 `report/paper_numbers.json`（仅 `config/case14_round3.yaml` 只读用于从执行态功率中扣除静态基础负荷以还原 IT 功率），采用色盲友好低饱和配色 + 斜线填充/线型/标记以兼容灰度打印；脚本末尾自动打印并落盘核对日志 `report/figures_round4/figure_verification.log`（68 项数值断言，容差 ≤ 1e-4，全部 PASS；另含版式无文字重叠/越界、PNG 600 dpi 与 PDF TrueType 嵌入检查，任一失败退出码非 0）。
+
+### 11.2 图件（5-IDC 确定性机理章，`report/figures_5idc/`）
+
+3 张双栏宽（7.1 in）出版级英文图件（`case14_5idc` 核心展示案例），每张同时输出矢量 PDF（`pdf.fonttype = 42`，无 Type3 字体）与 600 dpi PNG；不覆盖 Round 3（5 组）与 Round 4（3 组）既有图件。
+
+| 图 | 内容 | 文件（PDF + 600 dpi PNG） |
+|---|---|---|
+| 图 1 | 综合性能与共享限额单调性：(a) 主/压工况四策略弃电——自由交流反馈（柱）vs 共享收紧限额（◆），8/8 交流可行，压力工况 C 相对 A 降 94.7%（105.05→5.59 MWh），共享限额 C ≤ A 单调性成立；(b) B-Linear / B-AC / C 相对固定算力 A 的日减碳与日成本降幅（C：主工况 33.29 t / \$2,335.5，压力工况 60.35 t / \$4,109.3） | `report/figures_5idc/fig_5idc_1_overview.{pdf,png}` |
+| 图 2 | 5 站点 24 h 算力时空迁移机理：(a) 压力工况 A 与 C 的 5 站点聚合 IT 功率堆叠对比（右轴虚线为 24 h 可用风光总出力；C 向风光高峰时段与光伏接入点平移）；(b) 主/压工况各站点净日用电迁移量 C−A（压力工况 Bus 8 +61.0 MWh、Bus 14 −12.0 MWh，主工况为纯时间平移、净空间迁移 = 0） | `report/figures_5idc/fig_5idc_2_spatiotemporal_migration.{pdf,png}` |
+| 图 3 | 压力工况交流潮流瓶颈与弱末端机理：(a) 支路 14（Bus 7–8，×0.90 限额）与 Bus 14 最紧馈线支路 17（Bus 9–14，15 MVA）的 24 h 视在功率负载率（A/B-Linear/B-AC/C，标出 100% 热稳定上限；支路 14 峰值 A 100.2%、C 99.7%，支路 17 峰值仅 90.2%）；(b) Bus 14 电压（1.023–1.037 p.u.，0.90–1.10 安全界内）与 A/B-AC/C 逐时弃电（105.05 / 10.44 / 5.59 MWh），说明电压与馈线均非紧约束、热稳定断面支路 14 决定 C 的 5.59 MWh 残余弃电 | `report/figures_5idc/fig_5idc_3_ac_mechanism.{pdf,png}` |
+
+生成与核对：`python code/plot_5idc_figures.py`。绘图数值只读自 `results/round3/case14_5idc/`、`data/processed/scenario14_5idc_{main,stress}.json`（封版冻结输入）与 `report/paper_numbers.json`；时间序列未直接存支路视在负载率与 Bus 14 电压，脚本只读重放 24 h 调度并调用 PYPOWER 重算交流潮流（复用封版 `accheck.check_execution` 口径），并自动打印并落盘核对日志 `report/figures_5idc/figure_verification.log`（69 项断言全部 PASS：弃电/排放由审计产物重算 vs `*_result.json` ≤ 1e-4、成本在 6-dp pg 存储的解析舍入上界内（观测/上界 = 0.15）、`summary.csv` 与 `result.json` 存储精度一致、AC 重算负载率/电压与 summary 一致、8 组算例 IT 能量守恒 497.28 MWh，另含潮流收敛、版式无文字重叠/越界、PNG 600 dpi 与 PDF TrueType 嵌入检查；任一失败退出码非 0）。全部产物零改动封版配置与 `results/` 既有数据。
