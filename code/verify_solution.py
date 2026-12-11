@@ -1135,8 +1135,10 @@ def _r4_verify_ramp():
             max_abs_diff=round(float(max_ref), 8), source=ref.get("source"))
     out["all_ok"] = all(c["ok"] for c in checks)
     out["n_samples"] = int(len(samples))
-    out["max_abs_diff"] = round(float(max(max_fc_diff, max_stat_diff,
-                                          max_audit, max_ref)), 8)
+    out["max_artifact_diff"] = round(float(max(max_fc_diff, max_stat_diff,
+                                              max_audit)), 8)
+    out["max_reference_diff"] = round(float(max_ref), 8)
+    out["max_abs_diff"] = out["max_artifact_diff"]
     print("[r4-verify] ramp checks %d/%d, max_diff=%.2e -> %s"
           % (sum(1 for c in checks if c["ok"]), len(checks),
              out["max_abs_diff"], "OK" if out["all_ok"] else "FAIL"))
@@ -1232,28 +1234,41 @@ def _r4_verify_ssp():
     _r4_chk(checks, "gaussian_reference_consistent", ok_ref,
             max_abs_diff=round(float(max_ref), 6), detail=ref_detail)
 
-    # SSP 场景生成可复现（首个样本的场景 1）
+    # SSP 场景生成可复现（按场景索引定位首样本的场景 1；索引应覆盖 42 样本）
     fs_path = os.path.join(d, "ssp_scenarios.npz")
+    idx_path = os.path.join(d, "ssp_scenario_index.csv")
     ok_sc = True
     max_sc = 0.0
-    if os.path.exists(fs_path):
+    n_idx = 0
+    if os.path.exists(fs_path) and os.path.exists(idx_path):
         fz = np.load(fs_path)
+        sidx = pd.read_csv(idx_path, encoding="utf-8-sig")
+        n_idx = int(len(sidx))
         r = dg.iloc[0]
-        w = wins[r["window_id"]]
-        base, _ = R4._sample_context(cfgp, net, w)
-        fcast = R4.rolling.build_forecast(base["wind_avail"], base["pv_avail"],
-                                          base["wind_capacity"],
-                                          base["pv_capacity"], 0.10, rho=0.7,
-                                          seed=int(r["seed"]))
-        scen_da, _ = R4._prepare_da(cfgp, base, fcast)
-        scens = R4._ssp_scenarios(cfgp, scen_da, S)
-        max_sc = max(float(np.max(np.abs(np.asarray(scens[0]["wind_avail"])
-                                         - fz["wind0"][0]))),
-                     float(np.max(np.abs(np.asarray(scens[0]["pv_avail"])
-                                         - fz["pv0"][0]))))
-        ok_sc = max_sc <= 1e-9
+        row = sidx[(sidx["window_id"] == r["window_id"])
+                   & (sidx["seed"] == int(r["seed"]))]
+        if len(row):
+            i0 = int(row["sample_id"].iloc[0])
+            w = wins[r["window_id"]]
+            base, _ = R4._sample_context(cfgp, net, w)
+            fcast = R4.rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                              base["wind_capacity"],
+                                              base["pv_capacity"], 0.10, rho=0.7,
+                                              seed=int(r["seed"]))
+            scen_da, _ = R4._prepare_da(cfgp, base, fcast)
+            scens = R4._ssp_scenarios(cfgp, scen_da, S)
+            max_sc = max(float(np.max(np.abs(np.asarray(scens[0]["wind_avail"])
+                                             - fz["wind0"][i0]))),
+                         float(np.max(np.abs(np.asarray(scens[0]["pv_avail"])
+                                             - fz["pv0"][i0]))))
+            ok_sc = max_sc <= 1e-9 and n_idx == 42
+        else:
+            ok_sc = False
+    else:
+        ok_sc = False
     _r4_chk(checks, "ssp_scenarios_reproducible", bool(ok_sc),
-            max_abs_diff=round(float(max_sc), 12))
+            max_abs_diff=round(float(max_sc), 12), n_index=int(n_idx),
+            ssp_S=int(S))
 
     # 独立重跑审计样本（1 个样本：A/B-AC/C-Rolling/B-SSP）
     max_audit = 0.0
@@ -1290,7 +1305,9 @@ def _r4_verify_ssp():
             ssp_status=plan.get("solve_status"))
     out["all_ok"] = all(c["ok"] for c in checks)
     out["S"] = S
-    out["max_abs_diff"] = round(float(max(max_stat, max_ref, max_sc, max_audit)), 8)
+    out["max_artifact_diff"] = round(float(max(max_stat, max_sc, max_audit)), 8)
+    out["max_reference_diff"] = round(float(max_ref), 8)
+    out["max_abs_diff"] = out["max_artifact_diff"]
     print("[r4-verify] ssp checks %d/%d (S=%d), max_diff=%.2e -> %s"
           % (sum(1 for c in checks if c["ok"]), len(checks), S,
              out["max_abs_diff"], "OK" if out["all_ok"] else "FAIL"))
@@ -1317,6 +1334,8 @@ def verify_round4(steps=None, out_path=None):
     present = [v for v in rep["steps"].values() if v.get("present")]
     rep["steps_present"] = [k for k, v in rep["steps"].items() if v.get("present")]
     rep["all_ok"] = bool(present) and all(v.get("all_ok") for v in present)
+    rep["max_abs_diff"] = round(max([float(v.get("max_abs_diff") or 0.0)
+                                     for v in present] or [0.0]), 8)
     rep["n_checks"] = int(sum(len(v.get("checks") or []) for v in present))
     rep["n_checks_ok"] = int(sum(1 for v in present
                                  for c in (v.get("checks") or []) if c.get("ok")))

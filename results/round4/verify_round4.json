@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-11T18:01:14+0800",
+  "created": "2026-12-11T18:25:32+0800",
   "mode": "round4",
   "tol": 0.0001,
   "steps": {
@@ -366,14 +366,88 @@
       "all_ok": true,
       "n_samples": 42,
       "max_abs_diff": 4.889e-05
+    },
+    "ssp": {
+      "step": "ssp",
+      "present": true,
+      "checks": [
+        {
+          "name": "coverage_and_S",
+          "ok": true,
+          "detail": {
+            "n_samples": 42,
+            "strategies": [
+              "A",
+              "B-AC",
+              "B-SSP",
+              "C-Rolling"
+            ],
+            "n_rows": 168,
+            "S": 10,
+            "budget": null
+          }
+        },
+        {
+          "name": "summary_rebuild",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "tol": 0.0001
+          }
+        },
+        {
+          "name": "gaussian_reference_consistent",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.5242,
+            "detail": {
+              "B-AC": {
+                "mean_gap_mwh": 0.020362,
+                "max_abs_diff_mwh": 0.4125
+              },
+              "C-Rolling": {
+                "mean_gap_mwh": 0.014707,
+                "max_abs_diff_mwh": 0.5242
+              },
+              "note": "同口径（默认求解器+min_migration）封版参照；逐样本差异来自退化 LP 并列解对数值/线程路径的敏感性，均值差异 <=0.5 MWh 视为一致，本批内部配对为主判据"
+            }
+          }
+        },
+        {
+          "name": "ssp_scenarios_reproducible",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "n_index": 42,
+            "ssp_S": 10
+          }
+        },
+        {
+          "name": "independent_audit_rerun",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 4.879e-05,
+            "tol": 0.0001,
+            "sample": "ho_00/seed42",
+            "ssp_status": "OPTIMAL"
+          }
+        }
+      ],
+      "all_ok": true,
+      "S": 10,
+      "max_artifact_diff": 4.879e-05,
+      "max_reference_diff": 0.5242,
+      "max_abs_diff": 4.879e-05
     }
   },
   "steps_present": [
     "n1",
     "pue",
-    "ramp"
+    "ramp",
+    "ssp"
   ],
   "all_ok": true,
-  "n_checks": 23,
-  "n_checks_ok": 23
+  "max_abs_diff": 4.9e-05,
+  "n_checks": 28,
+  "n_checks_ok": 28
 }

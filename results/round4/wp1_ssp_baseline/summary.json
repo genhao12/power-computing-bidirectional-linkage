@@ -1,0 +1,203 @@
+{
+  "created": "2026-12-11T18:24:45+0800",
+  "scope": "WP1 10% NRMSE 子集 14 窗口 × 3 种子 = 42 样本",
+  "solver": "default(no lock)+min_migration",
+  "purpose": "新增两阶段随机规划开环基线 B-SSP：第一阶段优化全场景共享的冻结算力调度（qaware 限额 + min_migration），第二阶段优化各场景机组出力与弃电；随后冻结任务、在真实风光实现与真实限额下执行 AC 校核。",
+  "model": {
+    "S": 10,
+    "scenario_seeds": [
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010
+    ],
+    "scenario_generator": "以日前预测为中心、10% NRMSE AR(1)（rho=0.7）独立扰动，固定种子 9000+s、独立于真实实现",
+    "first_stage": "共享 x（站容/迁移/锁定份额/任务守恒约束 + 成本/排放上限）",
+    "second_stage": "逐场景 pg / 风光消纳 / 弃电（qaware 支路限额）",
+    "objective": "词典序期望弃电 -> 期望排放 -> 期望成本；并列 min_migration",
+    "execution": "冻结 x -> 真实限额 AC 闭环（与 B-AC 相同执行口径）"
+  },
+  "n_samples": 42,
+  "n_rows": 168,
+  "ssp_solve_s_mean": 1.734,
+  "ssp_solve_s_median": 1.695,
+  "ssp_solve_s_max": 2.855,
+  "sample_wall_s_mean": 29.835,
+  "stats": {
+    "A": {
+      "n": 42,
+      "mean": 44.1031,
+      "ci_lo": 18.1702,
+      "ci_hi": 74.7261,
+      "median": 0.0,
+      "iqr": 18.6945,
+      "p95": 326.0517,
+      "zero_share": 0.6429,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 1.021
+    },
+    "B-AC": {
+      "n": 42,
+      "mean": 15.9872,
+      "ci_lo": 6.8063,
+      "ci_hi": 26.7912,
+      "median": 0.0001,
+      "iqr": 13.1702,
+      "p95": 104.9092,
+      "zero_share": 0.6905,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 1.997
+    },
+    "C-Rolling": {
+      "n": 42,
+      "mean": 12.0508,
+      "ci_lo": 4.0199,
+      "ci_hi": 21.9799,
+      "median": 0.0,
+      "iqr": 0.0008,
+      "p95": 99.647,
+      "zero_share": 0.7143,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 22.627
+    },
+    "B-SSP": {
+      "n": 42,
+      "mean": 11.9691,
+      "ci_lo": 4.6098,
+      "ci_hi": 20.674,
+      "median": 0.0001,
+      "iqr": 2.9722,
+      "p95": 91.0182,
+      "zero_share": 0.7143,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 1.734
+    }
+  },
+  "paired": {
+    "B-SSP_minus_B-AC": {
+      "n": 42,
+      "n_nonzero": 25,
+      "mean": -4.0181,
+      "median": 0.0,
+      "ci_lo": -6.4186,
+      "ci_hi": -1.8823,
+      "iqr": 5.1933,
+      "share_a_worse": 0.1905,
+      "p_two": 0.004985195813413967
+    },
+    "B-SSP_minus_C-Rolling": {
+      "n": 42,
+      "n_nonzero": 24,
+      "mean": -0.0817,
+      "median": 0.0,
+      "ci_lo": -1.7697,
+      "ci_hi": 1.6768,
+      "iqr": 0.0001,
+      "share_a_worse": 0.4286,
+      "p_two": 0.24608640936844672
+    },
+    "B-AC_minus_C-Rolling": {
+      "n": 42,
+      "n_nonzero": 23,
+      "mean": 3.9364,
+      "median": 0.0001,
+      "ci_lo": 1.6635,
+      "ci_hi": 6.6568,
+      "iqr": 1.3224,
+      "share_a_worse": 0.5476,
+      "p_two": 2.2563353012625202e-05
+    },
+    "C-Rolling_minus_A": {
+      "n": 42,
+      "n_nonzero": 18,
+      "mean": -32.0523,
+      "median": 0.0,
+      "ci_lo": -53.0249,
+      "ci_hi": -14.0504,
+      "iqr": 17.7729,
+      "share_a_worse": 0.0,
+      "p_two": 0.00019370211549818304
+    },
+    "B-AC_minus_A": {
+      "n": 42,
+      "n_nonzero": 23,
+      "mean": -28.1159,
+      "median": 0.0,
+      "ci_lo": -47.9722,
+      "ci_hi": -11.3755,
+      "iqr": 4.4227,
+      "share_a_worse": 0.1905,
+      "p_two": 0.0025145876157354804
+    }
+  },
+  "gaussian_reference": {
+    "source": "results/round3/robust_wp1_10pct_1.csv",
+    "error_model": "gaussian_ar1",
+    "n_pairs": 42,
+    "bac": {
+      "n": 42,
+      "mean": 15.9668,
+      "ci_lo": 6.7958,
+      "ci_hi": 26.7644,
+      "median": 0.0001,
+      "iqr": 13.1465,
+      "p95": 104.8839,
+      "zero_share": 0.6905,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": null
+    },
+    "c": {
+      "n": 42,
+      "mean": 12.0655,
+      "ci_lo": 4.0205,
+      "ci_hi": 21.9973,
+      "median": 0.0,
+      "iqr": 0.0008,
+      "p95": 99.6035,
+      "zero_share": 0.7143,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": null
+    },
+    "diff_bac_c": {
+      "n": 42,
+      "n_nonzero": 23,
+      "mean": 3.9013,
+      "median": 0.0001,
+      "ci_lo": 1.6358,
+      "ci_hi": 6.6124,
+      "iqr": 1.3049,
+      "share_a_worse": 0.5476,
+      "p_two": 2.2563353012625202e-05
+    }
+  },
+  "gaussian_reference_max_abs_diff_mwh": 0.5242,
+  "gaussian_reference_note": "跨批次 solver 路径依赖：同口径（默认求解器+min_migration）的 Round 3 参照为 results/round3/robust_wp1_10pct_1.csv；逐样本差异计入 max_abs_diff（退化 LP 并列解对线程/数值路径敏感），比较以本批 42 样本内部配对为主。",
+  "implementation": {
+    "code": "code/round4.py:run_ssp",
+    "model": "code/round4_models.py:TwoStagePlan"
+  }
+}

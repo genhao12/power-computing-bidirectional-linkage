@@ -1219,19 +1219,33 @@ def _run_ssp_impl(cfgp, args, S, wins, net, pilot_budget):
                     return dict(status="downgrade", downgrade_to=5,
                                 projected_s=round(projected, 1),
                                 pilot_avg_s=round(avg, 3))
-    # 保存场景（供复核）
-    if scen_save:
-        keys = sorted(scen_save.keys())
-        arr_w = [np.asarray(scen_save[k][0]["wind_avail"], float)
-                 for k in keys]
-        arr_p = [np.asarray(scen_save[k][0]["pv_avail"], float) for k in keys]
-        np.savez_compressed(fs_path, wind0=np.asarray(arr_w, float),
-                            pv0=np.asarray(arr_p, float),
-                            seeds=np.asarray([scen_save[k][0]["seed"] for k in keys]))
     df = _dedupe(pd.read_csv(pairs_path), ["window_id", "seed", "strategy"])
     df.to_csv(pairs_path, index=False, encoding="utf-8-sig")
     dg = _dedupe(pd.read_csv(diag_path), ["window_id", "seed"])
     dg.to_csv(diag_path, index=False, encoding="utf-8-sig")
+
+    # 保存场景（供复核）：对所有已登记样本重建场景 1，索引单独落盘
+    arr_w, arr_p, idx_rows = [], [], []
+    win_map = {w["window_id"]: w for w in wins}
+    for _, r in dg.iterrows():
+        w = win_map[r["window_id"]]
+        base, _caps_rt = _sample_context(cfgp, net, w)
+        fcast = rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                       base["wind_capacity"], base["pv_capacity"],
+                                       0.10, rho=0.7, seed=int(r["seed"]),
+                                       pv_night_floor=True)
+        scen_da = rolling.scenario_with_avail(base, fcast["wind_avail"],
+                                              fcast["pv_avail"],
+                                              name=base["name"] + "_da")
+        scens = _ssp_scenarios(cfgp, scen_da, S)
+        arr_w.append(np.asarray(scens[0]["wind_avail"], float))
+        arr_p.append(np.asarray(scens[0]["pv_avail"], float))
+        idx_rows.append(dict(sample_id=len(idx_rows), window_id=r["window_id"],
+                             seed=int(r["seed"]), ssp_S=int(S)))
+    np.savez_compressed(fs_path, wind0=np.asarray(arr_w, float),
+                        pv0=np.asarray(arr_p, float))
+    pd.DataFrame(idx_rows).to_csv(os.path.join(root, "ssp_scenario_index.csv"),
+                                  index=False, encoding="utf-8-sig")
 
     # ---------------- 统计
     strategies = ("A", "B-AC", "C-Rolling", "B-SSP")
@@ -1374,6 +1388,16 @@ def _md_table(headers, rows):
     return R._md_table(headers, rows)
 
 
+def _pval(p):
+    try:
+        v = float(p)
+    except (TypeError, ValueError):
+        return "—"
+    if v != v:
+        return "—"
+    return ("%.2e" % v) if v < 1e-3 else ("%.4f" % v)
+
+
 def _readme4_lines(round4):
     L = []
     L.append("**Round 4 严密性强化包（4 项独立增量实验，"
@@ -1433,7 +1457,7 @@ def _readme4_lines(round4):
                     _f((st.get("B-AC") or {}).get("mean")),
                     _f((st.get("C-Rolling") or {}).get("mean")),
                     _f(pj.get("mean")), _f(pj.get("ci_lo")), _f(pj.get("ci_hi")),
-                    _f(pj.get("p_two"), 4), _f(gf.get("mean")),
+                    _pval(pj.get("p_two")), _f(gf.get("mean")),
                     (st.get("B-AC") or {}).get("n_ac_fail"),
                     (st.get("C-Rolling") or {}).get("n_ac_fail")))
     ssp = round4.get("ssp") or {}
@@ -1723,7 +1747,7 @@ def run_report(cfg=None, args=None):
             d = pj.get(key) or {}
             rows.append([name, d.get("n"), _f(d.get("mean")), _f(d.get("median")),
                          "[%s, %s]" % (_f(d.get("ci_lo")), _f(d.get("ci_hi"))),
-                         _f(d.get("p_two"), 4),
+                         _pval(d.get("p_two")),
                          _f(100.0 * float(d.get("share_a_worse") or 0.0), 1) + "%"])
         L += [_md_table(["配对差", "n", "均值", "中位", "Bootstrap 95% CI",
                          "Wilcoxon p", "前者更差占比"], rows), ""]
@@ -1770,7 +1794,7 @@ def run_report(cfg=None, args=None):
             d = (ssp_sum.get("paired") or {}).get(key) or {}
             rows.append([name, d.get("n"), _f(d.get("mean")), _f(d.get("median")),
                          "[%s, %s]" % (_f(d.get("ci_lo")), _f(d.get("ci_hi"))),
-                         _f(d.get("p_two"), 4),
+                         _pval(d.get("p_two")),
                          _f(100.0 * float(d.get("share_a_worse") or 0.0), 1) + "%"])
         L += [_md_table(["配对差", "n", "均值", "中位", "Bootstrap 95% CI",
                          "Wilcoxon p", "前者更差占比"], rows), ""]
