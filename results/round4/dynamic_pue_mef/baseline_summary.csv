@@ -1,0 +1,9 @@
+﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,migration_cost_usd_per_gpuh,avg_solve_s,total_wall_s,limit_changes
+AC_PASS,null,38.6293,4.6506,3157.4701,302257.436,1.0,True,5,,0.0,0.0,0.998316,1.01891,1.05939,1.072,main,A,0.0,0.214,2.155,{}
+AC_PASS,null,55.8615,6.7251,3166.8948,302964.153,1.0,True,2,,0.0,0.0,1.00041,1.01953,1.06078,0.888,main,B-Linear,0.0,0.444,1.458,{}
+AC_PASS,ac_loop(default tiers),4.8557,0.5846,3135.8058,300851.673,1.0,True,2,,8977.489,0.0,1.000737,1.01964,1.06105,0.216,main,B-AC,0.0,0.108,1.76,{}
+AC_PASS,null,0.0001,0.0,3132.8744,300618.186,1.0,True,4,,5311.257,0.0,0.999842,1.01974,1.06113,3.695,main,C,0.0,0.924,4.999,{}
+SOLVE_SUBOPTIMAL,"{""BarHomogeneous"": 1}",,0.0,,,,False,1,,,,,,,0.984,stress,A,0.0,0.984,20.636,"{""14"": {""branch"": 14, ""scale"": 0.9, ""from_mva"": 22.9105, ""to_mva"": 20.6194}}"
+AC_FAIL_AFTER_ROLLBACK,null,123.0091,14.809,3235.3604,304519.604,1.0,False,14,,0.0,0.0,1.021807,1.01748,1.06095,1.875,stress,B-Linear,0.0,0.134,6.302,"{""14"": {""branch"": 14, ""scale"": 0.9, ""from_mva"": 22.9105, ""to_mva"": 20.6194}}"
+AC_PASS,ac_loop(default tiers),8.4463,1.0168,3137.9421,300997.789,1.0,True,2,,91590.023,0.0,1.000006,1.01963,1.06111,0.183,stress,B-AC,0.0,0.091,1.576,"{""14"": {""branch"": 14, ""scale"": 0.9, ""from_mva"": 22.9105, ""to_mva"": 20.6194}}"
+AC_PASS,null,0.0001,0.0,3132.8744,300630.561,1.0,True,4,,85675.969,0.0,1.0008,1.01983,1.06109,2.888,stress,C,0.0,0.722,4.202,"{""14"": {""branch"": 14, ""scale"": 0.9, ""from_mva"": 22.9105, ""to_mva"": 20.6194}}"

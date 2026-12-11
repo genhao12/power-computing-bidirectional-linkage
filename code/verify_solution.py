@@ -619,7 +619,10 @@ def _r4_artifact_check(result_json, timeseries_csv, tasks_csv, x_npz, scen, cfg)
         cap = np.asarray(scen["site_capacity_gpuh"], dtype=float)
         out["capacity_ok"] = bool(np.all(x.sum(axis=0) <= cap[:, None] + 1e-6))
         mig = float(scen["migration_capacity_gpuh"])
-        load_mig = float(np.max(x[:, :, :].sum() - x[np.arange(len(origin)), origin, :].sum(axis=0)))
+        load_mig = 0.0
+        for t in range(T):
+            load_mig = max(load_mig, float(x[:, :, t].sum()
+                                           - x[np.arange(len(origin)), origin, t].sum()))
         out["migration_ok"] = bool(load_mig <= mig + 1e-6)
         alpha = 1.0 - float(scen.get("migratable_share", 0.0))
         lock_err = max([0.0] + [alpha * demand[j] - x[j, origin[j], :].sum()
@@ -823,12 +826,166 @@ def _r4_verify_n1():
     return out
 
 
-# ------------------------------------------------------------ 其余步骤（后续实现）
+# ------------------------------------------------------------ 步骤 2：PUE/基础负荷/MEF
+def _r4_scen_variant(kind, name, pue_meta=None, ratio=None):
+    import round4 as R4
+    if kind == "pue":
+        pue = np.asarray((pue_meta or {})["pue_values"], dtype=float)
+        return R4.scenario_with_pue(R4.load_scen(R4.GRID3, name), pue)
+    if kind == "scan":
+        return R4.scenario_with_base_ratio(R4.load_scen(R4.GRID3, name), float(ratio))
+    return R4.load_scen(R4.GRID3, name)
+
+
 def _r4_verify_pue():
-    out = dict(step="pue", present=False, checks=[], all_ok=False)
+    import round4 as R4
     d = common.path(R4_ROOT, "dynamic_pue_mef")
-    if os.path.exists(os.path.join(d, "summary.csv")):
-        print("[r4-verify] pue 产物存在但复核函数尚未挂接")
+    out = dict(step="pue", present=False, checks=[], all_ok=False)
+    need = ("summary.json", "baseline_summary.csv", "pue_summary.csv",
+            "base_scan.csv", "mef_summary.csv", "pue_meta.json", "mef_meta.json")
+    if not all(os.path.exists(os.path.join(d, f)) for f in need):
+        print("[r4-verify] pue 产物缺失，跳过")
+        return out
+    out["present"] = True
+    checks = out["checks"]
+    cfg = R4.cfg_default()
+    head = common.load_json(os.path.join(d, "summary.json"))
+    pue_meta = common.load_json(os.path.join(d, "pue_meta.json"))
+    mef_meta = common.load_json(os.path.join(d, "mef_meta.json"))
+    base_df = pd.read_csv(os.path.join(d, "baseline_summary.csv"),
+                          encoding="utf-8-sig")
+    pue_df = pd.read_csv(os.path.join(d, "pue_summary.csv"), encoding="utf-8-sig")
+    scan_df = pd.read_csv(os.path.join(d, "base_scan.csv"), encoding="utf-8-sig")
+    mef_df = pd.read_csv(os.path.join(d, "mef_summary.csv"), encoding="utf-8-sig")
+
+    # (1) 动态 PUE 曲线：公式可复现、均值精确 1.25、区间 [1.15,1.38]
+    pue2, pue_meta2 = R4.pue_curve(24)
+    dv = np.max(np.abs(np.asarray(pue_meta["pue_values"], dtype=float) - pue2))
+    ok = bool(dv <= 1e-8 and abs(float(pue2.mean()) - 1.25) <= 1e-9
+              and pue2.min() >= 1.15 - 1e-12 and pue2.max() <= 1.38 + 1e-12)
+    _r4_chk(checks, "pue_curve_reproducible", ok,
+            max_abs_diff=round(float(dv), 10), pue_mean=round(float(pue2.mean()), 12),
+            pmin=round(float(pue2.min()), 9), pmax=round(float(pue2.max()), 9))
+    # (2) PUE 折算的 kappa_t 保持日均能量不变
+    scen = R4.load_scen(R4.GRID3, "main")
+    kappa = float(scen["kappa"])
+    kappa_t = np.asarray([kappa * float(v) / 1.25 for v in pue2])
+    _r4_chk(checks, "pue_energy_mean_preserved",
+            bool(abs(float(kappa_t.mean()) - kappa) <= 1e-12),
+            kappa_t_mean=round(float(kappa_t.mean()), 12), kappa=kappa)
+
+    # (3) 产物级复算（基线 / 动态 PUE / 基础负荷扫描 / MEF）
+    def _check_df(df, dirname, scenario_fn, tag_map=None):
+        n_expected = n_ok = n_missing_expected = 0
+        worst = 0.0
+        issues = []
+        for _, r in df.iterrows():
+            name, label = r["scenario"], r["strategy"]
+            slug = {"A": "a", "B-Linear": "blinear", "B-AC": "bac", "C": "c",
+                    "B-Carbon-MEF": "bcarbonmef",
+                    "B-Carbon-avg": "bcarbonavg"}.get(label, label.lower())
+            stem = os.path.join(d, dirname, "%s_%s" % (name, slug))
+            missing = not os.path.exists(stem + "_result.json")
+            if missing:
+                n_missing_expected += 1
+                status = str(r.get("status", ""))
+                if status.startswith(("SOLVE_", "RT_SOLVE_", "DA_SOLVE_",
+                                      "ROLLBACK_SOLVE_")):
+                    issues.append("%s/%s:missing(solve-fail %s)" % (name, label, status))
+                else:
+                    issues.append("%s/%s:missing-but-ac-pass" % (name, label))
+                continue
+            n_expected += 1
+            sc = scenario_fn(name)
+            rep = _r4_artifact_check(stem + "_result.json",
+                                     stem + "_timeseries.csv",
+                                     stem + "_tasks.csv", stem + "_x.npz", sc, cfg)
+            worst = max(worst, abs(rep.get("curtail_diff") or 0.0),
+                        rep.get("ac_max_loading_diff") or 0.0)
+            if rep.get("all_ok"):
+                n_ok += 1
+            else:
+                issues.append(rep["file"])
+        return dict(n_checked=n_expected, n_ok=n_ok,
+                    n_missing=int(n_missing_expected), worst_diff=round(worst, 8),
+                    issues=issues[:10],
+                    all_ok=bool(n_ok == n_expected and not any(
+                        "missing-but-ac-pass" in x for x in issues)))
+    chk = _check_df(base_df, "baseline", lambda n: _r4_scen_variant("baseline", n))
+    _r4_chk(checks, "baseline_artifacts", chk["all_ok"], **chk)
+    chk = _check_df(pue_df, "pue", lambda n: _r4_scen_variant("pue", n, pue_meta))
+    _r4_chk(checks, "pue_artifacts", chk["all_ok"], **chk)
+    chk = {}
+    for ratio, tag in ((0.15, "base_scan_15"), (0.25, "base_scan_25"),
+                       (0.35, "base_scan_35")):
+        sub = scan_df[scan_df["base_load_ratio"] == ratio]
+        c = _check_df(sub, tag, lambda n, rr=ratio: _r4_scen_variant("scan", n, ratio=rr))
+        chk[tag] = c["all_ok"]
+        _r4_chk(checks, "base_scan_%d_artifacts" % int(round(ratio * 100)),
+                c["all_ok"], **c)
+    chk = _check_df(mef_df, "mef", lambda n: _r4_scen_variant("baseline", n))
+    _r4_chk(checks, "mef_artifacts", chk["all_ok"], **chk)
+
+    # (4) 基线（默认求解器）与封版 WP2 存档逐值一致
+    arch = pd.read_csv(common.path("results", "round3", "realistic",
+                                   "summary.csv"), encoding="utf-8-sig")
+    arch = arch[arch["migration_cost_usd_per_gpuh"] == 0.0]
+    maxd = 0.0
+    for _, r in base_df.iterrows():
+        a = arch[(arch["scenario"] == r["scenario"])
+                 & (arch["strategy"] == r["strategy"])]
+        if not len(a):
+            continue
+        av = a["curtail_mwh"].iloc[0]
+        if pd.notna(av) and pd.notna(r["curtail_mwh"]):
+            maxd = max(maxd, abs(float(r["curtail_mwh"]) - float(av)))
+    _r4_chk(checks, "baseline_matches_frozen_wp2", bool(maxd <= R4_TOL),
+            max_abs_diff=round(float(maxd), 8), tol=R4_TOL)
+
+    # (5) 25% 扫描行 == 基线行（同一场景构造）
+    maxd25 = 0.0
+    for _, r in scan_df[scan_df["base_load_ratio"] == 0.25].iterrows():
+        b = base_df[(base_df["scenario"] == r["scenario"])
+                    & (base_df["strategy"] == r["strategy"])]
+        if len(b) and pd.notna(r["curtail_mwh"]) and pd.notna(b["curtail_mwh"].iloc[0]):
+            maxd25 = max(maxd25, abs(float(r["curtail_mwh"])
+                                     - float(b["curtail_mwh"].iloc[0])))
+    _r4_chk(checks, "base_scan_25_equals_baseline", bool(maxd25 <= R4_TOL),
+            max_abs_diff=round(float(maxd25), 8), tol=R4_TOL)
+
+    # (6) MEF 算法可复现：独立重算两个场景的逐时 MEF 并与登记值比较
+    max_mef_diff = 0.0
+    for name in ("main", "stress"):
+        sc = R4.load_scen(R4.GRID3, name)
+        sol = R4._a_plan_dispatch(sc, cfg)
+        from round4_models import mef_from_dispatch
+        res = mef_from_dispatch(sc, cfg, sol["wind_used"], sol["pv_used"],
+                                sol["pdc"])
+        ref = np.asarray(mef_meta[name]["mef_tco2_per_mwh"], dtype=float)
+        max_mef_diff = max(max_mef_diff, float(np.max(np.abs(res["mef"] - ref))))
+    _r4_chk(checks, "mef_reproducible", bool(max_mef_diff <= R4_TOL),
+            max_abs_diff=round(float(max_mef_diff), 8), tol=R4_TOL,
+            algorithm=("mef" in str(mef_meta.get("algorithm", "")).lower()))
+
+    # (7) 开环碳基线的边际信号强度记录一致
+    sig_ok = True
+    for _, r in mef_df.iterrows():
+        want = (mef_meta[r["scenario"]]["mef_mean"]
+                if r["strategy"] == "B-Carbon-MEF"
+                else mef_meta[r["scenario"]]["avg_ci_mean"])
+        if pd.notna(r.get("carbon_signal_mean")):
+            sig_ok = sig_ok and abs(float(r["carbon_signal_mean"])
+                                    - float(want)) <= 1e-4
+    _r4_chk(checks, "carbon_signal_means_consistent", bool(sig_ok))
+    out["all_ok"] = all(c["ok"] for c in checks)
+    out["n_artifacts"] = int(sum(int(c["detail"].get("n_checked", 0))
+                                 for c in checks if "n_checked" in c["detail"]))
+    out["max_abs_diff"] = round(float(max(maxd, maxd25, max_mef_diff,
+                                          max((c["detail"].get("worst_diff") or 0.0)
+                                              for c in checks))), 8)
+    print("[r4-verify] pue checks %d/%d, max_diff=%.2e -> %s"
+          % (sum(1 for c in checks if c["ok"]), len(checks),
+             out["max_abs_diff"], "OK" if out["all_ok"] else "FAIL"))
     return out
 
 

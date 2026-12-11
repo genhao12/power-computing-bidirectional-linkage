@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-11T17:19:02+0800",
+  "created": "2026-12-11T17:31:23+0800",
   "mode": "round4",
   "tol": 0.0001,
   "steps": {
@@ -126,12 +126,153 @@
       "n_artifacts": 16,
       "n_contingencies": 6840,
       "max_abs_diff": 4.9e-05
+    },
+    "pue": {
+      "step": "pue",
+      "present": true,
+      "checks": [
+        {
+          "name": "pue_curve_reproducible",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 5e-09,
+            "pue_mean": 1.25,
+            "pmin": 1.15,
+            "pmax": 1.38
+          }
+        },
+        {
+          "name": "pue_energy_mean_preserved",
+          "ok": true,
+          "detail": {
+            "kappa_t_mean": 0.00075,
+            "kappa": 0.00075
+          }
+        },
+        {
+          "name": "baseline_artifacts",
+          "ok": true,
+          "detail": {
+            "n_checked": 7,
+            "n_ok": 7,
+            "n_missing": 1,
+            "worst_diff": 3e-06,
+            "issues": [
+              "stress/A:missing(solve-fail SOLVE_SUBOPTIMAL)"
+            ],
+            "all_ok": true
+          }
+        },
+        {
+          "name": "pue_artifacts",
+          "ok": true,
+          "detail": {
+            "n_checked": 5,
+            "n_ok": 5,
+            "n_missing": 3,
+            "worst_diff": 8e-06,
+            "issues": [
+              "stress/A:missing(solve-fail SOLVE_SUBOPTIMAL)",
+              "stress/B-Linear:missing(solve-fail SOLVE_SUBOPTIMAL)",
+              "stress/B-AC:missing(solve-fail RT_SOLVE_INFEASIBLE)"
+            ],
+            "all_ok": true
+          }
+        },
+        {
+          "name": "base_scan_15_artifacts",
+          "ok": true,
+          "detail": {
+            "n_checked": 8,
+            "n_ok": 8,
+            "n_missing": 0,
+            "worst_diff": 6e-06,
+            "issues": [],
+            "all_ok": true
+          }
+        },
+        {
+          "name": "base_scan_25_artifacts",
+          "ok": true,
+          "detail": {
+            "n_checked": 7,
+            "n_ok": 7,
+            "n_missing": 1,
+            "worst_diff": 3e-06,
+            "issues": [
+              "stress/A:missing(solve-fail SOLVE_SUBOPTIMAL)"
+            ],
+            "all_ok": true
+          }
+        },
+        {
+          "name": "base_scan_35_artifacts",
+          "ok": true,
+          "detail": {
+            "n_checked": 6,
+            "n_ok": 6,
+            "n_missing": 2,
+            "worst_diff": 1e-05,
+            "issues": [
+              "stress/A:missing(solve-fail SOLVE_SUBOPTIMAL)",
+              "stress/B-Linear:missing(solve-fail SOLVE_SUBOPTIMAL)"
+            ],
+            "all_ok": true
+          }
+        },
+        {
+          "name": "mef_artifacts",
+          "ok": true,
+          "detail": {
+            "n_checked": 4,
+            "n_ok": 4,
+            "n_missing": 0,
+            "worst_diff": 4e-06,
+            "issues": [],
+            "all_ok": true
+          }
+        },
+        {
+          "name": "baseline_matches_frozen_wp2",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "tol": 0.0001
+          }
+        },
+        {
+          "name": "base_scan_25_equals_baseline",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "tol": 0.0001
+          }
+        },
+        {
+          "name": "mef_reproducible",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 5e-07,
+            "tol": 0.0001,
+            "algorithm": true
+          }
+        },
+        {
+          "name": "carbon_signal_means_consistent",
+          "ok": true,
+          "detail": {}
+        }
+      ],
+      "all_ok": true,
+      "n_artifacts": 37,
+      "max_abs_diff": 1e-05
     }
   },
   "steps_present": [
-    "n1"
+    "n1",
+    "pue"
   ],
   "all_ok": true,
-  "n_checks": 6,
-  "n_checks_ok": 6
+  "n_checks": 18,
+  "n_checks_ok": 18
 }

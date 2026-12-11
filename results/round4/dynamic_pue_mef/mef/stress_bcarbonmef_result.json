@@ -1,0 +1,44 @@
+{
+  "scenario": "stress",
+  "strategy": "B-Carbon-MEF",
+  "status": "RT_SOLVE_INFEASIBLE",
+  "curtail_mwh": 5.1e-05,
+  "avail_mwh": 830.63808,
+  "wind_used_mwh": 532.586932,
+  "pv_used_mwh": 298.051097,
+  "emissions_tco2": 3175.54039559829,
+  "cost_usd": 298949.46703082067,
+  "rounds": 2,
+  "ac_ok": false,
+  "ac": {
+    "ok": false,
+    "n_hours": 24,
+    "converged_hours": 24,
+    "n_branch_violations": 12,
+    "n_voltage_violations": 0,
+    "n_gen_violations": 0,
+    "max_loading": 1.2163803650945044,
+    "worst_hour": 16,
+    "min_load_bus_vm": 1.0179904634532342,
+    "max_load_bus_vm": 1.0612259277798366,
+    "avg_loss_mw": 3.385248491173833,
+    "hours_nonconverged": 0
+  },
+  "caps": {
+    "cost": null,
+    "emissions": null
+  },
+  "limit_changes": {
+    "14": {
+      "branch": 14,
+      "scale": 0.9,
+      "from_mva": 22.9105,
+      "to_mva": 20.6194
+    }
+  },
+  "dc_energy_by_site_mwh": [
+    386185.912318,
+    141114.758664,
+    135739.329019
+  ]
+}

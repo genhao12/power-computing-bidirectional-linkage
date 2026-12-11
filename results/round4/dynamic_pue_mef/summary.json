@@ -1,0 +1,545 @@
+{
+  "created": "2026-12-11T17:29:03+0800",
+  "solver": "default(no lock)+min_migration",
+  "baseline_default_vs_archived_max_abs_diff_mwh": 0.0,
+  "pue": {
+    "mean": 1.25,
+    "pmin": 1.15,
+    "pmax": 1.38,
+    "values": [
+      1.16514903,
+      1.15500508,
+      1.15072028,
+      1.15,
+      1.15072028,
+      1.15500508,
+      1.16514903,
+      1.18230358,
+      1.20640409,
+      1.23619643,
+      1.26940725,
+      1.3030463,
+      1.33380404,
+      1.35849258,
+      1.37447134,
+      1.38,
+      1.37447134,
+      1.35849258,
+      1.33380404,
+      1.3030463,
+      1.26940725,
+      1.23619643,
+      1.20640409,
+      1.18230358
+    ]
+  },
+  "base_scan_25_vs_baseline_max_abs_diff_mwh": 0.0,
+  "mef": {
+    "main": {
+      "mean": 0.790403,
+      "pmin": 0.572395,
+      "pmax": 0.923758
+    },
+    "stress": {
+      "mean": 0.798178,
+      "pmin": 0.622604,
+      "pmax": 0.923249
+    }
+  },
+  "baseline": [
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "curtail_mwh": 38.6293,
+      "curtail_rate_pct": 4.6506,
+      "emissions_tco2": 3157.4701,
+      "cost_usd": 302257.436,
+      "ac_ok": true,
+      "rounds": 5
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "curtail_mwh": 55.8615,
+      "curtail_rate_pct": 6.7251,
+      "emissions_tco2": 3166.8948,
+      "cost_usd": 302964.153,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "curtail_mwh": 4.8557,
+      "curtail_rate_pct": 0.5846,
+      "emissions_tco2": 3135.8058,
+      "cost_usd": 300851.673,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3132.8744,
+      "cost_usd": 300618.186,
+      "ac_ok": true,
+      "rounds": 4
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 1
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "curtail_mwh": 123.0091,
+      "curtail_rate_pct": 14.809,
+      "emissions_tco2": 3235.3604,
+      "cost_usd": 304519.604,
+      "ac_ok": false,
+      "rounds": 14
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "curtail_mwh": 8.4463,
+      "curtail_rate_pct": 1.0168,
+      "emissions_tco2": 3137.9421,
+      "cost_usd": 300997.789,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3132.8744,
+      "cost_usd": 300630.561,
+      "ac_ok": true,
+      "rounds": 4
+    }
+  ],
+  "pue_rows": [
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "curtail_mwh": 37.8299,
+      "curtail_rate_pct": 4.5543,
+      "emissions_tco2": 3157.6214,
+      "cost_usd": 302263.873,
+      "ac_ok": true,
+      "rounds": 5
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "curtail_mwh": 66.5494,
+      "curtail_rate_pct": 8.0118,
+      "emissions_tco2": 3169.0095,
+      "cost_usd": 302370.789,
+      "ac_ok": true,
+      "rounds": 3
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "curtail_mwh": 1.4389,
+      "curtail_rate_pct": 0.1732,
+      "emissions_tco2": 3126.3529,
+      "cost_usd": 300107.216,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "curtail_mwh": 0.0,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3124.031,
+      "cost_usd": 299988.178,
+      "ac_ok": true,
+      "rounds": 3
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 1
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 2
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 1
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "curtail_mwh": 0.0,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3124.9931,
+      "cost_usd": 300059.93,
+      "ac_ok": true,
+      "rounds": 3
+    }
+  ],
+  "base_scan_rows": [
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 48.8548,
+      "curtail_rate_pct": 5.8816,
+      "emissions_tco2": 3084.3293,
+      "cost_usd": 297296.439,
+      "ac_ok": true,
+      "rounds": 3
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 69.7306,
+      "curtail_rate_pct": 8.3948,
+      "emissions_tco2": 3096.8596,
+      "cost_usd": 298156.972,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 4.5207,
+      "curtail_rate_pct": 0.5442,
+      "emissions_tco2": 3057.7288,
+      "cost_usd": 295452.47,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3055.0165,
+      "cost_usd": 295230.122,
+      "ac_ok": true,
+      "rounds": 4
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 136.6639,
+      "curtail_rate_pct": 16.4529,
+      "emissions_tco2": 3150.0255,
+      "cost_usd": 300423.044,
+      "ac_ok": false,
+      "rounds": 14
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 124.8876,
+      "curtail_rate_pct": 15.0351,
+      "emissions_tco2": 3129.949,
+      "cost_usd": 300472.178,
+      "ac_ok": true,
+      "rounds": 4
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 6.7153,
+      "curtail_rate_pct": 0.8085,
+      "emissions_tco2": 3059.0456,
+      "cost_usd": 295554.728,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "base_load_ratio": 0.15,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3055.0165,
+      "cost_usd": 295247.713,
+      "ac_ok": true,
+      "rounds": 3
+    },
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 38.6293,
+      "curtail_rate_pct": 4.6506,
+      "emissions_tco2": 3157.4701,
+      "cost_usd": 302257.436,
+      "ac_ok": true,
+      "rounds": 5
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 55.8615,
+      "curtail_rate_pct": 6.7251,
+      "emissions_tco2": 3166.8948,
+      "cost_usd": 302964.153,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 4.8557,
+      "curtail_rate_pct": 0.5846,
+      "emissions_tco2": 3135.8058,
+      "cost_usd": 300851.673,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3132.8744,
+      "cost_usd": 300618.186,
+      "ac_ok": true,
+      "rounds": 4
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 1
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 123.0091,
+      "curtail_rate_pct": 14.809,
+      "emissions_tco2": 3235.3604,
+      "cost_usd": 304519.604,
+      "ac_ok": false,
+      "rounds": 14
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 8.4463,
+      "curtail_rate_pct": 1.0168,
+      "emissions_tco2": 3137.9421,
+      "cost_usd": 300997.789,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "base_load_ratio": 0.25,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3132.8744,
+      "cost_usd": 300630.561,
+      "ac_ok": true,
+      "rounds": 4
+    },
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": 28.5361,
+      "curtail_rate_pct": 3.4354,
+      "emissions_tco2": 3241.2877,
+      "cost_usd": 306714.314,
+      "ac_ok": true,
+      "rounds": 6
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": 43.5167,
+      "curtail_rate_pct": 5.239,
+      "emissions_tco2": 3239.4815,
+      "cost_usd": 307775.543,
+      "ac_ok": true,
+      "rounds": 3
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": 5.5484,
+      "curtail_rate_pct": 0.668,
+      "emissions_tco2": 3214.3361,
+      "cost_usd": 306268.603,
+      "ac_ok": true,
+      "rounds": 2
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": 0.0,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3210.7352,
+      "cost_usd": 306026.158,
+      "ac_ok": true,
+      "rounds": 3
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 1
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": null,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": null,
+      "cost_usd": null,
+      "ac_ok": false,
+      "rounds": 2
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": 16.586,
+      "curtail_rate_pct": 1.9968,
+      "emissions_tco2": 3225.3156,
+      "cost_usd": 306773.691,
+      "ac_ok": false,
+      "rounds": 14
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "base_load_ratio": 0.35,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "emissions_tco2": 3210.7352,
+      "cost_usd": 306044.549,
+      "ac_ok": true,
+      "rounds": 3
+    }
+  ],
+  "mef_rows": [
+    {
+      "scenario": "main",
+      "strategy": "B-Carbon-MEF",
+      "status": "RT_SOLVE_INFEASIBLE",
+      "da_curtail_mwh": 0.0,
+      "curtail_mwh": 0.0,
+      "emissions_tco2": 3187.1471,
+      "cost_usd": 298466.166,
+      "ac_ok": false,
+      "carbon_signal_mean": 0.790403
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Carbon-avg",
+      "status": "AC_PASS",
+      "da_curtail_mwh": 0.0,
+      "curtail_mwh": 0.0,
+      "emissions_tco2": 3132.8744,
+      "cost_usd": 300603.386,
+      "ac_ok": true,
+      "carbon_signal_mean": 0.504514
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Carbon-MEF",
+      "status": "RT_SOLVE_INFEASIBLE",
+      "da_curtail_mwh": 0.0,
+      "curtail_mwh": 0.0001,
+      "emissions_tco2": 3175.5404,
+      "cost_usd": 298949.467,
+      "ac_ok": false,
+      "carbon_signal_mean": 0.798178
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Carbon-avg",
+      "status": "AC_PASS",
+      "da_curtail_mwh": 0.0,
+      "curtail_mwh": 3.1413,
+      "emissions_tco2": 3134.7591,
+      "cost_usd": 300745.215,
+      "ac_ok": true,
+      "carbon_signal_mean": 0.504536
+    }
+  ],
+  "archived_bcarbon": [
+    {
+      "scenario": "main",
+      "strategy": "B-Carbon",
+      "curtail_mwh": 15.221,
+      "curtail_rate_pct": 1.8324,
+      "emissions_tco2": 3142.0069,
+      "cost_usd": 301225.69,
+      "ac_ok": true
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Carbon",
+      "curtail_mwh": 58.0986,
+      "curtail_rate_pct": 6.9945,
+      "emissions_tco2": 3167.7335,
+      "cost_usd": 303015.172,
+      "ac_ok": true
+    }
+  ]
+}

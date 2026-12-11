@@ -126,13 +126,41 @@ def _write_artifacts(outdir, scen, label, res, caps):
                            limit_changes=scen.get("limit_changes"))
 
 
-def run_four_on_scen(scen, cfg, outdir, scen_name, tags=None, label_prefix=""):
-    """在给定场景上跑 A / B-Linear / B-AC / C 四组（主口径），落审计产物与行记录。"""
+def _a_plan_dispatch(scen, cfg):
+    """A 组"首轮规划解"（固定任务、真实限额、词典序）——用于 MEF/平均碳强度。
+
+    不复用 AC 反馈闭环结果，因此压力工况 A 组闭环失败时仍可获得一致口径的
+    规划执行点（与 round3._carbon_intensity_from_a 内部做法一致）。
+    """
+    rate = np.tile(np.asarray(scen["rate"], dtype=float)[:, None],
+                   (1, int(scen["T"])))
+    jm = rolling.model_mod.JointModel(
+        scen, rate, task_mode="fixed", name="a_plan_%s" % scen.get("name", "s"),
+        time_limit=cfg["runtime"]["time_limit_s"],
+        threads=cfg["runtime"]["threads"], solver_params=None)
+    sol = jm.solve_lexicographic(
+        tol_curt=cfg["objective"]["tol_curtailment_mwh"],
+        tol_emis=cfg["objective"]["tol_emissions_tco2"],
+        caps=None, tie_break=TIE)
+    if sol.get("solve_status") not in ("OPTIMAL", "SUBOPTIMAL"):
+        raise RuntimeError("A 组规划解不可用（%s）" % sol.get("solve_status"))
+    return sol
+
+
+def run_four_on_scen(scen, cfg, outdir, scen_name, summary_path=None):
+    """在给定场景上跑 A / B-Linear / B-AC / C 四组（主口径），落审计产物与行记录。
+
+    A 组自由解失败时（如压力工况 SOLVE_SUBOPTIMAL）按 WP2 的既有口径
+    caps=None 继续，四组结果照常记录（失败案例在 status 中保留，不静默丢数）。
+    """
     margin = float(cfg["objective"]["cap_margin"])
     a_free = R._static_run(scen, "A", cfg, caps=None, tie_break=TIE)
     if a_free.get("curtail_mwh") is None:
-        raise RuntimeError("%s A 组无可执行解（%s）" % (scen_name, a_free.get("status")))
-    caps = _caps(a_free, margin)
+        caps = dict(cost=None, emissions=None)
+        print("[r4] %-12s A 组自由解失败（%s），按既有口径 caps=None 继续"
+              % (scen_name, a_free.get("status")))
+    else:
+        caps = _caps(a_free, margin)
     rows = []
     for label, strat, planner in COMBOS:
         t0 = time.time()
@@ -156,7 +184,8 @@ def run_four_on_scen(scen, cfg, outdir, scen_name, tags=None, label_prefix=""):
                  res.get("emissions_tco2") or -1, res.get("cost") or -1,
                  res.get("n_rounds") or 0, res.get("ac_ok"), wall))
     df = pd.DataFrame(rows)
-    df.to_csv(os.path.join(outdir, "summary.csv"), index=False, encoding="utf-8-sig")
+    if summary_path:
+        df.to_csv(summary_path, index=False, encoding="utf-8-sig")
     return df
 
 
@@ -555,7 +584,253 @@ def run_n1(cfg=None, args=None):
     return df_agg
 
 
-# ==================================================================== 入口
+# ==================================================================== 步骤 2：PUE/基础负荷/MEF
+def _caps_from_a0(scen, cfg, keep_sol=False):
+    a0 = R._static_run(scen, "A", cfg, caps=None, tie_break=TIE,
+                       keep_sol=keep_sol)
+    if a0.get("curtail_mwh") is None:
+        return a0, dict(cost=None, emissions=None)
+    return a0, _caps(a0, float(cfg["objective"]["cap_margin"]))
+
+
+def _run_carbon_baseline(scen, cfg, caps, ci_tiled, label, outdir, name,
+                         mean_signal):
+    """开环碳感知基线：qaware 规划（成本+碳价信号）-> 冻结任务 -> 真实限额 AC 执行。"""
+    t0 = time.time()
+    rate_q = rolling._rates(scen, "qaware")
+    jm = rolling.model_mod.JointModel(
+        scen, rate_q, task_mode="flex",
+        name="carbon_%s_%s" % (name, label),
+        time_limit=cfg["runtime"]["time_limit_s"],
+        threads=cfg["runtime"]["threads"], solver_params=None)
+    solp = jm.solve_cost(carbon_ci=ci_tiled,
+                         carbon_price=float(cfg["round3"]["carbon_price_usd_per_tco2"]))
+    if solp.get("solve_status") != "OPTIMAL":
+        row = _std_row(dict(status="PLAN_%s" % solp.get("solve_status"),
+                            ac_ok=False),
+                       scenario=name, strategy=label)
+        print("[r4-mef] %-6s %-14s 规划失败：%s" % (name, label, solp.get("solve_status")))
+        return row
+    x_fix = np.asarray(solp["x"], dtype=float)
+    res = rolling.ac_loop(scen, cfg, rolling._rates(scen, "naive"), "flex",
+                          x_fix=x_fix, caps=caps, tie_break=TIE)
+    res["da_curtail_mwh"] = float(solp["curtail_mwh"])
+    _write_artifacts(outdir, scen, label, res, caps)
+    wall = time.time() - t0
+    row = _std_row(res, scenario=name, strategy=label,
+                   da_curtail_mwh=round(float(solp["curtail_mwh"]), 4),
+                   plan_cost_usd=round(float(solp.get("cost", 0.0)), 3),
+                   carbon_signal_mean=round(float(mean_signal), 6),
+                   total_wall_s=round(wall, 3))
+    print("[r4-mef] %-6s %-14s DA=%8.3f RT=%8.3f ac=%s (%.1fs)"
+          % (name, label, solp["curtail_mwh"], res.get("curtail_mwh") or -1,
+             res.get("ac_ok"), wall))
+    return row
+
+
+def run_step2(cfg=None, args=None):
+    """步骤 2：动态时变 PUE、静态基础负荷 15/25/35% 扫描、B-Carbon-MEF 基线。"""
+    t_all = time.time()
+    cfg = cfg or cfg_default()
+    root = out_dir("dynamic_pue_mef")
+    arch_real = _archived_realistic()
+    arch_base = pd.read_csv(common.path("results", "round3", "baselines",
+                                        "summary.csv"), encoding="utf-8-sig")
+
+    # ---------------- (a) 默认求解器基线（对照基线 B0）
+    bdir = out_dir("dynamic_pue_mef", "baseline")
+    frames = []
+    for name in ("main", "stress"):
+        scen = load_scen(GRID3, name)
+        frames.append(run_four_on_scen(scen, cfg, bdir, name))
+    base = pd.concat(frames, ignore_index=True)
+    base.to_csv(os.path.join(root, "baseline_summary.csv"), index=False,
+                encoding="utf-8-sig")
+    base_lookup = {(r["scenario"], r["strategy"]): r for _, r in base.iterrows()}
+    # 与封版 WP2（锁定求解路径）对照（仅信息记录，不作通过判据）
+    arch_diff = []
+    for _, r in base.iterrows():
+        a = arch_real[(arch_real["scenario"] == r["scenario"])
+                      & (arch_real["strategy"] == r["strategy"])]
+        if len(a) and pd.notna(a["curtail_mwh"].iloc[0]) and pd.notna(r["curtail_mwh"]):
+            arch_diff.append(abs(float(r["curtail_mwh"]) - float(a["curtail_mwh"].iloc[0])))
+
+    # ---------------- (b) 动态时变 PUE（24h 均值=1.25）
+    pue, pue_meta = pue_curve(int(load_scen(GRID3, "main")["T"]))
+    pdir = out_dir("dynamic_pue_mef", "pue")
+    frames = []
+    for name in ("main", "stress"):
+        scen = _refresh_qaware(cfg, scenario_with_pue(load_scen(GRID3, name), pue))
+        frames.append(run_four_on_scen(scen, cfg, pdir, name))
+    pue_df = pd.concat(frames, ignore_index=True)
+    pue_df.to_csv(os.path.join(root, "pue_summary.csv"), index=False,
+                  encoding="utf-8-sig")
+    kappa = float(load_scen(GRID3, "main")["kappa"])
+    pue_meta.update(dict(
+        created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        kappa_base_mwh_per_gpuh=kappa,
+        kappa_t_mean_mwh_per_gpuh=round(kappa * float(np.mean(pue)) / 1.25, 12),
+        energy_mean_preserved=bool(abs(kappa * float(np.mean(pue)) / 1.25 - kappa) < 1e-12),
+        note=("站点 IT 功率 = kappa_t(t) * GPU·h/h，kappa_t(t)=kappa*PUE(t)/1.25；"
+              "24h 平均 PUE 精确=1.25，故日均 IT 用电与静态 PUE=1.25 时一致，"
+              "只改变日内分布；静态基础负荷保持 25% 口径不变。"),
+    ))
+    common.dump_json(pue_meta, os.path.join(root, "pue_meta.json"))
+
+    # ---------------- (c) 静态基础负荷占比扫描 15/25/35%
+    scan_frames = []
+    for ratio in (0.15, 0.25, 0.35):
+        tag = "base_scan_%02d" % int(round(100 * ratio))
+        rdir = out_dir("dynamic_pue_mef", tag)
+        frames = []
+        for name in ("main", "stress"):
+            scen = _refresh_qaware(
+                cfg, scenario_with_base_ratio(load_scen(GRID3, name), ratio))
+            df = run_four_on_scen(scen, cfg, rdir, name)
+            df["base_load_ratio"] = ratio
+            frames.append(df)
+        scan_frames += frames
+    scan = pd.concat(scan_frames, ignore_index=True)
+    scan.to_csv(os.path.join(root, "base_scan.csv"), index=False,
+                encoding="utf-8-sig")
+    # 25% 行必须与基线逐值一致（同一场景构造）
+    max_scan25_diff = 0.0
+    for _, r in scan[scan["base_load_ratio"] == 0.25].iterrows():
+        b = base_lookup.get((r["scenario"], r["strategy"]))
+        if b is not None and pd.notna(r["curtail_mwh"]) and pd.notna(b["curtail_mwh"]):
+            max_scan25_diff = max(max_scan25_diff,
+                                  abs(float(r["curtail_mwh"]) - float(b["curtail_mwh"])))
+
+    # ---------------- (d) 边际碳因子 MEF + 两种开环碳基线
+    mdir = out_dir("dynamic_pue_mef", "mef")
+    mef_meta, mef_rows = {}, []
+    for name in ("main", "stress"):
+        scen = load_scen(GRID3, name)
+        a0, caps = _caps_from_a0(scen, cfg)
+        sol = _a_plan_dispatch(scen, cfg)
+        mef_res = mef_from_dispatch(scen, cfg, sol["wind_used"], sol["pv_used"],
+                                    sol["pdc"])
+        mef = np.asarray(mef_res["mef"], dtype=float)
+        nbus = len(scen["bus_pd"])
+        ci_mef = np.tile(mef[None, :], (nbus, 1))
+        ci_avg, ci_avg_t = R._carbon_intensity_from_a(cfg, scen)
+        mef_meta[name] = dict(
+            mef_tco2_per_mwh=[round(float(v), 6) for v in mef],
+            mef_mean=round(float(mef.mean()), 6),
+            mef_min=round(float(mef.min()), 6),
+            mef_max=round(float(mef.max()), 6),
+            mef_site_tco2_per_mwh=[[round(float(v), 6) for v in row]
+                                   for row in mef_res["mef_site"]],
+            fallback_perturbations=int(mef_res["fallback"]),
+            delta_mw=float(mef_res["delta_mw"]),
+            avg_ci_tco2_per_mwh=[round(float(v), 6) for v in ci_avg_t],
+            avg_ci_mean=round(float(ci_avg_t.mean()), 6),
+            carbon_price_usd_per_tco2=float(cfg["round3"]
+                                            ["carbon_price_usd_per_tco2"]),
+        )
+        for label, ci_tiled, mval in (
+                ("B-Carbon-MEF", ci_mef, float(mef.mean())),
+                ("B-Carbon-avg", ci_avg, float(ci_avg_t.mean()))):
+            row = _run_carbon_baseline(scen, cfg, caps, ci_tiled, label, mdir,
+                                       name, mval)
+            row["scenario"] = name
+            row["strategy"] = label
+            mef_rows.append(row)
+    mef_df = pd.DataFrame(mef_rows)
+    mef_df.to_csv(os.path.join(root, "mef_summary.csv"), index=False,
+                  encoding="utf-8-sig")
+    mef_meta["algorithm"] = (
+        "MEF = 逐时网络约束经济调度（二次成本最小、DC-PTDF、真实支路限额、"
+        "风光按 A 组执行点消纳量固定）的站点负荷扰动法：对每个站点母线 +1 MW "
+        "负荷重解，Δ排放/Δ负荷 得站点边际碳因子，再按 A 组站点功率加权成逐时标量；"
+        "扰动不可行时回退为全网平均排放因子并计数。")
+    mef_meta["created"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    common.dump_json(mef_meta, os.path.join(root, "mef_meta.json"))
+
+    # 机制留档：两种碳信号下日前计划的逐时总算力功率形态（峰值集中度）
+    diag = {}
+    for name in ("main", "stress"):
+        scen = load_scen(GRID3, name)
+        nbus = len(scen["bus_pd"])
+        kappa = float(scen["kappa"])
+        rate_q = rolling._rates(scen, "qaware")
+        mef = np.asarray(mef_meta[name]["mef_tco2_per_mwh"], dtype=float)
+        avg = np.asarray(mef_meta[name]["avg_ci_tco2_per_mwh"], dtype=float)
+        rec = {}
+        for label, sig in (("B-Carbon-MEF", mef), ("B-Carbon-avg", avg)):
+            ci_t = np.tile(sig[None, :], (nbus, 1))
+            jm = rolling.model_mod.JointModel(
+                scen, rate_q, task_mode="flex",
+                name="diag_%s_%s" % (name, label),
+                time_limit=cfg["runtime"]["time_limit_s"],
+                threads=cfg["runtime"]["threads"], solver_params=None)
+            solp = jm.solve_cost(carbon_ci=ci_t,
+                                 carbon_price=float(cfg["round3"]
+                                                    ["carbon_price_usd_per_tco2"]))
+            if solp.get("solve_status") != "OPTIMAL":
+                rec[label] = dict(status=solp.get("solve_status"))
+                continue
+            x = np.asarray(solp["x"], dtype=float)
+            pdc_t = kappa * x.sum(axis=1).sum(axis=0)   # 逐时总算力电功率 MW
+            rec[label] = dict(
+                status="OPTIMAL",
+                pdc_total_hourly_mw=[round(float(v), 6) for v in pdc_t],
+                max_hourly_mw=round(float(pdc_t.max()), 6),
+                min_hourly_mw=round(float(pdc_t.min()), 6),
+                peak_over_mean=round(float(pdc_t.max() / max(pdc_t.mean(), 1e-9)), 6),
+            )
+        diag[name] = rec
+    common.dump_json(dict(created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                          note=("逐时总算力电功率（MW）= kappa * Σ_j x_{j,d,t}；"
+                                "用于说明 MEF 信号相对平均碳强度信号对负荷时移的"
+                                "集中度差异（机制留档，不参与指标判读）"),
+                          diagnostics=diag),
+                     os.path.join(root, "mef_plan_diagnostics.json"))
+
+    # ---------------- 汇总
+    def _rec(df, cols):
+        return json.loads(df[cols].to_json(orient="records", force_ascii=False))
+
+    head = dict(
+        created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        solver="default(no lock)+min_migration",
+        baseline_default_vs_archived_max_abs_diff_mwh=round(
+            float(max(arch_diff)) if arch_diff else 0.0, 6),
+        pue=dict(mean=round(float(np.mean(pue)), 9),
+                 pmin=round(float(np.min(pue)), 9),
+                 pmax=round(float(np.max(pue)), 9),
+                 values=[round(float(v), 8) for v in pue]),
+        base_scan_25_vs_baseline_max_abs_diff_mwh=round(float(max_scan25_diff), 8),
+        mef=dict(main=dict(mean=mef_meta["main"]["mef_mean"],
+                           pmin=mef_meta["main"]["mef_min"],
+                           pmax=mef_meta["main"]["mef_max"]),
+                 stress=dict(mean=mef_meta["stress"]["mef_mean"],
+                             pmin=mef_meta["stress"]["mef_min"],
+                             pmax=mef_meta["stress"]["mef_max"])),
+        baseline=_rec(base, ["scenario", "strategy", "curtail_mwh",
+                             "curtail_rate_pct", "emissions_tco2", "cost_usd",
+                             "ac_ok", "rounds"]),
+        pue_rows=_rec(pue_df, ["scenario", "strategy", "curtail_mwh",
+                               "curtail_rate_pct", "emissions_tco2", "cost_usd",
+                               "ac_ok", "rounds"]),
+        base_scan_rows=_rec(scan, ["scenario", "strategy", "base_load_ratio",
+                                   "curtail_mwh", "curtail_rate_pct",
+                                   "emissions_tco2", "cost_usd", "ac_ok", "rounds"]),
+        mef_rows=_rec(mef_df, ["scenario", "strategy", "status", "da_curtail_mwh",
+                               "curtail_mwh", "emissions_tco2", "cost_usd", "ac_ok",
+                               "carbon_signal_mean"]),
+        archived_bcarbon=_rec(
+            arch_base[arch_base["strategy"] == "B-Carbon"],
+            ["scenario", "strategy", "curtail_mwh", "curtail_rate_pct",
+             "emissions_tco2", "cost_usd", "ac_ok"]),
+    )
+    common.dump_json(head, os.path.join(root, "summary.json"))
+    print("[r4-pue] 完成（%.1f 分钟）-> %s" % ((time.time() - t_all) / 60.0,
+                                             common.relpath(root)))
+    return head
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--what", default="all",
