@@ -98,7 +98,7 @@ def verify_one(result_path, timeseries_path, tasks_path, scen, cfg, tol=1e-5):
 R3_FILES = (("forecast_error", "pairs.csv"), ("realistic", "summary.csv"),
             ("ees", "summary.csv"), ("sensitivity", "sensitivity_all.csv"),
             ("baselines", "summary.csv"), ("case118", "summary.csv"),
-            ("case118_highRE", "summary.csv"))
+            ("case118_highRE", "summary.csv"), ("case14_5idc", "summary.csv"))
 
 
 def _r3_structural(rep):
@@ -459,6 +459,101 @@ def verify_round3(out_path=None):
         print("[r3-derived] highRE scale=%.2f ratio=%.6f shared=%s %s"
               % (float(meta.get("scale", 0)), ratio, shared_ok,
                  "OK" if (hr_ok and ratio_ok and shared_ok) else "FAIL"))
+
+    # (e) IEEE 14 节点 5-IDC 空间站点扩展（独立登记）：
+    #     登记守恒（作业集/总容量/25% 基础负荷/站点划分可复现）+ 8 个执行解的产物级重算
+    #     + 共享收紧限额单调性 C<=A。全部容差 <= 1e-4。
+    d5 = common.path("results", "round3", "case14_5idc")
+    reg5_p = common.path("data", "processed", "scenario14_5idc.json")
+    if os.path.exists(reg5_p) and os.path.exists(os.path.join(d5, "summary.csv")):
+        import case14_5idc as C5
+        cfg5 = C5.load_cfg()
+        reg5 = common.load_json(reg5_p)
+        s5 = {n: common.load_json(common.path("data", "processed",
+                                              "scenario14_5idc_%s.json" % n))
+              for n in ("main", "stress")}
+        s3 = common.load_json(common.path("data", "processed", "scenario_r3_main.json"))
+        tasks0 = C5.load_tasks()
+        cap5 = float(sum(s5["main"]["site_capacity_gpuh"]))
+        cap3 = float(sum(s3["site_capacity_gpuh"]))
+        b5 = np.asarray(s5["main"]["dc_base_load"], dtype=float)
+        pk5 = np.asarray(s5["main"]["site_peak_fixed_gpuh"], dtype=float)
+        kappa5 = float(cfg5["data_center"]["kappa_mwh_per_gpuh"])
+        dem5 = float(sum(t["demand"] for t in s5["main"]["tasks"]))
+        sites_re = C5.assign_sites(tasks0, 5,
+                                   int(cfg5["five_idc"]["site_assignment_seed"]))
+        orig5 = np.array([int(t["origin"]) for t in s5["main"]["tasks"]], dtype=int)
+        inv = dict(
+            n_tasks_600=bool(len(s5["main"]["tasks"]) == 600),
+            demand_unchanged=bool(abs(dem5 - 663040.0) <= 1e-6),
+            sites_as_specified=bool(
+                [int(b) + 1 for b in s5["main"]["dc_buses"]] == [8, 3, 9, 4, 14]),
+            base_load_ratio_25pct=bool(np.allclose(b5, 0.25 * kappa5 * pk5, atol=1e-3)),
+            capacity_matches_3idc=bool(abs(cap5 - cap3) <= 1e-4 * cap3),
+            base_load_total_matches_3idc=bool(
+                abs(float(b5.sum()) - float(sum(s3["dc_base_load"]))) <= 1e-3),
+            assignment_reproducible=bool(np.array_equal(orig5, sites_re)),
+            scenario_sha_match=bool(all(
+                common.sha256_file(common.path("data", "processed",
+                                               "scenario14_5idc_%s.json" % n))
+                == reg5["scenarios"][n]["sha256"] for n in ("main", "stress"))),
+        )
+        inv_ok = all(bool(v) for v in inv.values())
+        n_sum = int(len(pd.read_csv(os.path.join(d5, "summary.csv"))))
+        runs5, runs_ok = [], True
+        for f in sorted(os.listdir(d5)):
+            if not f.endswith("_result.json"):
+                continue
+            stem = f[: -len("_result.json")]
+            scen_name = "stress" if stem.startswith("stress") else "main"
+            rep_one = verify_one(os.path.join(d5, f),
+                                 os.path.join(d5, stem + "_timeseries.csv"),
+                                 os.path.join(d5, stem + "_tasks.csv"),
+                                 s5[scen_name], cfg5)
+            c = rep_one["checks"]
+            stored = common.load_json(os.path.join(d5, f))
+            rec_cur = c.get("curtail_recomputed_mwh")
+            rep_cur = c.get("curtail_reported_mwh")
+            diff = None if rep_cur is None else round(float(rec_cur) - float(rep_cur), 8)
+            ok = bool(c.get("power_balance_ok") and c.get("task_ok")
+                      and c.get("site_capacity_ok") and c.get("migration_cap_ok")
+                      and c.get("lock_share_ok") and diff is not None
+                      and abs(diff) <= 1e-4)
+            ac_consistent = bool(c.get("ac_ok")) == bool(stored.get("ac_ok"))
+            runs_ok = runs_ok and ok
+            runs5.append(dict(file=common.relpath(os.path.join(d5, f)),
+                              status=rep_one["status"], reported=rep_cur,
+                              recomputed=rec_cur, diff=diff,
+                              ac_recomputed=bool(c.get("ac_ok")),
+                              ac_stored=bool(stored.get("ac_ok")),
+                              ac_consistent=ac_consistent, all_ok=ok))
+            print("[r3-derived] 5idc %-16s 存档=%s 重算=%s 差=%s AC一致=%s %s"
+                  % (stem, rep_cur, rec_cur, diff, ac_consistent,
+                     "OK" if ok else "FAIL"))
+        mono_ok, mono = True, {}
+        sh5_p = os.path.join(d5, "shared_limit.csv")
+        if os.path.exists(sh5_p):
+            sh5 = pd.read_csv(sh5_p)
+            for sc, g in sh5.groupby("scenario"):
+                a = g[g["strategy"] == "A"]["curtail_mwh"]
+                c = g[g["strategy"] == "C"]["curtail_mwh"]
+                ok = bool(len(a) and len(c) and float(c.iloc[0]) <= float(a.iloc[0]) + 1e-6)
+                mono[sc] = dict(a_mwh=None if not len(a) else float(a.iloc[0]),
+                                c_mwh=None if not len(c) else float(c.iloc[0]),
+                                monotonic=ok)
+                mono_ok = mono_ok and ok
+        else:
+            mono_ok = False
+        n_runs_ok = bool(len(runs5) == n_sum and n_sum > 0)
+        all5 = bool(inv_ok and runs_ok and n_runs_ok and mono_ok)
+        derived.append(dict(label="case14_5idc", site_count=5, seed=reg5["assignment"]["seed"],
+                            invariants=inv, invariants_ok=inv_ok,
+                            n_artifacts=len(runs5), n_summary_rows=n_sum,
+                            runs=runs5, shared=mono, shared_monotonic=mono_ok,
+                            all_ok=all5))
+        print("[r3-derived] 5idc invariants=%s artifacts=%d/%d monotonic=%s -> %s"
+              % ("OK" if inv_ok else "FAIL", len(runs5), n_sum, mono_ok,
+                 "OK" if all5 else "FAIL"))
 
     rep["derived"] = derived
     rep["derived_all_ok"] = bool(all(d.get("all_ok") for d in derived)) if derived else True

@@ -255,3 +255,23 @@ C & 1186.10 & 9.520 & 2 & yes \\
 \bottomrule
 \end{tabular}
 \end{table}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Registered 5-IDC spatial-site-expansion variant of the IEEE 14-bus case. The job set (600 jobs, 663{,}040 GPU$\cdot$h) is identical to the 3-IDC realistic setting; only the site assignment is redistributed to $[8,3,9,4,14]$ with a fixed calibrated seed (168359), preserving total capacity (90115.3 GPU$\cdot$h) and the 25\% static base-load total. The 3-IDC column repeats the realistic setting of Table~\ref{tab:main}; the common-limit column is the shared tightened-rating cross-check. $C\leq A$ holds in both conditions, but at the weak terminal bus the bidirectional strategy retains a non-zero stressed-condition residual.}
+\label{tab:case14_5idc}
+\begin{tabular}{llrrrrrr}
+\toprule
+Condition & Strategy & 3-IDC (MWh) & 5-IDC (MWh) & $\Delta$ (MWh) & 5-IDC common-limit (MWh) & Rounds & AC \\
+\midrule
+main & A (fixed tasks) & 38.629 & 55.487 & 16.858 & 56.6919 & 3 & yes \\
+main & B-Linear & 55.861 & 45.981 & -9.880 & 52.4345 & 2 & yes \\
+main & B-AC aware & 4.856 & 1.071 & -3.785 & 8.6344 & 2 & yes \\
+main & C (bidirectional) & 0.000 & 0.000 & -0.000 & 0.0001 & 4 & yes \\
+stress & A (fixed tasks) & -- & 105.051 & -- & 110.8862 & 4 & yes \\
+stress & B-Linear & 123.009 & 105.322 & -17.687 & 118.1007 & 3 & yes \\
+stress & B-AC aware & 8.446 & 10.440 & 1.994 & 27.7704 & 2 & yes \\
+stress & C (bidirectional) & 0.000 & 5.593 & 5.593 & 14.7357 & 4 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

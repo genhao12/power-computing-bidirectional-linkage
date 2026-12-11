@@ -1,0 +1,114 @@
+{
+  "created": "2026-12-11T16:54:07+0800",
+  "reference": "results/round2/canonical/groups.csv",
+  "tol": 0.0001,
+  "n_groups": 6,
+  "n_match": 6,
+  "all_match": true,
+  "elapsed_s": 22.842,
+  "rows": [
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "status": "AC_PASS",
+      "curtail_mwh": 79.6445,
+      "curtail_ref": 79.6445,
+      "emissions_tco2": 2986.0119,
+      "emissions_ref": 2986.0119,
+      "cost_usd": 290484.561,
+      "cost_ref": 290484.561,
+      "match": true,
+      "diff": {
+        "curtail_mwh": -6e-06,
+        "emissions_tco2": -6e-06,
+        "cost": -4e-06
+      }
+    },
+    {
+      "scenario": "main",
+      "strategy": "B",
+      "status": "AC_PASS",
+      "curtail_mwh": 92.6557,
+      "curtail_ref": 92.6557,
+      "emissions_tco2": 2993.8186,
+      "emissions_ref": 2993.8186,
+      "cost_usd": 291048.003,
+      "cost_ref": 291048.003,
+      "match": true,
+      "diff": {
+        "curtail_mwh": 2.2e-05,
+        "emissions_tco2": 4.6e-05,
+        "cost": -0.000193
+      }
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "status": "AC_PASS",
+      "curtail_mwh": 0.0001,
+      "curtail_ref": 0.0001,
+      "emissions_tco2": 2938.2253,
+      "emissions_ref": 2938.2253,
+      "cost_usd": 287173.997,
+      "cost_ref": 287173.997,
+      "match": true,
+      "diff": {
+        "curtail_mwh": 0.0,
+        "emissions_tco2": -4.9e-05,
+        "cost": 0.000208
+      }
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "status": "AC_PASS",
+      "curtail_mwh": 152.0913,
+      "curtail_ref": 152.0913,
+      "emissions_tco2": 3029.48,
+      "emissions_ref": 3029.48,
+      "cost_usd": 293502.233,
+      "cost_ref": 293502.233,
+      "match": true,
+      "diff": {
+        "curtail_mwh": 2.9e-05,
+        "emissions_tco2": -3e-06,
+        "cost": 0.000356
+      }
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B",
+      "status": "AC_PASS",
+      "curtail_mwh": 146.6885,
+      "curtail_ref": 146.6885,
+      "emissions_tco2": 3026.2383,
+      "emissions_ref": 3026.2383,
+      "cost_usd": 293303.293,
+      "cost_ref": 293303.293,
+      "match": true,
+      "diff": {
+        "curtail_mwh": 2.2e-05,
+        "emissions_tco2": 2.9e-05,
+        "cost": 0.000319
+      }
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "status": "AC_PASS",
+      "curtail_mwh": 0.0001,
+      "curtail_ref": 0.0001,
+      "emissions_tco2": 2938.2252,
+      "emissions_ref": 2938.2252,
+      "cost_usd": 287173.584,
+      "cost_ref": 287173.584,
+      "match": true,
+      "diff": {
+        "curtail_mwh": 0.0,
+        "emissions_tco2": 4.7e-05,
+        "cost": -0.000375
+      }
+    }
+  ],
+  "note": "Round 3 对 model.py/experiment.py 的扩展均为可选参数（默认关闭），本检查证明默认参数下 Round 2 六组数值逐值不变。"
+}

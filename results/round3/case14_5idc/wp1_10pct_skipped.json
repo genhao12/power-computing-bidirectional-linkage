@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-11T16:57:43+0800",
+  "status": "skipped_optional_budget",
+  "criterion": "任务书可选项条件：预计耗时 <= 20 分钟",
+  "method": "默认求解器 + min_migration；A / B-AC / C-Rolling；14 窗口 x 3 种子 = 42 样本",
+  "pilot": {
+    "window_id": "ho_00",
+    "completed_samples": 2,
+    "elapsed_s": 84,
+    "mean_sample_s": 42,
+    "projected_total_s": 1764,
+    "projected_total_min": 29.4,
+    "note": "第 3 个样本（ho_00 / seed=44）在退化 LP 上长时间未收敛（>20 分钟），试算阶段即停止；未保留半成品结果，避免报告误读。"
+  },
+  "reason": "试算外推 42 样本约需 29.4 分钟（>20 分钟预算），且默认求解器在 5 站点滚动闭环上出现退化 LP 长尾；按任务书可选项条款跳过，不影响必跑项与 3-IDC 的 WP1 主表。"
+}

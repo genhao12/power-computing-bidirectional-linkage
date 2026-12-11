@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-11T12:05:04+0800",
+  "created": "2026-12-11T16:59:47+0800",
   "config": "config/case14_round3.yaml",
   "solver": {
     "locked_params": {
@@ -20670,6 +20670,94 @@
       "ac_max_loading": 0.990277,
       "basis": "shared_limits",
       "grid": "ieee118_highRE"
+    },
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "rounds": 3,
+      "curtail_mwh": 56.6919,
+      "curtail_rate_pct": 6.8251,
+      "ac_ok": true,
+      "ac_max_loading": 0.997108,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "rounds": 3,
+      "curtail_mwh": 52.4345,
+      "curtail_rate_pct": 6.3126,
+      "ac_ok": true,
+      "ac_max_loading": 0.989697,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "rounds": 3,
+      "curtail_mwh": 8.6344,
+      "curtail_rate_pct": 1.0395,
+      "ac_ok": true,
+      "ac_max_loading": 0.988762,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "rounds": 3,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "ac_ok": true,
+      "ac_max_loading": 1.002657,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "rounds": 3,
+      "curtail_mwh": 110.8862,
+      "curtail_rate_pct": 13.3495,
+      "ac_ok": true,
+      "ac_max_loading": 1.002529,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "rounds": 3,
+      "curtail_mwh": 118.1007,
+      "curtail_rate_pct": 14.2181,
+      "ac_ok": true,
+      "ac_max_loading": 1.002933,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "rounds": 3,
+      "curtail_mwh": 27.7704,
+      "curtail_rate_pct": 3.3433,
+      "ac_ok": true,
+      "ac_max_loading": 0.993148,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "rounds": 3,
+      "curtail_mwh": 14.7357,
+      "curtail_rate_pct": 1.774,
+      "ac_ok": true,
+      "ac_max_loading": 0.990814,
+      "basis": "shared_limits",
+      "grid": "ieee14_5idc"
     }
   ],
   "robust_wp2_summary": [
@@ -21105,6 +21193,1425 @@
         "basis": "shared_limits"
       }
     ]
+  },
+  "case14_5idc": {
+    "registration": {
+      "created": "2026-12-11T16:57:28+0800",
+      "version": "round3-ieee14-5idc-v1",
+      "kind": "registered_spatial_site_expansion_variant",
+      "title": "IEEE 14 节点 5-IDC 空间站点扩展（3-IDC 稳健性对照，独立登记）",
+      "config": "config/case14_5idc.yaml",
+      "config_sha256": "a0f9754a23c3b6502d57fad9eff51f3b65a5c89782ee67bf13d03380e2125ecc",
+      "reference": {
+        "frozen_commit": "1721a18",
+        "parent_config": "config/case14_round3.yaml",
+        "parent_scenario": "data/processed/scenario_r3_main.json",
+        "solver_semantics": "Gurobi 默认求解器 + min_migration；B-AC = qaware 规划 + 冻结任务 + 真实限额执行",
+        "task_source": "data/processed/tasks.csv",
+        "task_source_sha256": "0a4ec607e3befea16e20d8d0786cecc6f7fb628f1b8b0b84ed279dc3f3811a1d"
+      },
+      "sites": [
+        8,
+        3,
+        9,
+        4,
+        14
+      ],
+      "dc_buses": [
+        7,
+        2,
+        8,
+        3,
+        13
+      ],
+      "added_sites": [
+        4,
+        14
+      ],
+      "excluded_sites": [
+        7
+      ],
+      "task_set": {
+        "n_tasks": 600,
+        "total_demand_gpuh": 663040.0,
+        "total_demand_mwh": 497.28,
+        "wait_margin_h": 8,
+        "kappa_mwh_per_gpuh": 0.00075,
+        "pue": 1.25,
+        "migratable_share": 0.7,
+        "migration_capacity_share": 0.2,
+        "migration_cost_usd_per_gpuh": 0.0,
+        "demand_unchanged": true
+      },
+      "assignment": {
+        "seed": 168359,
+        "rule": "RandomState(seed).choice(n_site, size=600) 均匀随机重分配；不改变作业的任何数值属性",
+        "mechanism": "种子由 0..199999 扫描标定：先在 Bus 14 站点峰值 <= 11000 GPU·h/h 的承载可行种子中筛选，再取 Σ站点固定方案峰值最接近 3-IDC 72092.697689 GPU·h/h 者",
+        "counts_by_site": [
+          136,
+          118,
+          117,
+          119,
+          110
+        ],
+        "demand_gpuh_by_site": [
+          196934.354312,
+          153120.583254,
+          141000.878806,
+          88109.948197,
+          83874.235431
+        ],
+        "demand_share_pct": [
+          29.7017,
+          23.0937,
+          21.2658,
+          13.2888,
+          12.65
+        ],
+        "sum_peak_gpuh": 72092.273894,
+        "target_sum_peak_gpuh": 72092.697689,
+        "abs_diff_gpuh": -0.423795,
+        "rel_diff": -5.878e-06,
+        "bus14_peak_gpuh": 7080.355721,
+        "bus14_peak_cap_gpuh": 11000.0,
+        "calibration_scan": {
+          "bounds": [
+            0,
+            199999
+          ],
+          "n_eligible": 23971,
+          "filter": "site4_peak_gpuh<=11000",
+          "top_candidates": [
+            {
+              "seed": 168359,
+              "sum_peak_gpuh": 72092.273894,
+              "site4_peak_gpuh": 7080.355721
+            },
+            {
+              "seed": 112430,
+              "sum_peak_gpuh": 72092.034287,
+              "site4_peak_gpuh": 9716.989976
+            },
+            {
+              "seed": 191383,
+              "sum_peak_gpuh": 72093.666632,
+              "site4_peak_gpuh": 9943.025126
+            },
+            {
+              "seed": 17150,
+              "sum_peak_gpuh": 72091.709463,
+              "site4_peak_gpuh": 10040.917284
+            },
+            {
+              "seed": 154689,
+              "sum_peak_gpuh": 72094.078427,
+              "site4_peak_gpuh": 9722.344381
+            }
+          ]
+        }
+      },
+      "per_site": [
+        {
+          "site": 0,
+          "bus": 8,
+          "dc_bus_index": 7,
+          "n_tasks": 136,
+          "demand_gpuh": 196934.354312,
+          "peak_gpuh": 18676.579159,
+          "capacity_gpuh": 23345.723948,
+          "base_load_mw": 3.5019,
+          "base_load_ratio_actual": 1.000011825
+        },
+        {
+          "site": 1,
+          "bus": 3,
+          "dc_bus_index": 2,
+          "n_tasks": 118,
+          "demand_gpuh": 153120.583254,
+          "peak_gpuh": 16391.446652,
+          "capacity_gpuh": 20489.308315,
+          "base_load_mw": 3.0734,
+          "base_load_ratio_actual": 1.000001221
+        },
+        {
+          "site": 2,
+          "bus": 9,
+          "dc_bus_index": 8,
+          "n_tasks": 117,
+          "demand_gpuh": 141000.878806,
+          "peak_gpuh": 16198.862574,
+          "capacity_gpuh": 20248.578218,
+          "base_load_mw": 3.0373,
+          "base_load_ratio_actual": 1.000004368
+        },
+        {
+          "site": 3,
+          "bus": 4,
+          "dc_bus_index": 3,
+          "n_tasks": 119,
+          "demand_gpuh": 88109.948197,
+          "peak_gpuh": 13745.029788,
+          "capacity_gpuh": 17181.287235,
+          "base_load_mw": 2.5772,
+          "base_load_ratio_actual": 1.000002683
+        },
+        {
+          "site": 4,
+          "bus": 14,
+          "dc_bus_index": 13,
+          "n_tasks": 110,
+          "demand_gpuh": 83874.235431,
+          "peak_gpuh": 7080.355721,
+          "capacity_gpuh": 8850.444651,
+          "base_load_mw": 1.3276,
+          "base_load_ratio_actual": 1.000025085
+        }
+      ],
+      "totals": {
+        "n_tasks": 600,
+        "total_demand_gpuh": 663040.0,
+        "peak_sum_gpuh": 72092.273894,
+        "capacity_sum_gpuh": 90115.342368,
+        "base_load_sum_mw": 13.5174,
+        "migration_capacity_gpuh": 18023.068474
+      },
+      "compare_3idc": {
+        "scenario": "data/processed/scenario_r3_main.json",
+        "sites": [
+          8,
+          3,
+          9
+        ],
+        "n_tasks": 600,
+        "total_demand_gpuh": 663040.0,
+        "peak_sum_gpuh": 72092.697689,
+        "capacity_sum_gpuh": 90115.872111,
+        "base_load_sum_mw": 13.5173,
+        "migration_capacity_gpuh": 18023.174422
+      },
+      "physics": {
+        "branch_rating": {
+          "margin": 1.3,
+          "floor_mva": 15.0
+        },
+        "stress": {
+          "branch": 14,
+          "limit_scale": 0.9
+        },
+        "ac_check": {
+          "vmin": 0.9,
+          "vmax": 1.1,
+          "check_buses": [
+            4,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "dc_power_factor": 0.98,
+          "branch_ratio_tol": 0.005,
+          "voltage_tol_pu": 0.0
+        },
+        "solver": "gurobi-default",
+        "tie_break": "min_migration"
+      },
+      "scenarios": {
+        "main": {
+          "path": "data/processed/scenario14_5idc_main.json",
+          "sha256": "a4dc50dcff6a640b36b5c6c1e82dc7779c33c222c8431524798116f7c98ccac7",
+          "name": "main",
+          "n_tasks": 600,
+          "total_demand_gpuh": 663040.0,
+          "dc_buses": [
+            7,
+            2,
+            8,
+            3,
+            13
+          ],
+          "base_load_mw": [
+            3.5019,
+            3.0734,
+            3.0373,
+            2.5772,
+            1.3276
+          ],
+          "site_peak_fixed_gpuh": [
+            18676.579159,
+            16391.446652,
+            16198.862574,
+            13745.029788,
+            7080.355721
+          ],
+          "site_capacity_gpuh": [
+            23345.723948,
+            20489.308315,
+            20248.578218,
+            17181.287235,
+            8850.444651
+          ],
+          "migration_capacity_gpuh": 18023.068474,
+          "limit_changes": {},
+          "qaware_present": true
+        },
+        "stress": {
+          "path": "data/processed/scenario14_5idc_stress.json",
+          "sha256": "9ba284e39a9f33f3ead3aa202aec3319c845a31c75142d28803b0774e8dfc6fc",
+          "name": "stress",
+          "n_tasks": 600,
+          "total_demand_gpuh": 663040.0,
+          "dc_buses": [
+            7,
+            2,
+            8,
+            3,
+            13
+          ],
+          "base_load_mw": [
+            3.5019,
+            3.0734,
+            3.0373,
+            2.5772,
+            1.3276
+          ],
+          "site_peak_fixed_gpuh": [
+            18676.579159,
+            16391.446652,
+            16198.862574,
+            13745.029788,
+            7080.355721
+          ],
+          "site_capacity_gpuh": [
+            23345.723948,
+            20489.308315,
+            20248.578218,
+            17181.287235,
+            8850.444651
+          ],
+          "migration_capacity_gpuh": 18023.068474,
+          "limit_changes": {
+            "14": {
+              "branch": 14,
+              "scale": 0.9,
+              "from_mva": 22.9105,
+              "to_mva": 20.6194
+            }
+          },
+          "qaware_present": true
+        }
+      },
+      "checks": {
+        "n_tasks_unchanged": true,
+        "demand_unchanged": true,
+        "base_load_ratio_25pct": true,
+        "total_capacity_matches_3idc": true,
+        "total_capacity_rel_diff": -5.878e-06,
+        "bus14_hosting_cap_ok": true,
+        "sites_as_specified": true
+      },
+      "note": "独立登记变体：不动 config/case14_round3.yaml、results/round2/ 与 results/round3/ 的既有 3-IDC / 118 节点产物；5-IDC 全部新增产物写 results/round3/case14_5idc/。站点划分由固定种子确定，结果条件于该划分。"
+    },
+    "summary": [
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 55.4868,
+        "curtail_rate_pct": 6.68,
+        "emissions_tco2": 3166.1679,
+        "cost_usd": 302902.03,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 3,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.997504,
+        "ac_min_bus_vm": 1.01868,
+        "ac_max_bus_vm": 1.0591,
+        "solve_elapsed_s": 4.467,
+        "scenario": "main",
+        "strategy": "A",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 1.489,
+        "total_wall_s": 6.689,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 45.9814,
+        "curtail_rate_pct": 5.5357,
+        "emissions_tco2": 3160.8887,
+        "cost_usd": 302480.156,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 2,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.992076,
+        "ac_min_bus_vm": 1.01883,
+        "ac_max_bus_vm": 1.06073,
+        "solve_elapsed_s": 12.243,
+        "scenario": "main",
+        "strategy": "B-Linear",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 6.121,
+        "total_wall_s": 14.254,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": "ac_loop(default tiers)",
+        "curtail_mwh": 1.0711,
+        "curtail_rate_pct": 0.1289,
+        "emissions_tco2": 3133.5184,
+        "cost_usd": 300601.81,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 2,
+        "runtime_s": null,
+        "migrated_gpuh": 2434.114,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 1.00114,
+        "ac_min_bus_vm": 1.01948,
+        "ac_max_bus_vm": 1.0608,
+        "solve_elapsed_s": 0.37,
+        "scenario": "main",
+        "strategy": "B-AC",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 0.185,
+        "total_wall_s": 3.536,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 0.0,
+        "curtail_rate_pct": 0.0,
+        "emissions_tco2": 3132.8758,
+        "cost_usd": 300566.539,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 4,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 1.002802,
+        "ac_min_bus_vm": 1.01931,
+        "ac_max_bus_vm": 1.0608,
+        "solve_elapsed_s": 6.678,
+        "scenario": "main",
+        "strategy": "C",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 1.669,
+        "total_wall_s": 8.569,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 105.0508,
+        "curtail_rate_pct": 12.647,
+        "emissions_tco2": 3196.5782,
+        "cost_usd": 304937.321,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 4,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 1.002446,
+        "ac_min_bus_vm": 1.01835,
+        "ac_max_bus_vm": 1.05869,
+        "solve_elapsed_s": 0.943,
+        "scenario": "stress",
+        "strategy": "A",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 0.236,
+        "total_wall_s": 2.099,
+        "limit_changes": "{\"14\": {\"branch\": 14, \"scale\": 0.9, \"from_mva\": 22.9105, \"to_mva\": 20.6194}}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 105.3224,
+        "curtail_rate_pct": 12.6797,
+        "emissions_tco2": 3196.3716,
+        "cost_usd": 304970.22,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 3,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 1.003421,
+        "ac_min_bus_vm": 1.01882,
+        "ac_max_bus_vm": 1.06075,
+        "solve_elapsed_s": 1.848,
+        "scenario": "stress",
+        "strategy": "B-Linear",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 0.616,
+        "total_wall_s": 3.675,
+        "limit_changes": "{\"14\": {\"branch\": 14, \"scale\": 0.9, \"from_mva\": 22.9105, \"to_mva\": 20.6194}}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": "ac_loop(default tiers)",
+        "curtail_mwh": 10.4401,
+        "curtail_rate_pct": 1.2569,
+        "emissions_tco2": 3139.1398,
+        "cost_usd": 301018.506,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 2,
+        "runtime_s": null,
+        "migrated_gpuh": 80813.792,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.999873,
+        "ac_min_bus_vm": 1.01976,
+        "ac_max_bus_vm": 1.06103,
+        "solve_elapsed_s": 0.313,
+        "scenario": "stress",
+        "strategy": "B-AC",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 0.157,
+        "total_wall_s": 3.348,
+        "limit_changes": "{\"14\": {\"branch\": 14, \"scale\": 0.9, \"from_mva\": 22.9105, \"to_mva\": 20.6194}}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 5.5933,
+        "curtail_rate_pct": 0.6734,
+        "emissions_tco2": 3136.2317,
+        "cost_usd": 300828.047,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 4,
+        "runtime_s": null,
+        "migrated_gpuh": 81276.398,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.996688,
+        "ac_min_bus_vm": 1.01957,
+        "ac_max_bus_vm": 1.06064,
+        "solve_elapsed_s": 6.933,
+        "scenario": "stress",
+        "strategy": "C",
+        "migration_cost_usd_per_gpuh": 0.0,
+        "avg_solve_s": 1.733,
+        "total_wall_s": 8.84,
+        "limit_changes": "{\"14\": {\"branch\": 14, \"scale\": 0.9, \"from_mva\": 22.9105, \"to_mva\": 20.6194}}"
+      }
+    ],
+    "shared": [
+      {
+        "scenario": "main",
+        "strategy": "A",
+        "rounds": 3,
+        "curtail_mwh": 56.6919,
+        "curtail_rate_pct": 6.8251,
+        "ac_ok": true,
+        "ac_max_loading": 0.997108,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "main",
+        "strategy": "B-Linear",
+        "rounds": 3,
+        "curtail_mwh": 52.4345,
+        "curtail_rate_pct": 6.3126,
+        "ac_ok": true,
+        "ac_max_loading": 0.989697,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "main",
+        "strategy": "B-AC",
+        "rounds": 3,
+        "curtail_mwh": 8.6344,
+        "curtail_rate_pct": 1.0395,
+        "ac_ok": true,
+        "ac_max_loading": 0.988762,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "main",
+        "strategy": "C",
+        "rounds": 3,
+        "curtail_mwh": 0.0001,
+        "curtail_rate_pct": 0.0,
+        "ac_ok": true,
+        "ac_max_loading": 1.002657,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "stress",
+        "strategy": "A",
+        "rounds": 3,
+        "curtail_mwh": 110.8862,
+        "curtail_rate_pct": 13.3495,
+        "ac_ok": true,
+        "ac_max_loading": 1.002529,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "stress",
+        "strategy": "B-Linear",
+        "rounds": 3,
+        "curtail_mwh": 118.1007,
+        "curtail_rate_pct": 14.2181,
+        "ac_ok": true,
+        "ac_max_loading": 1.002933,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "stress",
+        "strategy": "B-AC",
+        "rounds": 3,
+        "curtail_mwh": 27.7704,
+        "curtail_rate_pct": 3.3433,
+        "ac_ok": true,
+        "ac_max_loading": 0.993148,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "stress",
+        "strategy": "C",
+        "rounds": 3,
+        "curtail_mwh": 14.7357,
+        "curtail_rate_pct": 1.774,
+        "ac_ok": true,
+        "ac_max_loading": 0.990814,
+        "basis": "shared_limits"
+      }
+    ],
+    "shared_meta": {
+      "created": "2026-12-11T16:59:34+0800",
+      "grid": "ieee14_5idc",
+      "rows": [
+        {
+          "scenario": "main",
+          "strategy": "A",
+          "rounds": 3,
+          "curtail_mwh": 56.6919,
+          "curtail_rate_pct": 6.8251,
+          "ac_ok": true,
+          "ac_max_loading": 0.997108,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "main",
+          "strategy": "B-Linear",
+          "rounds": 3,
+          "curtail_mwh": 52.4345,
+          "curtail_rate_pct": 6.3126,
+          "ac_ok": true,
+          "ac_max_loading": 0.989697,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "main",
+          "strategy": "B-AC",
+          "rounds": 3,
+          "curtail_mwh": 8.6344,
+          "curtail_rate_pct": 1.0395,
+          "ac_ok": true,
+          "ac_max_loading": 0.988762,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "main",
+          "strategy": "C",
+          "rounds": 3,
+          "curtail_mwh": 0.0001,
+          "curtail_rate_pct": 0.0,
+          "ac_ok": true,
+          "ac_max_loading": 1.002657,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "stress",
+          "strategy": "A",
+          "rounds": 3,
+          "curtail_mwh": 110.8862,
+          "curtail_rate_pct": 13.3495,
+          "ac_ok": true,
+          "ac_max_loading": 1.002529,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "stress",
+          "strategy": "B-Linear",
+          "rounds": 3,
+          "curtail_mwh": 118.1007,
+          "curtail_rate_pct": 14.2181,
+          "ac_ok": true,
+          "ac_max_loading": 1.002933,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "stress",
+          "strategy": "B-AC",
+          "rounds": 3,
+          "curtail_mwh": 27.7704,
+          "curtail_rate_pct": 3.3433,
+          "ac_ok": true,
+          "ac_max_loading": 0.993148,
+          "basis": "shared_limits"
+        },
+        {
+          "scenario": "stress",
+          "strategy": "C",
+          "rounds": 3,
+          "curtail_mwh": 14.7357,
+          "curtail_rate_pct": 1.774,
+          "ac_ok": true,
+          "ac_max_loading": 0.990814,
+          "basis": "shared_limits"
+        }
+      ],
+      "monotonic": {
+        "main": {
+          "a_mwh": 56.6919,
+          "c_mwh": 0.0001,
+          "monotonic": true
+        },
+        "stress": {
+          "a_mwh": 110.8862,
+          "c_mwh": 14.7357,
+          "monotonic": true
+        }
+      }
+    },
+    "wp1_10pct_summary": null,
+    "wp1_10pct_rows": null,
+    "wp1_10pct_skipped": {
+      "created": "2026-12-11T16:57:43+0800",
+      "status": "skipped_optional_budget",
+      "criterion": "任务书可选项条件：预计耗时 <= 20 分钟",
+      "method": "默认求解器 + min_migration；A / B-AC / C-Rolling；14 窗口 x 3 种子 = 42 样本",
+      "pilot": {
+        "window_id": "ho_00",
+        "completed_samples": 2,
+        "elapsed_s": 84,
+        "mean_sample_s": 42,
+        "projected_total_s": 1764,
+        "projected_total_min": 29.4,
+        "note": "第 3 个样本（ho_00 / seed=44）在退化 LP 上长时间未收敛（>20 分钟），试算阶段即停止；未保留半成品结果，避免报告误读。"
+      },
+      "reason": "试算外推 42 样本约需 29.4 分钟（>20 分钟预算），且默认求解器在 5 站点滚动闭环上出现退化 LP 长尾；按任务书可选项条款跳过，不影响必跑项与 3-IDC 的 WP1 主表。"
+    },
+    "verify": {
+      "created": "2026-12-11T16:54:13+0800",
+      "mode": "round3",
+      "executions": [
+        {
+          "label": "wp1/ho_00/10%/seed42/A",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 2.7614532882580534e-09,
+          "power_balance_ok": true,
+          "task_relative_err": 4.231755980926584e-13,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.993739,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 167.3543,
+          "curtail_stored": 167.3543,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp1/ho_00/10%/seed42/B-Linear",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 2.0463630789890885e-12,
+          "power_balance_ok": true,
+          "task_relative_err": 1.1507561177077982e-13,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.993844,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 145.0447,
+          "curtail_stored": 145.0447,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp1/ho_00/10%/seed42/B-AC",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 2.3305801732931286e-12,
+          "power_balance_ok": true,
+          "task_relative_err": 3.607256678349188e-14,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 1.000928,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 68.6362,
+          "curtail_stored": 68.6362,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp1/ho_00/10%/seed42/C-Rolling",
+          "status": "ROLLING_OK",
+          "sol_available": true,
+          "power_balance_max_abs": 5.827587301610038e-10,
+          "power_balance_ok": true,
+          "task_relative_err": 5.757480944400827e-14,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.999598,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 62.3888,
+          "curtail_stored": 62.3888,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp2/realistic/main/mc0/A",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 2.0865513761236798e-08,
+          "power_balance_ok": true,
+          "task_relative_err": 1.0910119658600296e-12,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.998316,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 38.6293,
+          "curtail_stored": 38.6293,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp2/realistic/main/mc0/B-Linear",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 5.6843418860808015e-12,
+          "power_balance_ok": true,
+          "task_relative_err": 3.9774434863577416e-16,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 1.00041,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 55.8615,
+          "curtail_stored": 55.8615,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp2/realistic/main/mc0/B-AC",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 4.092726157978177e-12,
+          "power_balance_ok": true,
+          "task_relative_err": 1.8055299947645815e-14,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 1.000737,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 4.8557,
+          "curtail_stored": 4.8557,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp2/realistic/main/mc0/C",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 8.77889760886319e-10,
+          "power_balance_ok": true,
+          "task_relative_err": 1.030416706676583e-13,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.999842,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 0.0001,
+          "curtail_stored": 0.0001,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp3/branch_limit_scale/1.00/B-AC",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 2.5011104298755527e-12,
+          "power_balance_ok": true,
+          "task_relative_err": 1.4414881746819667e-13,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.998595,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 4.6501,
+          "curtail_stored": 4.6501,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp3/branch_limit_scale/1.00/C",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 9.849259186012205e-10,
+          "power_balance_ok": true,
+          "task_relative_err": 1.802772962262004e-13,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 0.988836,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 0.0001,
+          "curtail_stored": 0.0001,
+          "reproduction_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "wp4/case118/main/C",
+          "status": "AC_PASS",
+          "sol_available": true,
+          "power_balance_max_abs": 2.7284841053187847e-12,
+          "power_balance_ok": true,
+          "task_relative_err": 2.239347558147053e-15,
+          "task_ok": true,
+          "tasks_late": 0,
+          "deadline_ok": true,
+          "site_capacity_ok": true,
+          "migration_cap_ok": true,
+          "lock_share_err": 0.0,
+          "lock_share_ok": true,
+          "ees_soc_ok": true,
+          "ac_ok": true,
+          "ac_max_loading": 1.004159,
+          "ac_branch_violations": 0,
+          "ac_voltage_violations": 0,
+          "curtail_recomputed": 4.4502,
+          "curtail_stored": 4.4502,
+          "reproduction_ok": true,
+          "all_ok": true,
+          "artifacts_checked": [
+            {
+              "file": "results/round3/case118/main_a_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 3.780625,
+              "curtail_recomputed": 3.780611,
+              "diff": -1.4e-05,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/main_bac_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 2.695937,
+              "curtail_recomputed": 2.695935,
+              "diff": -2e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/main_blinear_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 2.768283,
+              "curtail_recomputed": 2.768281,
+              "diff": -2e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/main_c_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 4.450181,
+              "curtail_recomputed": 4.45018,
+              "diff": -1e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/stress_a_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 3.922985,
+              "curtail_recomputed": 3.92297,
+              "diff": -1.5e-05,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/stress_bac_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 2.587028,
+              "curtail_recomputed": 2.587026,
+              "diff": -2e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/stress_blinear_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 2.601702,
+              "curtail_recomputed": 2.6017,
+              "diff": -2e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118/stress_c_result.json",
+              "status": "AC_PASS",
+              "curtail_reported": 1e-06,
+              "curtail_recomputed": 0.0,
+              "diff": -1e-06,
+              "all_ok": true
+            }
+          ],
+          "artifacts_all_ok": true
+        }
+      ],
+      "coverage_note": "全部结果行做一致性检查；物理复核按工作包分层抽样并全部重算（守恒/任务/容量/迁移/锁定/AC），不依赖求解器内部状态。",
+      "structural": [
+        {
+          "file": "results/round3/forecast_error/pairs.csv",
+          "exists": true,
+          "rows": 672,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/realistic/summary.csv",
+          "exists": true,
+          "rows": 24,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/ees/summary.csv",
+          "exists": true,
+          "rows": 15,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/sensitivity/sensitivity_all.csv",
+          "exists": true,
+          "rows": 76,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/baselines/summary.csv",
+          "exists": true,
+          "rows": 4,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/case118/summary.csv",
+          "exists": true,
+          "rows": 8,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/case118_highRE/summary.csv",
+          "exists": true,
+          "rows": 4,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        },
+        {
+          "file": "results/round3/case14_5idc/summary.csv",
+          "exists": true,
+          "rows": 8,
+          "ok": true,
+          "n_issues": 0,
+          "issues": []
+        }
+      ],
+      "derived": [
+        {
+          "label": "oracle/ho_00/C-perfect",
+          "recomputed": 61.078471,
+          "stored": 61.0785,
+          "diff": -2.938e-05,
+          "ac_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "r2bac/main/B-AC-unified",
+          "recomputed": 4.650107,
+          "stored": 4.6501,
+          "diff": 7.33e-06,
+          "ac_ok": true,
+          "all_ok": true
+        },
+        {
+          "label": "shared_limit/monotonic_C<=A",
+          "violations": [],
+          "n_cases": 7,
+          "all_ok": true
+        },
+        {
+          "label": "case118_highRE",
+          "scale": 1.5,
+          "avail_ratio": 1.5,
+          "avail_ratio_ok": true,
+          "runs": [
+            {
+              "file": "results/round3/case118_highRE/highRE_a_result.json",
+              "reported": 1177.332651,
+              "recomputed": 1177.332641,
+              "diff": -1e-05,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118_highRE/highRE_bac_result.json",
+              "reported": 1177.711304,
+              "recomputed": 1177.711305,
+              "diff": 1e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118_highRE/highRE_blinear_result.json",
+              "reported": 1177.74018,
+              "recomputed": 1177.740179,
+              "diff": -1e-06,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case118_highRE/highRE_c_result.json",
+              "reported": 1178.31151,
+              "recomputed": 1178.311509,
+              "diff": -1e-06,
+              "all_ok": true
+            }
+          ],
+          "shared_monotonic": true,
+          "all_ok": true
+        },
+        {
+          "label": "case14_5idc",
+          "site_count": 5,
+          "seed": 168359,
+          "invariants": {
+            "n_tasks_600": true,
+            "demand_unchanged": true,
+            "sites_as_specified": true,
+            "base_load_ratio_25pct": true,
+            "capacity_matches_3idc": true,
+            "base_load_total_matches_3idc": true,
+            "assignment_reproducible": true,
+            "scenario_sha_match": true
+          },
+          "invariants_ok": true,
+          "n_artifacts": 8,
+          "n_summary_rows": 8,
+          "runs": [
+            {
+              "file": "results/round3/case14_5idc/main_a_result.json",
+              "status": "AC_PASS",
+              "reported": 55.486791,
+              "recomputed": 55.486798,
+              "diff": 7e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/main_bac_result.json",
+              "status": "AC_PASS",
+              "reported": 1.071085,
+              "recomputed": 1.071088,
+              "diff": 3e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/main_blinear_result.json",
+              "status": "AC_PASS",
+              "reported": 45.981395,
+              "recomputed": 45.981397,
+              "diff": 2e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/main_c_result.json",
+              "status": "AC_PASS",
+              "reported": 2e-06,
+              "recomputed": 0.0,
+              "diff": -2e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/stress_a_result.json",
+              "status": "AC_PASS",
+              "reported": 105.050769,
+              "recomputed": 105.050774,
+              "diff": 5e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/stress_bac_result.json",
+              "status": "AC_PASS",
+              "reported": 10.44005,
+              "recomputed": 10.440051,
+              "diff": 1e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/stress_blinear_result.json",
+              "status": "AC_PASS",
+              "reported": 105.322414,
+              "recomputed": 105.322414,
+              "diff": 0.0,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            },
+            {
+              "file": "results/round3/case14_5idc/stress_c_result.json",
+              "status": "AC_PASS",
+              "reported": 5.593292,
+              "recomputed": 5.593293,
+              "diff": 1e-06,
+              "ac_recomputed": true,
+              "ac_stored": true,
+              "ac_consistent": true,
+              "all_ok": true
+            }
+          ],
+          "shared": {
+            "main": {
+              "a_mwh": 56.6919,
+              "c_mwh": 0.0001,
+              "monotonic": true
+            },
+            "stress": {
+              "a_mwh": 110.8862,
+              "c_mwh": 14.7357,
+              "monotonic": true
+            }
+          },
+          "shared_monotonic": true,
+          "all_ok": true
+        }
+      ],
+      "derived_all_ok": true,
+      "n_executions": 11,
+      "n_exec_ok": 11,
+      "all_ok": true
+    },
+    "backward_compat": {
+      "created": "2026-12-11T16:54:07+0800",
+      "reference": "results/round2/canonical/groups.csv",
+      "tol": 0.0001,
+      "n_groups": 6,
+      "n_match": 6,
+      "all_match": true,
+      "elapsed_s": 22.842,
+      "rows": [
+        {
+          "scenario": "main",
+          "strategy": "A",
+          "status": "AC_PASS",
+          "curtail_mwh": 79.6445,
+          "curtail_ref": 79.6445,
+          "emissions_tco2": 2986.0119,
+          "emissions_ref": 2986.0119,
+          "cost_usd": 290484.561,
+          "cost_ref": 290484.561,
+          "match": true,
+          "diff": {
+            "curtail_mwh": -6e-06,
+            "emissions_tco2": -6e-06,
+            "cost": -4e-06
+          }
+        },
+        {
+          "scenario": "main",
+          "strategy": "B",
+          "status": "AC_PASS",
+          "curtail_mwh": 92.6557,
+          "curtail_ref": 92.6557,
+          "emissions_tco2": 2993.8186,
+          "emissions_ref": 2993.8186,
+          "cost_usd": 291048.003,
+          "cost_ref": 291048.003,
+          "match": true,
+          "diff": {
+            "curtail_mwh": 2.2e-05,
+            "emissions_tco2": 4.6e-05,
+            "cost": -0.000193
+          }
+        },
+        {
+          "scenario": "main",
+          "strategy": "C",
+          "status": "AC_PASS",
+          "curtail_mwh": 0.0001,
+          "curtail_ref": 0.0001,
+          "emissions_tco2": 2938.2253,
+          "emissions_ref": 2938.2253,
+          "cost_usd": 287173.997,
+          "cost_ref": 287173.997,
+          "match": true,
+          "diff": {
+            "curtail_mwh": 0.0,
+            "emissions_tco2": -4.9e-05,
+            "cost": 0.000208
+          }
+        },
+        {
+          "scenario": "stress",
+          "strategy": "A",
+          "status": "AC_PASS",
+          "curtail_mwh": 152.0913,
+          "curtail_ref": 152.0913,
+          "emissions_tco2": 3029.48,
+          "emissions_ref": 3029.48,
+          "cost_usd": 293502.233,
+          "cost_ref": 293502.233,
+          "match": true,
+          "diff": {
+            "curtail_mwh": 2.9e-05,
+            "emissions_tco2": -3e-06,
+            "cost": 0.000356
+          }
+        },
+        {
+          "scenario": "stress",
+          "strategy": "B",
+          "status": "AC_PASS",
+          "curtail_mwh": 146.6885,
+          "curtail_ref": 146.6885,
+          "emissions_tco2": 3026.2383,
+          "emissions_ref": 3026.2383,
+          "cost_usd": 293303.293,
+          "cost_ref": 293303.293,
+          "match": true,
+          "diff": {
+            "curtail_mwh": 2.2e-05,
+            "emissions_tco2": 2.9e-05,
+            "cost": 0.000319
+          }
+        },
+        {
+          "scenario": "stress",
+          "strategy": "C",
+          "status": "AC_PASS",
+          "curtail_mwh": 0.0001,
+          "curtail_ref": 0.0001,
+          "emissions_tco2": 2938.2252,
+          "emissions_ref": 2938.2252,
+          "cost_usd": 287173.584,
+          "cost_ref": 287173.584,
+          "match": true,
+          "diff": {
+            "curtail_mwh": 0.0,
+            "emissions_tco2": 4.7e-05,
+            "cost": -0.000375
+          }
+        }
+      ],
+      "note": "Round 3 对 model.py/experiment.py 的扩展均为可选参数（默认关闭），本检查证明默认参数下 Round 2 六组数值逐值不变。"
+    }
   },
   "realistic": [
     {
@@ -23903,7 +25410,7 @@
     }
   ],
   "verify": {
-    "created": "2026-12-11T12:01:16+0800",
+    "created": "2026-12-11T16:54:13+0800",
     "mode": "round3",
     "executions": [
       {
@@ -24295,6 +25802,14 @@
         "ok": true,
         "n_issues": 0,
         "issues": []
+      },
+      {
+        "file": "results/round3/case14_5idc/summary.csv",
+        "exists": true,
+        "rows": 8,
+        "ok": true,
+        "n_issues": 0,
+        "issues": []
       }
     ],
     "derived": [
@@ -24317,7 +25832,7 @@
       {
         "label": "shared_limit/monotonic_C<=A",
         "violations": [],
-        "n_cases": 5,
+        "n_cases": 7,
         "all_ok": true
       },
       {
@@ -24357,6 +25872,128 @@
         ],
         "shared_monotonic": true,
         "all_ok": true
+      },
+      {
+        "label": "case14_5idc",
+        "site_count": 5,
+        "seed": 168359,
+        "invariants": {
+          "n_tasks_600": true,
+          "demand_unchanged": true,
+          "sites_as_specified": true,
+          "base_load_ratio_25pct": true,
+          "capacity_matches_3idc": true,
+          "base_load_total_matches_3idc": true,
+          "assignment_reproducible": true,
+          "scenario_sha_match": true
+        },
+        "invariants_ok": true,
+        "n_artifacts": 8,
+        "n_summary_rows": 8,
+        "runs": [
+          {
+            "file": "results/round3/case14_5idc/main_a_result.json",
+            "status": "AC_PASS",
+            "reported": 55.486791,
+            "recomputed": 55.486798,
+            "diff": 7e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/main_bac_result.json",
+            "status": "AC_PASS",
+            "reported": 1.071085,
+            "recomputed": 1.071088,
+            "diff": 3e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/main_blinear_result.json",
+            "status": "AC_PASS",
+            "reported": 45.981395,
+            "recomputed": 45.981397,
+            "diff": 2e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/main_c_result.json",
+            "status": "AC_PASS",
+            "reported": 2e-06,
+            "recomputed": 0.0,
+            "diff": -2e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/stress_a_result.json",
+            "status": "AC_PASS",
+            "reported": 105.050769,
+            "recomputed": 105.050774,
+            "diff": 5e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/stress_bac_result.json",
+            "status": "AC_PASS",
+            "reported": 10.44005,
+            "recomputed": 10.440051,
+            "diff": 1e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/stress_blinear_result.json",
+            "status": "AC_PASS",
+            "reported": 105.322414,
+            "recomputed": 105.322414,
+            "diff": 0.0,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case14_5idc/stress_c_result.json",
+            "status": "AC_PASS",
+            "reported": 5.593292,
+            "recomputed": 5.593293,
+            "diff": 1e-06,
+            "ac_recomputed": true,
+            "ac_stored": true,
+            "ac_consistent": true,
+            "all_ok": true
+          }
+        ],
+        "shared": {
+          "main": {
+            "a_mwh": 56.6919,
+            "c_mwh": 0.0001,
+            "monotonic": true
+          },
+          "stress": {
+            "a_mwh": 110.8862,
+            "c_mwh": 14.7357,
+            "monotonic": true
+          }
+        },
+        "shared_monotonic": true,
+        "all_ok": true
       }
     ],
     "derived_all_ok": true,
@@ -24383,6 +26020,12 @@
     "case118_highRE_meta": "results/round3/case118_highRE/variant_meta.json",
     "case118_highRE_shared": "results/round3/case118_highRE/shared_limit.csv",
     "scenario118_highRE": "data/processed/scenario118_highRE.json",
+    "case14_5idc_registration": "data/processed/scenario14_5idc.json",
+    "case14_5idc_summary": "results/round3/case14_5idc/summary.csv",
+    "case14_5idc_shared": "results/round3/case14_5idc/shared_limit.csv",
+    "case14_5idc_wp1": "results/round3/case14_5idc/wp1_10pct.csv",
+    "case14_5idc_wp1_summary": "results/round3/case14_5idc/wp1_10pct_summary.json",
+    "case14_5idc_verify": "results/round3/case14_5idc/verify_round3.json",
     "realistic": "results/round3/realistic/summary.csv",
     "ees": "results/round3/ees/summary.csv",
     "sensitivity": "results/round3/sensitivity/sensitivity_all.csv",

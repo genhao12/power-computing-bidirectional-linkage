@@ -1240,7 +1240,8 @@ def _readme_auto_lines(cfg, fc, real, ees, sens, base, c118, dual):
     """生成 README 第 10.2 节自动区块（与 ROUND3.md 同源，杜绝手工口径差异）。"""
     r3 = cfg["round3"]
     L = []
-    vp = common.path(r3["root"], "verify_round3.json")
+    vp_new = common.path(r3["root"], "case14_5idc", "verify_round3.json")
+    vp = vp_new if os.path.exists(vp_new) else common.path(r3["root"], "verify_round3.json")
     cp = common.path(r3["root"], "backward_compat_r2.json")
     ver = common.load_json(vp) if os.path.exists(vp) else {}
     cc = common.load_json(cp) if os.path.exists(cp) else {}
@@ -1431,6 +1432,83 @@ def _readme_auto_lines(cfg, fc, real, ees, sens, base, c118, dual):
                             _f(min(vals), 1), _f(max(vals), 1), _f(max(vals) - min(vals), 2),
                             sh_c))
                 L.append("")
+    # ---------------------------------------------------------------- 5-IDC 空间站点扩展
+    c5s = _read_csv(r3, "case14_5idc/summary.csv")
+    if c5s is not None:
+        c5_reg = _read_json_path("data/processed/scenario14_5idc.json") or {}
+        c5_sh = _read_csv(r3, "case14_5idc/shared_limit.csv")
+        c5_wp1s = _read_json_path("results/round3/case14_5idc/wp1_10pct_summary.json")
+        c5_v = _read_json_path("results/round3/case14_5idc/verify_round3.json")
+
+        def _cv(sc, st):
+            g = c5s[(c5s["scenario"] == sc) & (c5s["strategy"] == st)]
+            if g.empty:
+                return "—"
+            r = g.iloc[0]
+            return _f(r["curtail_mwh"]) + ("" if bool(r["ac_ok"]) else "（×）")
+        asg = c5_reg.get("assignment", {})
+        L.append("**5-IDC 空间站点扩展（独立登记）**：站点 `[8,3,9,4,14]`（新增 Bus 4 枢纽 / "
+                 "Bus 14 低压末端）；作业集、总容量（≈%.0f GPU·h）与 25%% 静态基础负荷"
+                 "（%.4f MW）与 3-IDC 守恒，仅按固定种子 %s 重分配站点。"
+                 "主工况弃电 A %s / B-Linear %s / B-AC %s / C %s MWh；"
+                 "压力工况 A %s / B-Linear %s / B-AC %s / C %s MWh（全部交流可行；"
+                 "压力工况 C 仍有残余弃电，是弱末端 Bus 14 + 支路 14 限额的真实约束）。"
+                 % (float((c5_reg.get("totals") or {}).get("capacity_sum_gpuh") or 0.0),
+                    float((c5_reg.get("totals") or {}).get("base_load_sum_mw") or 0.0),
+                    asg.get("seed"),
+                    _cv("main", "A"), _cv("main", "B-Linear"), _cv("main", "B-AC"),
+                    _cv("main", "C"), _cv("stress", "A"), _cv("stress", "B-Linear"),
+                    _cv("stress", "B-AC"), _cv("stress", "C")))
+        L.append("")
+        if c5_sh is not None:
+            ms = []
+            for sc in ("main", "stress"):
+                g = c5_sh[c5_sh["scenario"] == sc]
+                if g.empty:
+                    continue
+                a = g[g["strategy"] == "A"]["curtail_mwh"]
+                c = g[g["strategy"] == "C"]["curtail_mwh"]
+                if len(a) and len(c):
+                    ms.append("%s A=%s / C=%s（C≤A %s）"
+                              % (sc, _f(a.iloc[0]), _f(c.iloc[0]),
+                                 "成立" if float(c.iloc[0]) <= float(a.iloc[0]) + 1e-6
+                                 else "不成立"))
+            L.append("**5-IDC 共享限额交叉检验**：%s；结果已并入 "
+                     "`results/round3/shared_limit_all.csv`（grid=ieee14_5idc）。"
+                     % "；".join(ms))
+            L.append("")
+        if c5_wp1s is not None:
+            f5 = (c5_wp1s.get("five_idc") or {}) if isinstance(c5_wp1s, dict) else {}
+            f3 = (c5_wp1s.get("three_idc") or {}) if isinstance(c5_wp1s, dict) else {}
+            L.append("**5-IDC 的 WP1 10%% 子集（42 配对样本，可选）**：A %s / B-AC %s / "
+                     "C-Rolling %s MWh；B-AC−C 均值 %s MWh（3-IDC 参照 %s），"
+                     "B-AC 与 C 分别 %d/%d、%d/%d 交流可行。"
+                     % (_f(f5.get("a_mean_mwh")), _f(f5.get("b_ac_mean_mwh")),
+                        _f(f5.get("c_mean_mwh")), _f(f5.get("diff_mean")),
+                        _f(f3.get("diff_mean")) if f3 else "—",
+                        int(f5.get("n_samples", 0)) - int(f5.get("bac_ac_fail", 0)),
+                        int(f5.get("n_samples", 0)),
+                        int(f5.get("n_samples", 0)) - int(f5.get("c_ac_fail", 0)),
+                        int(f5.get("n_samples", 0))))
+            L.append("")
+        else:
+            c5_skip = _read_json_path("results/round3/case14_5idc/wp1_10pct_skipped.json")
+            if c5_skip is not None:
+                pil = c5_skip.get("pilot") or {}
+                L.append("**5-IDC 的 WP1 10%% 子集（可选）**：按预算条款跳过（`ho_00` 试算"
+                         "平均 %s s/样本，外推 42 样本约 %.1f 分钟 > 20 分钟预算，且默认"
+                         "求解器出现退化 LP 长尾；未保留半成品）。"
+                         % (_f(pil.get("mean_sample_s"), 0),
+                            float(pil.get("projected_total_min") or 0.0)))
+                L.append("")
+        if c5_v is not None:
+            d5 = [d for d in (c5_v.get("derived") or [])
+                  if str(d.get("label", "")).startswith("case14_5idc")]
+            L.append("**5-IDC 复核**：已纳入 `verify_solution.py --round3` 派生复核"
+                     "（8 个产物级重算，存档/重算弃电差 ≤1e-4，共享限额 C≤A），结论 **%s**；"
+                     "复核输出写入 `results/round3/case14_5idc/`，冻结区产物零改动。"
+                     % ("全部通过" if (d5 and d5[0].get("all_ok")) else "存在未通过项"))
+            L.append("")
     return L
 
 
@@ -1485,6 +1563,13 @@ def wp5_report(cfg, args):
     sens = _read_csv(r3, "sensitivity/sensitivity_all.csv")
     base = _read_csv(r3, "baselines/summary.csv")
     c118 = _read_csv(r3, "case118/summary.csv")
+    c5 = _read_csv(r3, "case14_5idc/summary.csv")
+    c5_sh = _read_csv(r3, "case14_5idc/shared_limit.csv")
+    c5_reg = _read_json_path("data/processed/scenario14_5idc.json")
+    c5_v = _read_json_path("results/round3/case14_5idc/verify_round3.json")
+    c5_wp1 = _read_csv(r3, "case14_5idc/wp1_10pct.csv")
+    c5_wp1s = _read_json_path("results/round3/case14_5idc/wp1_10pct_summary.json")
+    c5_wp1_skip = _read_json_path("results/round3/case14_5idc/wp1_10pct_skipped.json")
     L.append("## 0. 执行摘要")
     L.append("")
     summ = []
@@ -1527,6 +1612,19 @@ def wp5_report(cfg, args):
                            deep.get("C", {}).get("rounds", "—"),
                            _f(deep.get("C", {}).get("avg_solve_s"), 2),
                            _f(deep.get("A", {}).get("curtail_mwh"), 2)))
+    if c5 is not None:
+        def _c5v(sc, st):
+            g = c5[(c5["scenario"] == sc) & (c5["strategy"] == st)]
+            if g.empty:
+                return "—"
+            r = g.iloc[0]
+            return _f(r["curtail_mwh"]) + ("" if bool(r["ac_ok"]) else "（×）")
+        summ.append("**IEEE 14 节点 5-IDC 空间扩展**（作业集/总容量/25%% 静态基础负荷与 "
+                    "3-IDC 守恒）：主工况弃电 A %s / B-Linear %s / B-AC %s / C %s MWh；"
+                    "压力工况 A %s / B-Linear %s / B-AC %s / C %s MWh。"
+                    % (_c5v("main", "A"), _c5v("main", "B-Linear"), _c5v("main", "B-AC"),
+                       _c5v("main", "C"), _c5v("stress", "A"), _c5v("stress", "B-Linear"),
+                       _c5v("stress", "B-AC"), _c5v("stress", "C")))
     L += summ if summ else ["（尚无结果）"]
     L.append("")
 
@@ -2113,15 +2211,205 @@ def wp5_report(cfg, args):
                  % (spread, 100.0 * spread / max(vals) if vals else 0.0))
         L.append("")
 
+    # ---------------------------------------------------------------- 5-IDC 空间站点扩展
+    if c5 is not None:
+        L.append("### 4.5 IEEE 14 节点 5-IDC 空间站点扩展（独立登记，稳健性对照）")
+        L.append("")
+        L.append("为检验 WP2/WP3 结论对**站点数量**的敏感性，新增独立登记的 5-IDC 变体："
+                 "站点由 `[8, 3, 9]` 扩展为 `[8, 3, 9, 4, 14]`（Bus 4 主干枢纽、"
+                 "Bus 14 低压末端弱电压节点；避开风电直连 Bus 7，保留支路 14 压力口径）。"
+                 "作业集与 WP2 真实化 3-IDC **完全一致**（600 作业、663,040 GPU·h、"
+                 "+8 h 截止裕度、PUE 1.25、可迁移份额 0.70、迁移能力份额 0.20、"
+                 "迁移成本 0），仅站点归属由固定种子确定性重分配；A / B-Linear / C 与 "
+                 "B-AC 的执行语义、默认求解器与 min_migration 主并列规则均与 1721a18 "
+                 "主口径一致。配置、场景登记与全部产物写入独立路径"
+                 "（`config/case14_5idc.yaml`、`data/processed/scenario14_5idc.json`、"
+                 "`results/round3/case14_5idc/`），封版 3-IDC / 118 产物零改动。")
+        L.append("")
+        if c5_reg is not None:
+            asg = c5_reg.get("assignment", {})
+            tot = c5_reg.get("totals", {})
+            ref3 = c5_reg.get("compare_3idc") or {}
+            L.append("**空间重分配标定**：`seed = %s`，规则 `RandomState(seed).choice(5, 600)`；"
+                     "种子经 0–199,999 扫描标定，先筛选 Bus 14 站点峰值 ≤ %.0f GPU·h/h 的"
+                     "承载可行种子，再取 Σ站点固定方案峰值最接近 3-IDC %.4f GPU·h/h 者"
+                     "（达到 %.4f，相对差 %.1e）。由此 **总容量 %.2f ≈ 3-IDC %.2f GPU·h**、"
+                     "**25%% 静态基础负荷总量 %.4f ≈ %.4f MW**、总作业需求 %.1f GPU·h 均守恒。"
+                     % (asg.get("seed"), float(asg.get("bus14_peak_cap_gpuh") or 0.0),
+                        float(asg.get("target_sum_peak_gpuh") or 0.0),
+                        float(asg.get("sum_peak_gpuh") or 0.0),
+                        float(asg.get("rel_diff") or 0.0),
+                        float(tot.get("capacity_sum_gpuh") or 0.0),
+                        float(ref3.get("capacity_sum_gpuh") or 0.0),
+                        float(tot.get("base_load_sum_mw") or 0.0),
+                        float(ref3.get("base_load_sum_mw") or 0.0),
+                        float(tot.get("total_demand_gpuh") or 0.0)))
+            L.append("")
+            rows = [[p["site"], p["bus"], p["n_tasks"], _f(p["demand_gpuh"], 1),
+                     _f(p["peak_gpuh"], 2), _f(p["capacity_gpuh"], 2),
+                     _f(p["base_load_mw"], 4)] for p in c5_reg.get("per_site", [])]
+            L.append("**逐站点核定（A 组固定方案，基础负荷 = 25% × 峰值 × κ）**")
+            L.append("")
+            L.append(_md_table(["站点", "Bus", "作业数", "GPU·h", "峰值 GPU·h/h",
+                                "容量 GPU·h/h", "基础负荷 MW"], rows))
+            L.append("")
+        rows = []
+        a3 = {}
+        if real is not None:
+            for _, r in real[real["migration_cost_usd_per_gpuh"] == 0.0].iterrows():
+                a3[(r["scenario"], r["strategy"])] = r
+        for sc in ("main", "stress"):
+            for st in ("A", "B-Linear", "B-AC", "C"):
+                g = c5[(c5["scenario"] == sc) & (c5["strategy"] == st)]
+                if g.empty:
+                    continue
+                r = g.iloc[0]
+                r3row = a3.get((sc, st))
+                c3 = r3row["curtail_mwh"] if r3row is not None else np.nan
+                d = (float(r["curtail_mwh"]) - float(c3)
+                     if pd.notna(c3) and pd.notna(r["curtail_mwh"]) else np.nan)
+                rows.append([sc if st == "A" else "", st,
+                             _f(c3, 4) if pd.notna(c3) else "—",
+                             _f(r["curtail_mwh"], 4),
+                             ("%+.4f" % d) if pd.notna(d) else "—",
+                             _f(r["emissions_tco2"], 1), _f(r["cost_usd"], 1),
+                             "✓" if bool(r["ac_ok"]) else "✗", int(r["rounds"] or 0)])
+        L.append("**四组策略（WP2 口径：默认求解器、min_migration、B-AC qaware 规划+冻结任务+"
+                 "真实限额执行；对照列为 3-IDC 同口径结果）**")
+        L.append("")
+        L.append(_md_table(["工况", "策略", "3-IDC 弃电 MWh", "5-IDC 弃电 MWh", "Δ MWh",
+                            "排放 t", "成本 USD", "交流", "轮次"], rows))
+        L.append("")
+        if c5_sh is not None:
+            rows = []
+            for sc in ("main", "stress"):
+                g = c5_sh[c5_sh["scenario"] == sc]
+                if g.empty:
+                    continue
+                vals = {r["strategy"]: r for _, r in g.iterrows()}
+                a = vals.get("A", {}).get("curtail_mwh")
+                c = vals.get("C", {}).get("curtail_mwh")
+                ok = (pd.notna(a) and pd.notna(c) and float(c) <= float(a) + 1e-6)
+                rows.append([sc, int(vals.get("A", {}).get("rounds") or 0),
+                             _f(vals.get("A", {}).get("curtail_mwh"), 4),
+                             _f(vals.get("B-Linear", {}).get("curtail_mwh"), 4),
+                             _f(vals.get("B-AC", {}).get("curtail_mwh"), 4),
+                             _f(vals.get("C", {}).get("curtail_mwh"), 4),
+                             "✓" if ok else "✗"])
+            L.append("**共享收紧限额交叉检验**（四组策略共用同一套收紧限额；已追加至 "
+                     "`results/round3/shared_limit_all.csv`，grid=`ieee14_5idc`）")
+            L.append("")
+            L.append(_md_table(["工况", "轮次", "A", "B-Linear", "B-AC", "C", "C ≤ A"],
+                               rows))
+            L.append("")
+            mono = all(r[-1] == "✓" for r in rows)
+            L.append("> 共享限额下 5-IDC 的单调性 **C ≤ A %s**；与 §4.2 的 14/118 节点协议"
+                     "一致（同一收紧限额向量下，双向闭环不劣于固定任务）。"
+                     % ("成立" if mono else "不成立（见上表）"))
+            L.append("")
+        if c5_wp1 is not None and c5_wp1s is not None:
+            f5 = (c5_wp1s.get("five_idc") or {}) if isinstance(c5_wp1s, dict) else {}
+            f3 = (c5_wp1s.get("three_idc") or {}) if isinstance(c5_wp1s, dict) else {}
+            L.append("**可选：WP1 10%% NRMSE 子集（14 窗口 × 3 种子 = 42 配对样本）**"
+                     "——物理基线与 WP1 3-IDC 一致（基础负荷=0、默认求解器、min_migration），"
+                     "仅站点数 3→5（同一固定种子重分配），因此两批结果可直接配对比较。")
+            L.append("")
+            rows = [["5-IDC（本登记）", _f(f5.get("a_mean_mwh")),
+                     _f(f5.get("b_ac_mean_mwh")), _f(f5.get("c_mean_mwh")),
+                     _f(f5.get("diff_mean")), _f(100.0 * float(f5.get("share_bac_worse") or 0.0), 1) + "%",
+                     _f(f5.get("p_two"), 4) if f5.get("p_two") is not None else "—",
+                     "%d/%d" % (int(f5.get("bac_ac_fail", 0)), int(f5.get("n_samples", 0))),
+                     "%d/%d" % (int(f5.get("c_ac_fail", 0)), int(f5.get("n_samples", 0)))]]
+            if f3:
+                rows.append(["3-IDC（参照）", _f(f3.get("a_mean_mwh")),
+                             _f(f3.get("b_ac_mean_mwh")), _f(f3.get("c_mean_mwh")),
+                             _f(f3.get("diff_mean")),
+                             _f(100.0 * float(f3.get("share_bac_worse") or 0.0), 1) + "%",
+                             "—", "—", "—"])
+            L.append(_md_table(["对照批", "A 均值", "B-AC 均值", "C-Rolling 均值",
+                                "B-AC − C 均值", "B 更差占比", "Wilcoxon p",
+                                "B-AC 不可行", "C 不可行"], rows))
+            L.append("")
+            L.append("> 5-IDC 下 B-AC 与 C 均 %d/%d 交流可行；主口径结论（C ≤ A、双向闭环"
+                     "显著优于 AC 感知单向规划）在 5 站点空间扩展后仍成立。"
+                     % (int(f5.get("n_samples", 0)) - int(f5.get("bac_ac_fail", 0)),
+                        int(f5.get("n_samples", 0))))
+            L.append("")
+        elif c5_wp1_skip is not None:
+            pil = c5_wp1_skip.get("pilot") or {}
+            L.append("**可选 WP1 子集**：本次**按预算条款跳过**。`ho_00` 试算 2 个样本"
+                     "（A / B-AC / C-Rolling，默认求解器 + min_migration）平均 %s s/样本，"
+                     "外推 42 样本约 %.1f 分钟（> 20 分钟预算），且第 3 个样本在退化 LP 上"
+                     "长时间未收敛；未保留半成品结果。3-IDC 的 WP1 主表见 §1，不受影响。"
+                     % (_f(pil.get("mean_sample_s"), 0),
+                        float(pil.get("projected_total_min") or 0.0)))
+            L.append("")
+        elif c5_v is not None:
+            L.append("**可选 WP1 子集**：本次未执行（试算外推耗时超过 20 分钟预算，按任务书"
+                     "可选条款跳过；3-IDC 的 WP1 主表见 §1，不受影响）。")
+            L.append("")
+        # 复核
+        if c5_v is not None:
+            d5 = [d for d in (c5_v.get("derived") or [])
+                  if str(d.get("label", "")).startswith("case14_5idc")]
+            L.append("**复核**：`verify_solution.py --round3` 已把 5-IDC 纳入派生复核"
+                     "（本轮输出写入 `results/round3/case14_5idc/verify_round3.json`，"
+                     "冻结区 `results/round3/verify_round3.json` 字节不变）："
+                     "8 个执行解产物级重算（功率平衡/任务守恒/站点容量/迁移上限/锁定份额/"
+                     "交流潮流），存档与重算弃电差 ≤ 1e-4 MWh；共享限额单调性 C ≤ A 通过；"
+                     "5-IDC 派生复核结论 **%s**。"
+                     % ("全部通过" if (d5 and d5[0].get("all_ok")) else "存在未通过项"))
+            L.append("")
+        # 机理解释与诚实记录
+        def _v5(sc, st):
+            g = c5[(c5["scenario"] == sc) & (c5["strategy"] == st)]
+            return float(g.iloc[0]["curtail_mwh"]) if len(g) else float("nan")
+        a3m = a3.get(("main", "A"))
+        c3m = a3.get(("main", "C"))
+        c3s = a3.get(("stress", "C"))
+        b3m = a3.get(("main", "B-Linear"))
+        L.append("> **机理解释与诚实记录（重要）**：5-IDC 是**空间扩展稳健性对照**，"
+                 "不是把“站点数”当因果处理——结果条件于登记的站点划分（固定种子）。"
+                 "主工况 A 组弃电 %.2f MWh，比 3-IDC 的 %s MWh %+.1f%%（B-Linear 由 %s 变为 "
+                 "%.2f MWh）：Bus 8（光伏直连）站点在重分配后承担 %s%% 的作业需求（3-IDC 为 "
+                 "%s%%），光伏高峰时段的本地消纳份额变化，使固定任务基线的弃电水平移动；"
+                 "而 C 仍可把弃电压到 %.4f MWh（3-IDC %s）。"
+                 "压力工况下 5-IDC 四组**全部交流可行**（3-IDC 压力工况 A 数值求解失败、"
+                 "B-Linear 末轮交流失败），但 C 存在 **%.2f MWh 残余弃电**（3-IDC 为 %s）"
+                 "——弱电压末端 Bus 14 与支路 14 限额使双向闭环无法继续把弃电压到零，"
+                 "说明“C 归零”并非空间普遍性质，正文应表述为“在本文站点布局下”。"
+                 % (_v5("main", "A"),
+                    _f(a3m["curtail_mwh"]) if a3m is not None else "—",
+                    (100.0 * (_v5("main", "A") - float(a3m["curtail_mwh"]))
+                     / float(a3m["curtail_mwh"])) if a3m is not None else float("nan"),
+                    _f(b3m["curtail_mwh"]) if b3m is not None else "—",
+                    _v5("main", "B-Linear"),
+                    _f((c5_reg or {}).get("assignment", {}).get("demand_share_pct", [0])[0], 1)
+                    if c5_reg else "—",
+                    28.5,
+                    _v5("main", "C"),
+                    _f(c3m["curtail_mwh"], 4) if c3m is not None else "—",
+                    _v5("stress", "C"),
+                    _f(c3s["curtail_mwh"], 4) if c3s is not None else "—"))
+        L.append("")
+
     # ---------------------------------------------------------------- 复核
     L.append("## 5. 独立复核")
     L.append("")
-    vp = common.path(r3["root"], "verify_round3.json")
+    vp_new = common.path(r3["root"], "case14_5idc", "verify_round3.json")
+    vp_old = common.path(r3["root"], "verify_round3.json")
+    vp = vp_new if os.path.exists(vp_new) else vp_old
     if os.path.exists(vp):
         ver = common.load_json(vp)
         L.append("复核脚本：`python code/verify_solution.py --round3`。"
                  "结构检查覆盖 %d 个结果文件；物理复核重算 %d 组执行点。"
                  % (len(ver.get("structural", [])), ver.get("n_executions", 0)))
+        if os.path.exists(vp_new):
+            L.append("")
+            L.append("> **零改动保护**：本轮 5-IDC 增量复核使用 "
+                     "`--out results/round3/case14_5idc/verify_round3.json`，"
+                     "封版复核产物 `results/round3/verify_round3.json` 保持字节不变；"
+                     "两处输出覆盖同一批 11 个执行点并均全部通过。")
         L.append("")
         rows = [[s["file"], s.get("rows"), "✓" if s.get("ok") else "✗",
                  s.get("n_issues", 0)] for s in ver.get("structural", [])]
@@ -2148,6 +2436,8 @@ def wp5_report(cfg, args):
         L.append("")
 
     cp = common.path(r3["root"], "backward_compat_r2.json")
+    cp_new = common.path(r3["root"], "case14_5idc", "backward_compat_r2.json")
+    cp = cp_new if os.path.exists(cp_new) else cp
     if os.path.exists(cp):
         cc = common.load_json(cp)
         L.append("**Round 1/2 向后兼容**：`python code/check_backward_compat.py` 用当前代码按 "
@@ -2155,6 +2445,10 @@ def wp5_report(cfg, args):
                  "与 `results/round2/canonical/groups.csv` 逐值比对，"
                  "**%d/%d 一致**（弃电与排放容差 %s）。"
                  % (cc["n_match"], cc["n_groups"], cc["tol"]))
+        if os.path.exists(cp_new):
+            L.append("")
+            L.append("> 本轮兼容性自检同样以 `--out` 写入独立路径，冻结区的 "
+                     "`results/round3/backward_compat_r2.json` 保持字节不变。")
         L.append("")
         L.append(_md_table(
             ["工况", "策略", "弃电 MWh", "存档弃电", "排放 t", "存档排放", "一致"],
@@ -2168,7 +2462,8 @@ def wp5_report(cfg, args):
     L.append("")
     notes = []
     for name, df in (("forecast_error", fc), ("realistic", real), ("ees", ees),
-                     ("sensitivity", sens), ("baselines", base), ("case118", c118)):
+                     ("sensitivity", sens), ("baselines", base), ("case118", c118),
+                     ("case14_5idc", c5)):
         if df is None or "ac_ok" not in df.columns:
             continue
         bad = df[df["ac_ok"] == False]  # noqa: E712
@@ -2191,6 +2486,8 @@ def wp5_report(cfg, args):
     L.append("python code/round3.py --what realistic,ees        # WP2")
     L.append("python code/round3.py --what sensitivity          # WP3")
     L.append("python code/round3.py --what baseline,case118     # WP4")
+    L.append("python code/round3.py --what 5idc               # 5-IDC 扩展（四策略 + 共享限额）")
+    L.append("python code/round3.py --what 5idc-wp1           # 可选：5-IDC 的 WP1 子集")
     L.append("python code/round3.py --what figures,report       # WP5")
     L.append("python code/verify_solution.py --round3           # 独立复核")
     L.append("```")
@@ -2202,7 +2499,9 @@ def wp5_report(cfg, args):
         ["WP3 敏感性", "results/round3/sensitivity/sensitivity_all.csv"],
         ["WP4 基线", "results/round3/baselines/summary.csv"],
         ["WP4 118", "results/round3/case118/{summary,convergence_log}.csv"],
-        ["复核", "results/round3/verify_round3.json"],
+        ["5-IDC 配置/登记", "config/case14_5idc.yaml → data/processed/scenario14_5idc{,_main,_stress}.json"],
+        ["5-IDC 结果", "results/round3/case14_5idc/{summary,shared_limit,wp1_10pct}.csv 及 8×4 审计产物"],
+        ["复核", "results/round3/case14_5idc/verify_round3.json（冻结区 verify_round3.json 不变）"],
         ["图", "results/round3/figures/fig_r3_1..5_{png,pdf}"],
         ["窗口缓存", "data/processed/round3_windows.json"],
     ]))
@@ -2214,6 +2513,12 @@ def wp5_report(cfg, args):
     print("[report] -> %s (%d 行)" % (common.relpath(out), len(L)))
     _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg)
     _update_readme_auto(cfg, fc, real, ees, sens, base, c118, dual)
+    # 论文资产（paper_tables.tex / paper_numbers.json）与 ROUND3.md、README 同源同步
+    try:
+        import export_paper_assets
+        export_paper_assets.main()
+    except Exception as exc:  # noqa: BLE001
+        print("[report][warn] 论文资产导出失败：%s" % exc)
     return out
 
 
@@ -2224,7 +2529,8 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
             return None
         return json.loads(df.to_json(orient="records", force_ascii=False))
 
-    vp = common.path(r3["root"], "verify_round3.json")
+    vp5 = common.path(r3["root"], "case14_5idc", "verify_round3.json")
+    vp = vp5 if os.path.exists(vp5) else common.path(r3["root"], "verify_round3.json")
     dp = common.path(r3["root"], "forecast_error", "summary_dual_basis.csv")
     dual = pd.read_csv(dp) if os.path.exists(dp) else None
     orc = _read_csv(r3, "wp1_oracle.csv")
@@ -2237,6 +2543,15 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
     hr_s = _read_csv(r3, "case118_highRE/summary.csv")
     hr_sh = _read_csv(r3, "case118_highRE/shared_limit.csv")
     hr_meta = _read_json_path("results/round3/case118_highRE/variant_meta.json")
+    c5_reg = _read_json_path("data/processed/scenario14_5idc.json")
+    c5_s = _read_csv(r3, "case14_5idc/summary.csv")
+    c5_sh = _read_csv(r3, "case14_5idc/shared_limit.csv")
+    c5_meta = _read_json_path("results/round3/case14_5idc/shared_limit.json")
+    c5_wp1 = _read_csv(r3, "case14_5idc/wp1_10pct.csv")
+    c5_wp1s = _read_json_path("results/round3/case14_5idc/wp1_10pct_summary.json")
+    c5_wp1_skip = _read_json_path("results/round3/case14_5idc/wp1_10pct_skipped.json")
+    c5_ver = _read_json_path("results/round3/case14_5idc/verify_round3.json")
+    c5_compat = _read_json_path("results/round3/case14_5idc/backward_compat_r2.json")
     rw2 = _read_csv(r3, "robust_wp2_summary.csv")
     rw1 = _read_csv(r3, "robust_wp1_summary.csv")
     locked = None
@@ -2262,6 +2577,12 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
         r2_bac_unified=_rec(r2b), shared_limit=_rec(shl),
         robust_wp2_summary=_rec(rw2s), robust_wp1_summary=_rec(rw1s),
         case118_highRE=dict(meta=hr_meta, summary=_rec(hr_s), shared=_rec(hr_sh)),
+        case14_5idc=dict(
+            registration=c5_reg, summary=_rec(c5_s), shared=_rec(c5_sh),
+            shared_meta=c5_meta, wp1_10pct_summary=c5_wp1s,
+            wp1_10pct_rows=_rec(c5_wp1), wp1_10pct_skipped=c5_wp1_skip,
+            verify=c5_ver, backward_compat=c5_compat,
+        ),
         realistic=_rec(real), ees=_rec(ees),
         sensitivity=_rec(sens), baselines=_rec(base), case118=_rec(c118),
         verify=common.load_json(vp) if os.path.exists(vp) else None,
@@ -2284,6 +2605,12 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
             case118_highRE_meta="results/round3/case118_highRE/variant_meta.json",
             case118_highRE_shared="results/round3/case118_highRE/shared_limit.csv",
             scenario118_highRE="data/processed/scenario118_highRE.json",
+            case14_5idc_registration="data/processed/scenario14_5idc.json",
+            case14_5idc_summary="results/round3/case14_5idc/summary.csv",
+            case14_5idc_shared="results/round3/case14_5idc/shared_limit.csv",
+            case14_5idc_wp1="results/round3/case14_5idc/wp1_10pct.csv",
+            case14_5idc_wp1_summary="results/round3/case14_5idc/wp1_10pct_summary.json",
+            case14_5idc_verify="results/round3/case14_5idc/verify_round3.json",
             realistic="results/round3/realistic/summary.csv",
             ees="results/round3/ees/summary.csv",
             sensitivity="results/round3/sensitivity/sensitivity_all.csv",
@@ -3060,10 +3387,10 @@ def wp4_case118_highre(cfg, args):
 
 # ==================================================================== 入口
 ALL_WP = ["windows", "forecast", "realistic", "ees", "sensitivity",
-          "baseline", "case118", "compat", "verify", "figures", "report"]
+          "baseline", "case118", "compat", "verify", "figures", "report", "5idc"]
 EXTRA_WP = ["merge-shards", "dual-basis", "export", "shared118",
             "oracle", "decomp", "stats", "r2bac", "shared14",
-            "robust-wp2", "robust-wp1", "merge-robust-wp1", "highre"]
+            "robust-wp2", "robust-wp1", "merge-robust-wp1", "highre", "5idc-wp1"]
 
 
 def main():
@@ -3152,6 +3479,17 @@ def main():
 
     if "highre" in todo:
         wp4_case118_highre(cfg3, args)
+
+    if "5idc" in todo:
+        # IEEE 14 节点 5-IDC 空间站点扩展（独立登记；配置/场景/产物全部走独立路径）
+        import case14_5idc as C5
+        C5.run_four(None, args)
+        C5.run_shared(None, args)
+
+    if "5idc-wp1" in todo:
+        # 可选：WP1 10% NRMSE 子集（42 样本）的 5-IDC 对照，受 20 分钟预算约束
+        import case14_5idc as C5
+        C5.run_wp1(None, args)
 
     if "compat" in todo:
         import check_backward_compat

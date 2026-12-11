@@ -1,7 +1,7 @@
 # Round 3 实验报告（面向 *Renewable Energy* 投稿）
 
 > 本报告由 `code/round3.py --what report` 从 `results/round3/**.csv` 与 `verify_round3.json` 自动生成；所有数值可追溯到对应 CSV，未做手工改动。
-> 生成时间：2026-12-11 12:05:04；配置：`config/case14_round3.yaml`（round3-ieee14-v1）。
+> 生成时间：2026-12-11 16:59:47；配置：`config/case14_round3.yaml`（round3-ieee14-v1）。
 > 求解器路径：Method=2 (Barrier), Seed=42（`config/case14_round3.yaml` 的 `solver` 节，由 `code/model.py:resolve_solver_params` 解析）；WP1 滚动闭环的每次重调度都使用该固定参数，避免退化 LP 在不同算法间切换造成批次内漂移。Round 1/2 的 `config/case14.yaml` 无 `solver` 节，解析为 None，结果不受影响。
 
 ## 0. 执行摘要
@@ -12,6 +12,7 @@
 **真实化主工况**（基础负荷 = 固定方案峰值 25%）：A 38.63、B-Linear 55.86、B-AC 4.86、C 0.00 MWh 弃电。
 **储能等效替代**：无储能 C 的弃电为 0.00 MWh；A+EES 需约 80 MWh 储能才能达到同等水平（B-Linear+EES 需约 120 MWh）。
 **IEEE 118 节点**：C 组主工况弃电 4.45 MWh、9 轮闭环收敛、单轮平均求解 3.19 s；A 组 3.78 MWh。
+**IEEE 14 节点 5-IDC 空间扩展**（作业集/总容量/25% 静态基础负荷与 3-IDC 守恒）：主工况弃电 A 55.49 / B-Linear 45.98 / B-AC 1.07 / C 0.00 MWh；压力工况 A 105.05 / B-Linear 105.32 / B-AC 10.44 / C 5.59 MWh。
 
 ## 1. WP1 日前预测误差 × 日内滚动闭环（14 留出窗口）
 
@@ -301,6 +302,8 @@ Round 2 的 `qaware` 对照组把折减后的 AC 感知限额同时用于规划�
 | ieee118_highRE | highRE | 2 | 1186.10 | 1186.10 | 1186.10 | 1186.10 | ✓ |
 | ieee14 | main | 4 | 40.69 | 66.07 | 12.04 | 0.00 | ✓ |
 | ieee14 | stress | 12 | 104.32 | 123.07 | 21.74 | 0.00 | ✓ |
+| ieee14_5idc | main | 3 | 56.69 | 52.43 | 8.63 | 0.00 | ✓ |
+| ieee14_5idc | stress | 3 | 110.89 | 118.10 | 27.77 | 14.74 | ✓ |
 
 > 两种电网、两种工况下 C ≤ A 均成立；14 节点共享限额下 C 仍为 0.0001 MWh，B-AC（12.04 / 21.74 MWh）显著优于 B-Linear（66.07 / 123.07 MWh），说明 AC 感知规划的价值在统一限额下依然稳健。
 
@@ -373,9 +376,55 @@ Round 2 的 `qaware` 对照组把折减后的 AC 感知限额同时用于规划�
 
 > **机理解释（重要）**：在该变体下四组弃电差异仅 0.98 MWh（0.083% of A 组），且共同收敛到同一量级——弃电由 118 网架的外送通道能力决定，算力时空灵活性无法缓解。根因是负荷占比：14 节点真实化工况中算力负荷约占系统负荷 **13.2%**（13.5 MW 静态 + 20.7 MW 平均 IT），而 118 节点仅约 **4.0%**（169.7 MW），任务可迁移带来的功率重分布不足以改变潮流瓶颈。因此本文**不应**把 14 节点的灵活性收益外推到 118：规模算例的定位是“可解性 + 交流可执行性”，其消纳对比在中高渗透下由网架瓶颈主导，这一点与 §4.2 的共享限额结论一致。
 
+### 4.5 IEEE 14 节点 5-IDC 空间站点扩展（独立登记，稳健性对照）
+
+为检验 WP2/WP3 结论对**站点数量**的敏感性，新增独立登记的 5-IDC 变体：站点由 `[8, 3, 9]` 扩展为 `[8, 3, 9, 4, 14]`（Bus 4 主干枢纽、Bus 14 低压末端弱电压节点；避开风电直连 Bus 7，保留支路 14 压力口径）。作业集与 WP2 真实化 3-IDC **完全一致**（600 作业、663,040 GPU·h、+8 h 截止裕度、PUE 1.25、可迁移份额 0.70、迁移能力份额 0.20、迁移成本 0），仅站点归属由固定种子确定性重分配；A / B-Linear / C 与 B-AC 的执行语义、默认求解器与 min_migration 主并列规则均与 1721a18 主口径一致。配置、场景登记与全部产物写入独立路径（`config/case14_5idc.yaml`、`data/processed/scenario14_5idc.json`、`results/round3/case14_5idc/`），封版 3-IDC / 118 产物零改动。
+
+**空间重分配标定**：`seed = 168359`，规则 `RandomState(seed).choice(5, 600)`；种子经 0–199,999 扫描标定，先筛选 Bus 14 站点峰值 ≤ 11000 GPU·h/h 的承载可行种子，再取 Σ站点固定方案峰值最接近 3-IDC 72092.6977 GPU·h/h 者（达到 72092.2739，相对差 -5.9e-06）。由此 **总容量 90115.34 ≈ 3-IDC 90115.87 GPU·h**、**25% 静态基础负荷总量 13.5174 ≈ 13.5173 MW**、总作业需求 663040.0 GPU·h 均守恒。
+
+**逐站点核定（A 组固定方案，基础负荷 = 25% × 峰值 × κ）**
+
+| 站点 | Bus | 作业数 | GPU·h | 峰值 GPU·h/h | 容量 GPU·h/h | 基础负荷 MW |
+|---|---|---|---|---|---|---|
+| 0 | 8 | 136 | 196934.4 | 18676.58 | 23345.72 | 3.5019 |
+| 1 | 3 | 118 | 153120.6 | 16391.45 | 20489.31 | 3.0734 |
+| 2 | 9 | 117 | 141000.9 | 16198.86 | 20248.58 | 3.0373 |
+| 3 | 4 | 119 | 88109.9 | 13745.03 | 17181.29 | 2.5772 |
+| 4 | 14 | 110 | 83874.2 | 7080.36 | 8850.44 | 1.3276 |
+
+**四组策略（WP2 口径：默认求解器、min_migration、B-AC qaware 规划+冻结任务+真实限额执行；对照列为 3-IDC 同口径结果）**
+
+| 工况 | 策略 | 3-IDC 弃电 MWh | 5-IDC 弃电 MWh | Δ MWh | 排放 t | 成本 USD | 交流 | 轮次 |
+|---|---|---|---|---|---|---|---|---|
+| main | A | 38.6293 | 55.4868 | +16.8575 | 3166.2 | 302902.0 | ✓ | 3 |
+|  | B-Linear | 55.8615 | 45.9814 | -9.8801 | 3160.9 | 302480.2 | ✓ | 2 |
+|  | B-AC | 4.8557 | 1.0711 | -3.7846 | 3133.5 | 300601.8 | ✓ | 2 |
+|  | C | 0.0001 | 0.0000 | -0.0001 | 3132.9 | 300566.5 | ✓ | 4 |
+| stress | A | — | 105.0508 | — | 3196.6 | 304937.3 | ✓ | 4 |
+|  | B-Linear | 123.0091 | 105.3224 | -17.6867 | 3196.4 | 304970.2 | ✓ | 3 |
+|  | B-AC | 8.4463 | 10.4401 | +1.9938 | 3139.1 | 301018.5 | ✓ | 2 |
+|  | C | 0.0001 | 5.5933 | +5.5932 | 3136.2 | 300828.0 | ✓ | 4 |
+
+**共享收紧限额交叉检验**（四组策略共用同一套收紧限额；已追加至 `results/round3/shared_limit_all.csv`，grid=`ieee14_5idc`）
+
+| 工况 | 轮次 | A | B-Linear | B-AC | C | C ≤ A |
+|---|---|---|---|---|---|---|
+| main | 3 | 56.6919 | 52.4345 | 8.6344 | 0.0001 | ✓ |
+| stress | 3 | 110.8862 | 118.1007 | 27.7704 | 14.7357 | ✓ |
+
+> 共享限额下 5-IDC 的单调性 **C ≤ A 成立**；与 §4.2 的 14/118 节点协议一致（同一收紧限额向量下，双向闭环不劣于固定任务）。
+
+**可选 WP1 子集**：本次**按预算条款跳过**。`ho_00` 试算 2 个样本（A / B-AC / C-Rolling，默认求解器 + min_migration）平均 42 s/样本，外推 42 样本约 29.4 分钟（> 20 分钟预算），且第 3 个样本在退化 LP 上长时间未收敛；未保留半成品结果。3-IDC 的 WP1 主表见 §1，不受影响。
+
+**复核**：`verify_solution.py --round3` 已把 5-IDC 纳入派生复核（本轮输出写入 `results/round3/case14_5idc/verify_round3.json`，冻结区 `results/round3/verify_round3.json` 字节不变）：8 个执行解产物级重算（功率平衡/任务守恒/站点容量/迁移上限/锁定份额/交流潮流），存档与重算弃电差 ≤ 1e-4 MWh；共享限额单调性 C ≤ A 通过；5-IDC 派生复核结论 **全部通过**。
+
+> **机理解释与诚实记录（重要）**：5-IDC 是**空间扩展稳健性对照**，不是把“站点数”当因果处理——结果条件于登记的站点划分（固定种子）。主工况 A 组弃电 55.49 MWh，比 3-IDC 的 38.63 MWh +43.6%（B-Linear 由 55.86 变为 45.98 MWh）：Bus 8（光伏直连）站点在重分配后承担 29.7% 的作业需求（3-IDC 为 28.5%），光伏高峰时段的本地消纳份额变化，使固定任务基线的弃电水平移动；而 C 仍可把弃电压到 0.0000 MWh（3-IDC 0.0001）。压力工况下 5-IDC 四组**全部交流可行**（3-IDC 压力工况 A 数值求解失败、B-Linear 末轮交流失败），但 C 存在 **5.59 MWh 残余弃电**（3-IDC 为 0.0001）——弱电压末端 Bus 14 与支路 14 限额使双向闭环无法继续把弃电压到零，说明“C 归零”并非空间普遍性质，正文应表述为“在本文站点布局下”。
+
 ## 5. 独立复核
 
-复核脚本：`python code/verify_solution.py --round3`。结构检查覆盖 7 个结果文件；物理复核重算 11 组执行点。
+复核脚本：`python code/verify_solution.py --round3`。结构检查覆盖 8 个结果文件；物理复核重算 11 组执行点。
+
+> **零改动保护**：本轮 5-IDC 增量复核使用 `--out results/round3/case14_5idc/verify_round3.json`，封版复核产物 `results/round3/verify_round3.json` 保持字节不变；两处输出覆盖同一批 11 个执行点并均全部通过。
 
 | 结果文件 | 行数 | 一致 | 问题数 |
 |---|---|---|---|
@@ -386,6 +435,7 @@ Round 2 的 `qaware` 对照组把折减后的 AC 感知限额同时用于规划�
 | results/round3/baselines/summary.csv | 4 | ✓ | 0 |
 | results/round3/case118/summary.csv | 8 | ✓ | 0 |
 | results/round3/case118_highRE/summary.csv | 4 | ✓ | 0 |
+| results/round3/case14_5idc/summary.csv | 8 | ✓ | 0 |
 
 | 执行点 | 总体 | 功率平衡 | 任务守恒 | 截止期 | 站点容量 | 迁移上限 | 锁定份额 | 交流 | 重算 MWh | 存档 MWh |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -405,6 +455,8 @@ Round 2 的 `qaware` 对照组把折减后的 AC 感知限额同时用于规划�
 
 **Round 1/2 向后兼容**：`python code/check_backward_compat.py` 用当前代码按 Round 2 同口径（A 组自由解 → 成本/排放上限 → 六组重解）复跑规范六组，与 `results/round2/canonical/groups.csv` 逐值比对，**6/6 一致**（弃电与排放容差 0.0001）。
 
+> 本轮兼容性自检同样以 `--out` 写入独立路径，冻结区的 `results/round3/backward_compat_r2.json` 保持字节不变。
+
 | 工况 | 策略 | 弃电 MWh | 存档弃电 | 排放 t | 存档排放 | 一致 |
 |---|---|---|---|---|---|---|
 | main | A | 79.6445 | 79.6445 | 2986.0119 | 2986.0119 | ✓ |
@@ -422,6 +474,7 @@ Round 2 的 `qaware` 对照组把折减后的 AC 感知限额同时用于规划�
 - `sensitivity`：2 组未通过交流校核（AC_FAIL_AFTER_ROLLBACK），已在结果 CSV 中保留 `status` 字段，未丢弃。
 - `sensitivity`：19 组使用了数值兜底求解参数（ac_loop(default tiers)）。
 - `baselines`：1 组未通过交流校核（AC_FAIL_MAX_ROUNDS），已在结果 CSV 中保留 `status` 字段，未丢弃。
+- `case14_5idc`：2 组使用了数值兜底求解参数（ac_loop(default tiers)）。
 
 ## 7. 复跑与产物清单
 
@@ -431,6 +484,8 @@ python code/round3.py --what forecast             # WP1
 python code/round3.py --what realistic,ees        # WP2
 python code/round3.py --what sensitivity          # WP3
 python code/round3.py --what baseline,case118     # WP4
+python code/round3.py --what 5idc               # 5-IDC 扩展（四策略 + 共享限额）
+python code/round3.py --what 5idc-wp1           # 可选：5-IDC 的 WP1 子集
 python code/round3.py --what figures,report       # WP5
 python code/verify_solution.py --round3           # 独立复核
 ```
@@ -443,6 +498,8 @@ python code/verify_solution.py --round3           # 独立复核
 | WP3 敏感性 | results/round3/sensitivity/sensitivity_all.csv |
 | WP4 基线 | results/round3/baselines/summary.csv |
 | WP4 118 | results/round3/case118/{summary,convergence_log}.csv |
-| 复核 | results/round3/verify_round3.json |
+| 5-IDC 配置/登记 | config/case14_5idc.yaml → data/processed/scenario14_5idc{,_main,_stress}.json |
+| 5-IDC 结果 | results/round3/case14_5idc/{summary,shared_limit,wp1_10pct}.csv 及 8×4 审计产物 |
+| 复核 | results/round3/case14_5idc/verify_round3.json（冻结区 verify_round3.json 不变） |
 | 图 | results/round3/figures/fig_r3_1..5_{png,pdf} |
 | 窗口缓存 | data/processed/round3_windows.json |

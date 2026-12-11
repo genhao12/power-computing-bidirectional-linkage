@@ -1,0 +1,319 @@
+{
+  "created": "2026-12-11T16:57:28+0800",
+  "version": "round3-ieee14-5idc-v1",
+  "kind": "registered_spatial_site_expansion_variant",
+  "title": "IEEE 14 节点 5-IDC 空间站点扩展（3-IDC 稳健性对照，独立登记）",
+  "config": "config/case14_5idc.yaml",
+  "config_sha256": "a0f9754a23c3b6502d57fad9eff51f3b65a5c89782ee67bf13d03380e2125ecc",
+  "reference": {
+    "frozen_commit": "1721a18",
+    "parent_config": "config/case14_round3.yaml",
+    "parent_scenario": "data/processed/scenario_r3_main.json",
+    "solver_semantics": "Gurobi 默认求解器 + min_migration；B-AC = qaware 规划 + 冻结任务 + 真实限额执行",
+    "task_source": "data/processed/tasks.csv",
+    "task_source_sha256": "0a4ec607e3befea16e20d8d0786cecc6f7fb628f1b8b0b84ed279dc3f3811a1d"
+  },
+  "sites": [
+    8,
+    3,
+    9,
+    4,
+    14
+  ],
+  "dc_buses": [
+    7,
+    2,
+    8,
+    3,
+    13
+  ],
+  "added_sites": [
+    4,
+    14
+  ],
+  "excluded_sites": [
+    7
+  ],
+  "task_set": {
+    "n_tasks": 600,
+    "total_demand_gpuh": 663040.0,
+    "total_demand_mwh": 497.28,
+    "wait_margin_h": 8,
+    "kappa_mwh_per_gpuh": 0.00075,
+    "pue": 1.25,
+    "migratable_share": 0.7,
+    "migration_capacity_share": 0.2,
+    "migration_cost_usd_per_gpuh": 0.0,
+    "demand_unchanged": true
+  },
+  "assignment": {
+    "seed": 168359,
+    "rule": "RandomState(seed).choice(n_site, size=600) 均匀随机重分配；不改变作业的任何数值属性",
+    "mechanism": "种子由 0..199999 扫描标定：先在 Bus 14 站点峰值 <= 11000 GPU·h/h 的承载可行种子中筛选，再取 Σ站点固定方案峰值最接近 3-IDC 72092.697689 GPU·h/h 者",
+    "counts_by_site": [
+      136,
+      118,
+      117,
+      119,
+      110
+    ],
+    "demand_gpuh_by_site": [
+      196934.354312,
+      153120.583254,
+      141000.878806,
+      88109.948197,
+      83874.235431
+    ],
+    "demand_share_pct": [
+      29.7017,
+      23.0937,
+      21.2658,
+      13.2888,
+      12.65
+    ],
+    "sum_peak_gpuh": 72092.273894,
+    "target_sum_peak_gpuh": 72092.697689,
+    "abs_diff_gpuh": -0.423795,
+    "rel_diff": -5.878e-06,
+    "bus14_peak_gpuh": 7080.355721,
+    "bus14_peak_cap_gpuh": 11000.0,
+    "calibration_scan": {
+      "bounds": [
+        0,
+        199999
+      ],
+      "n_eligible": 23971,
+      "filter": "site4_peak_gpuh<=11000",
+      "top_candidates": [
+        {
+          "seed": 168359,
+          "sum_peak_gpuh": 72092.273894,
+          "site4_peak_gpuh": 7080.355721
+        },
+        {
+          "seed": 112430,
+          "sum_peak_gpuh": 72092.034287,
+          "site4_peak_gpuh": 9716.989976
+        },
+        {
+          "seed": 191383,
+          "sum_peak_gpuh": 72093.666632,
+          "site4_peak_gpuh": 9943.025126
+        },
+        {
+          "seed": 17150,
+          "sum_peak_gpuh": 72091.709463,
+          "site4_peak_gpuh": 10040.917284
+        },
+        {
+          "seed": 154689,
+          "sum_peak_gpuh": 72094.078427,
+          "site4_peak_gpuh": 9722.344381
+        }
+      ]
+    }
+  },
+  "per_site": [
+    {
+      "site": 0,
+      "bus": 8,
+      "dc_bus_index": 7,
+      "n_tasks": 136,
+      "demand_gpuh": 196934.354312,
+      "peak_gpuh": 18676.579159,
+      "capacity_gpuh": 23345.723948,
+      "base_load_mw": 3.5019,
+      "base_load_ratio_actual": 1.000011825
+    },
+    {
+      "site": 1,
+      "bus": 3,
+      "dc_bus_index": 2,
+      "n_tasks": 118,
+      "demand_gpuh": 153120.583254,
+      "peak_gpuh": 16391.446652,
+      "capacity_gpuh": 20489.308315,
+      "base_load_mw": 3.0734,
+      "base_load_ratio_actual": 1.000001221
+    },
+    {
+      "site": 2,
+      "bus": 9,
+      "dc_bus_index": 8,
+      "n_tasks": 117,
+      "demand_gpuh": 141000.878806,
+      "peak_gpuh": 16198.862574,
+      "capacity_gpuh": 20248.578218,
+      "base_load_mw": 3.0373,
+      "base_load_ratio_actual": 1.000004368
+    },
+    {
+      "site": 3,
+      "bus": 4,
+      "dc_bus_index": 3,
+      "n_tasks": 119,
+      "demand_gpuh": 88109.948197,
+      "peak_gpuh": 13745.029788,
+      "capacity_gpuh": 17181.287235,
+      "base_load_mw": 2.5772,
+      "base_load_ratio_actual": 1.000002683
+    },
+    {
+      "site": 4,
+      "bus": 14,
+      "dc_bus_index": 13,
+      "n_tasks": 110,
+      "demand_gpuh": 83874.235431,
+      "peak_gpuh": 7080.355721,
+      "capacity_gpuh": 8850.444651,
+      "base_load_mw": 1.3276,
+      "base_load_ratio_actual": 1.000025085
+    }
+  ],
+  "totals": {
+    "n_tasks": 600,
+    "total_demand_gpuh": 663040.0,
+    "peak_sum_gpuh": 72092.273894,
+    "capacity_sum_gpuh": 90115.342368,
+    "base_load_sum_mw": 13.5174,
+    "migration_capacity_gpuh": 18023.068474
+  },
+  "compare_3idc": {
+    "scenario": "data/processed/scenario_r3_main.json",
+    "sites": [
+      8,
+      3,
+      9
+    ],
+    "n_tasks": 600,
+    "total_demand_gpuh": 663040.0,
+    "peak_sum_gpuh": 72092.697689,
+    "capacity_sum_gpuh": 90115.872111,
+    "base_load_sum_mw": 13.5173,
+    "migration_capacity_gpuh": 18023.174422
+  },
+  "physics": {
+    "branch_rating": {
+      "margin": 1.3,
+      "floor_mva": 15.0
+    },
+    "stress": {
+      "branch": 14,
+      "limit_scale": 0.9
+    },
+    "ac_check": {
+      "vmin": 0.9,
+      "vmax": 1.1,
+      "check_buses": [
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dc_power_factor": 0.98,
+      "branch_ratio_tol": 0.005,
+      "voltage_tol_pu": 0.0
+    },
+    "solver": "gurobi-default",
+    "tie_break": "min_migration"
+  },
+  "scenarios": {
+    "main": {
+      "path": "data/processed/scenario14_5idc_main.json",
+      "sha256": "a4dc50dcff6a640b36b5c6c1e82dc7779c33c222c8431524798116f7c98ccac7",
+      "name": "main",
+      "n_tasks": 600,
+      "total_demand_gpuh": 663040.0,
+      "dc_buses": [
+        7,
+        2,
+        8,
+        3,
+        13
+      ],
+      "base_load_mw": [
+        3.5019,
+        3.0734,
+        3.0373,
+        2.5772,
+        1.3276
+      ],
+      "site_peak_fixed_gpuh": [
+        18676.579159,
+        16391.446652,
+        16198.862574,
+        13745.029788,
+        7080.355721
+      ],
+      "site_capacity_gpuh": [
+        23345.723948,
+        20489.308315,
+        20248.578218,
+        17181.287235,
+        8850.444651
+      ],
+      "migration_capacity_gpuh": 18023.068474,
+      "limit_changes": {},
+      "qaware_present": true
+    },
+    "stress": {
+      "path": "data/processed/scenario14_5idc_stress.json",
+      "sha256": "9ba284e39a9f33f3ead3aa202aec3319c845a31c75142d28803b0774e8dfc6fc",
+      "name": "stress",
+      "n_tasks": 600,
+      "total_demand_gpuh": 663040.0,
+      "dc_buses": [
+        7,
+        2,
+        8,
+        3,
+        13
+      ],
+      "base_load_mw": [
+        3.5019,
+        3.0734,
+        3.0373,
+        2.5772,
+        1.3276
+      ],
+      "site_peak_fixed_gpuh": [
+        18676.579159,
+        16391.446652,
+        16198.862574,
+        13745.029788,
+        7080.355721
+      ],
+      "site_capacity_gpuh": [
+        23345.723948,
+        20489.308315,
+        20248.578218,
+        17181.287235,
+        8850.444651
+      ],
+      "migration_capacity_gpuh": 18023.068474,
+      "limit_changes": {
+        "14": {
+          "branch": 14,
+          "scale": 0.9,
+          "from_mva": 22.9105,
+          "to_mva": 20.6194
+        }
+      },
+      "qaware_present": true
+    }
+  },
+  "checks": {
+    "n_tasks_unchanged": true,
+    "demand_unchanged": true,
+    "base_load_ratio_25pct": true,
+    "total_capacity_matches_3idc": true,
+    "total_capacity_rel_diff": -5.878e-06,
+    "bus14_hosting_cap_ok": true,
+    "sites_as_specified": true
+  },
+  "note": "独立登记变体：不动 config/case14_round3.yaml、results/round2/ 与 results/round3/ 的既有 3-IDC / 118 节点产物；5-IDC 全部新增产物写 results/round3/case14_5idc/。站点划分由固定种子确定，结果条件于该划分。"
+}

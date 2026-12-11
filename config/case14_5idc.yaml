@@ -1,0 +1,171 @@
+# IEEE 14 节点 Round 3 —— 5-IDC 空间站点扩展算例（稳健性对照，独立登记）
+# 在 config/case14_round3.yaml 的基础上只改三处：
+#   1. data_center.sites: [8, 3, 9] -> [8, 3, 9, 4, 14]
+#      新增 Bus 4（主干枢纽）与 Bus 14（低压末端弱电压节点）；避开风电直连 Bus 7，
+#      以保留支路 14（1-based，7-8，光伏外送通道）作为压力工况关键支路的瓶颈口径。
+#   2. data_center.base_load_mw: 由 5 站点 A 组固定方案峰值 × 25% × kappa 重新核定
+#      （见下方逐站点注释；总和 13.5174 MW，与 WP2 3-IDC 的 13.5173 MW 相差 1e-4 MW，
+#      差异仅来自 4 位小数取整）。
+#   3. 不设 solver 节：统一采用封版提交 1721a18 的主口径——Gurobi 默认求解器 +
+#      min_migration 主并列规则；B-AC 采用 qaware 规划、冻结任务、真实限额执行。
+# 作业集与 WP2 真实化 3-IDC 完全一致（600 作业、663,040 GPU·h、+8 h 截止裕度、
+# PUE=1.25（含在 kappa 内）、migratable_share=0.70、migration_capacity_share=0.20、
+# 迁移成本 0 USD/GPU·h 基线）；仅站点归属由固定随机种子确定性重分配，见 five_idc 节
+# 与 data/processed/scenario14_5idc.json。
+# 只读保护：本文件为 5-IDC 新增，config/case14.yaml 与 config/case14_round3.yaml 保持原样。
+version: "round3-ieee14-5idc-v1"
+
+runtime:
+  python_executable: "D:\\Anaconda\\python.exe"      # 环境专用，不入科学口径
+  gurobi_license_file: "D:\\Programs\\gurobi\\win64\\bin\\gurobi.lic"
+  solver: "gurobi"
+  time_limit_s: 300
+  threads: 8
+
+network:
+  case_m: "data/raw/matpower/case14.m"
+  branch_rating:
+    margin: 1.30
+    floor_mva: 15.0
+  slack_loss_reserve_mw: 25.0
+
+renewables:
+  wind_bus: 7
+  pv_bus: 8
+  wind_capacity_mw: 40.0
+  pv_capacity_mw: 40.0
+  profile_csv: "data/processed/re_profile.csv"
+
+data_center:
+  # 站点 0/1/2 沿用 3-IDC；3/4 为新增负荷节点（Bus 4 主干枢纽 / Bus 14 低压末端）
+  sites: [8, 3, 9, 4, 14]
+  kappa_mwh_per_gpuh: 0.00075     # (0.45+0.15) kW/卡 × PUE 1.25
+  # 25% × 固定方案并发峰值（site_peak_fixed_gpuh × kappa），seed=168359 重分配后核定：
+  #   站点0 Bus8  峰值 18676.5792 → 3.5019 MW
+  #   站点1 Bus3  峰值 16391.4467 → 3.0734 MW
+  #   站点2 Bus9  峰值 16198.8626 → 3.0373 MW
+  #   站点3 Bus4  峰值 13745.0298 → 2.5772 MW
+  #   站点4 Bus14 峰值  7080.3557 → 1.3276 MW
+  # 合计 13.5174 MW（3-IDC 为 13.5173 MW；站点峰值合计 72092.27 GPU·h，
+  # 与 3-IDC 的 72092.70 GPU·h 相对差 5.9e-6，即总容量 90115.34 ≈ 90115.87 GPU·h 一致）。
+  base_load_mw: [3.5019, 3.0734, 3.0373, 2.5772, 1.3276]
+  capacity_margin: 1.25
+  migratable_share: 0.70
+  migration_capacity_share: 0.20
+  capacity_basis: "fixed"
+  migration_cost_usd_per_gpuh: 0.0   # WP2 基线；扫描口径 0.005 / 0.02 见 round3 节
+
+# ------------------------------------------------------------------ 5-IDC 登记
+five_idc:
+  parent_config: "config/case14_round3.yaml"
+  parent_scenario: "data/processed/scenario_r3_main.json"
+  parent_sites: [8, 3, 9]
+  added_sites: [4, 14]
+  excluded_sites: [7]              # 风电直连节点：不作为算力站点，保留支路 14 瓶颈
+  registration: "data/processed/scenario14_5idc.json"
+  scenario_main: "data/processed/scenario14_5idc_main.json"
+  scenario_stress: "data/processed/scenario14_5idc_stress.json"
+  site_assignment_seed: 168359
+  site_assignment_rule: >
+    numpy.random.RandomState(seed).choice(5, size=600) 均匀随机重分配（不改变任何
+    作业属性：作业集/需求/释放/截止/固定窗口均与 tasks.csv 一致）。种子由 0..199999
+    扫描标定：在 Bus 14 站点固定方案峰值 <= 11000 GPU·h（弱电压末端承载约束）的
+    可行种子中，取 Σ站点固定方案峰值最接近 3-IDC 的 72092.697689 GPU·h 者
+    （seed=168359，Σpeak=72092.273894，相对差 5.9e-6），使 5-IDC 的总容量与
+    25% 静态基础负荷总量与 3-IDC 保持一致。
+  reference_sum_peak_gpuh: 72092.697689
+  achieved_sum_peak_gpuh: 72092.273894
+  # 标定扫描记录（0..199999，共 23971 个满足 Bus 14 承载约束的候选；取 Σpeak 最接近
+  # 3-IDC 者的前 5 名。最终采用 seed=168359，Σpeak 相对差 5.9e-6）：
+  seed_calibration_top:
+    - {seed: 168359, sum_peak_gpuh: 72092.273894, site4_peak_gpuh: 7080.355721}
+    - {seed: 112430, sum_peak_gpuh: 72092.034287, site4_peak_gpuh: 9716.989976}
+    - {seed: 191383, sum_peak_gpuh: 72093.666632, site4_peak_gpuh: 9943.025126}
+    - {seed: 17150, sum_peak_gpuh: 72091.709463, site4_peak_gpuh: 10040.917284}
+    - {seed: 154689, sum_peak_gpuh: 72094.078427, site4_peak_gpuh: 9722.344381}
+
+tasks:
+  csv: "data/processed/tasks.csv"
+  meta: "data/processed/tasks_meta.json"
+
+objective:
+  order: ["curtailment", "emissions", "cost"]
+  tol_curtailment_mwh: 0.0001
+  tol_emissions_tco2: 0.0001
+  cap_margin: 1.20
+
+grid_carbon:
+  gen_fuel: {"1": "coal", "2": "gas_cc", "3": "gas_ct", "6": "gas_ct", "8": "oil"}
+  factors_tco2_per_mwh: {coal: 1.005, gas_cc: 0.424, gas_ct: 0.60, oil: 0.755, hydro: 0.0}
+
+ac_check:
+  vmin: 0.90
+  vmax: 1.10
+  check_buses: [4, 5, 9, 10, 11, 12, 13, 14]
+  dc_power_factor: 0.98
+  branch_ratio_tol: 0.005
+  voltage_tol_pu: 0.0
+
+experiment:
+  horizon_h: 24
+  dt_h: 1.0
+  max_rounds: 12
+  rate_tighten_safety: 0.95
+  rollback_rate_scale: 0.90
+  cut_top_k: 5
+  cut_min_ratio: 1.05
+  cut_delta_mw: 10.0
+
+scenario:
+  main:
+    name: "main"
+    branch_limit_scale: {"*": 1.0}
+  stress:
+    name: "stress"
+    critical_branch: 14
+    limit_scale: 0.90
+
+calibration:
+  frozen: true
+  frozen_at: "2026-12-07"
+  chosen_margin: 1.30
+  chosen_stress_branch: 14
+  notes: >
+    Round 1 支路限额校准沿用（margin=1.30、floor=15 MVA；7-8 号支路为压力工况关键支路，
+    限额 ×0.90）。5-IDC 只改变站点选址与基础负荷核定，不重标定支路限额。
+
+# ---------------------------------------------------------------- Round 3 编排节
+# 与 case14_round3.yaml 保持一致，供 WP1 子集对照等复用。
+forecast:
+  rho: 0.7
+  nrmse_levels: [0.05, 0.10, 0.15]
+  nrmse_target: 0.10
+  seeds: [42, 43, 44]
+  dc_arrival_noise: 0.10
+  pv_night_floor: true
+
+rolling:
+  stride_h: 1
+  forecast_tail: "persistence"
+
+ees:
+  enabled: false
+  e_max_mwh: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p_max_mw: [0.0, 0.0, 0.0, 0.0, 0.0]
+  eta: 0.95
+  soc_min: 0.2
+  soc_max: 0.9
+  soc_init: 0.5
+  c_rate: 0.5
+
+round3:
+  root: "results/round3"
+  windows_n: 14
+  holdout_dir: "results/round2/holdout"
+  migration_costs: [0.0, 0.005, 0.02]
+  ees_scan_mwh: [0, 20, 40, 80, 120]
+  tou_prices_usd_per_mwh: [66.0, 125.0, 187.0]
+  carbon_price_usd_per_tco2: 70.0
+  case118_config: "config/case118.yaml"
+  case118_top_branches: 2
+  case118_stress_scale: 0.85

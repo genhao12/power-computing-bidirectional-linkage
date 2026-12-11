@@ -27,7 +27,14 @@ TOL = 1e-4
 GROUPS = ("A", "B", "C")
 
 
-def main():
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=OUT,
+                    help="复核输出 JSON 路径（默认 %s；5-IDC 增量运行用独立路径以保护冻结区）"
+                         % OUT)
+    args = ap.parse_args(argv)
+    out_path = args.out if os.path.isabs(args.out) else common.path(args.out)
     cfg = bi.load_config(common.path("config", "case14.yaml"))
     ref_path = common.path(REF)
     if not os.path.exists(ref_path):
@@ -74,8 +81,8 @@ def main():
                all_match=bool(ok_all), elapsed_s=round(time.time() - t0, 3), rows=rows,
                note=("Round 3 对 model.py/experiment.py 的扩展均为可选参数（默认关闭），"
                      "本检查证明默认参数下 Round 2 六组数值逐值不变。"))
-    common.dump_json(out, common.path(OUT))
-    print("[compat] %d/%d MATCH -> %s" % (out["n_match"], out["n_groups"], OUT))
+    common.dump_json(out, out_path)
+    print("[compat] %d/%d MATCH -> %s" % (out["n_match"], out["n_groups"], args.out))
     return 0 if ok_all else 1
 
 

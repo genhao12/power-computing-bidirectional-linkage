@@ -1,0 +1,98 @@
+{
+  "created": "2026-12-11T16:59:34+0800",
+  "grid": "ieee14_5idc",
+  "rows": [
+    {
+      "scenario": "main",
+      "strategy": "A",
+      "rounds": 3,
+      "curtail_mwh": 56.6919,
+      "curtail_rate_pct": 6.8251,
+      "ac_ok": true,
+      "ac_max_loading": 0.997108,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "rounds": 3,
+      "curtail_mwh": 52.4345,
+      "curtail_rate_pct": 6.3126,
+      "ac_ok": true,
+      "ac_max_loading": 0.989697,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "rounds": 3,
+      "curtail_mwh": 8.6344,
+      "curtail_rate_pct": 1.0395,
+      "ac_ok": true,
+      "ac_max_loading": 0.988762,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "main",
+      "strategy": "C",
+      "rounds": 3,
+      "curtail_mwh": 0.0001,
+      "curtail_rate_pct": 0.0,
+      "ac_ok": true,
+      "ac_max_loading": 1.002657,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "A",
+      "rounds": 3,
+      "curtail_mwh": 110.8862,
+      "curtail_rate_pct": 13.3495,
+      "ac_ok": true,
+      "ac_max_loading": 1.002529,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "rounds": 3,
+      "curtail_mwh": 118.1007,
+      "curtail_rate_pct": 14.2181,
+      "ac_ok": true,
+      "ac_max_loading": 1.002933,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "rounds": 3,
+      "curtail_mwh": 27.7704,
+      "curtail_rate_pct": 3.3433,
+      "ac_ok": true,
+      "ac_max_loading": 0.993148,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "stress",
+      "strategy": "C",
+      "rounds": 3,
+      "curtail_mwh": 14.7357,
+      "curtail_rate_pct": 1.774,
+      "ac_ok": true,
+      "ac_max_loading": 0.990814,
+      "basis": "shared_limits"
+    }
+  ],
+  "monotonic": {
+    "main": {
+      "a_mwh": 56.6919,
+      "c_mwh": 0.0001,
+      "monotonic": true
+    },
+    "stress": {
+      "a_mwh": 110.8862,
+      "c_mwh": 14.7357,
+      "monotonic": true
+    }
+  }
+}

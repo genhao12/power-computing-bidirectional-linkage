@@ -464,6 +464,45 @@ def build_tables(round2, groups, round3, dual):
             "tab:case118highre", "lrrrr",
             ["Case", "Curtailment (MWh)", "Rate (\\%)", "Rounds", "AC"], body,
             size="\\footnotesize"))
+    # ---- Table 12: IEEE 14 节点 5-IDC 空间站点扩展（独立登记）
+    c5 = round3.get("case14_5idc") or {}
+    c5_reg = c5.get("registration") or {}
+    c5_rows = c5.get("summary") or []
+    c5_sh = c5.get("shared") or []
+    real3 = {(r["scenario"], r["strategy"]): r
+             for r in (round3.get("realistic") or [])
+             if float(r.get("migration_cost_usd_per_gpuh", -1)) == 0.0}
+    if c5_rows and c5_reg:
+        asg = c5_reg.get("assignment") or {}
+        tot = c5_reg.get("totals") or {}
+        sh5 = {(r["scenario"], r["strategy"]): r for r in c5_sh}
+        body = []
+        for r in c5_rows:
+            st, sc = r["strategy"], r["scenario"]
+            r3 = real3.get((sc, st))
+            cur3 = None if r3 is None else r3.get("curtail_mwh")
+            d = (float(r["curtail_mwh"]) - float(cur3)
+                 if cur3 is not None and r.get("curtail_mwh") is not None
+                 and not pd.isna(cur3) else None)
+            srow = sh5.get((sc, st)) or {}
+            body.append("%s & %s & %s & %s & %s & %s & %d & %s \\\\" % (
+                sc, name.get(st, st), _f(cur3, 3), _f(r.get("curtail_mwh"), 3),
+                _f(d, 3), _f(srow.get("curtail_mwh"), 4),
+                int(r.get("rounds") or 0), "yes" if r.get("ac_ok") else "no"))
+        blocks.append(_tex_table(
+            "Registered 5-IDC spatial-site-expansion variant of the IEEE 14-bus case. "
+            "The job set (600 jobs, 663{,}040 GPU$\\cdot$h) is identical to the 3-IDC "
+            "realistic setting; only the site assignment is redistributed to "
+            "$[8,3,9,4,14]$ with a fixed calibrated seed (%s), preserving total capacity "
+            "(%.1f GPU$\\cdot$h) and the 25\\%% static base-load total. The 3-IDC column "
+            "repeats the realistic setting of Table~\\ref{tab:main}; the common-limit "
+            "column is the shared tightened-rating cross-check. $C\\leq A$ holds in both "
+            "conditions, but at the weak terminal bus the bidirectional strategy retains "
+            "a non-zero stressed-condition residual." % (
+                asg.get("seed"), float(tot.get("capacity_sum_gpuh") or 0.0)),
+            "tab:case14_5idc", "llrrrrrr",
+            ["Condition", "Strategy", "3-IDC (MWh)", "5-IDC (MWh)", "$\\Delta$ (MWh)",
+             "5-IDC common-limit (MWh)", "Rounds", "AC"], body, size="\\footnotesize"))
     return blocks
 
 
@@ -595,6 +634,52 @@ def build_numbers(round2, groups, round3, dual):
     for r in (hr.get("shared") or []):
         tag = "case118_highre_shared_%s" % r["strategy"].lower().replace("-", "_")
         nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
+    # IEEE 14 节点 5-IDC 空间站点扩展（独立登记）
+    c5 = round3.get("case14_5idc") or {}
+    c5_reg = c5.get("registration") or {}
+    if c5_reg:
+        asg = c5_reg.get("assignment") or {}
+        tot = c5_reg.get("totals") or {}
+        nums["case14_5idc_n_sites"] = len(c5_reg.get("sites") or [])
+        nums["case14_5idc_sites"] = ",".join(str(b) for b in (c5_reg.get("sites") or []))
+        nums["case14_5idc_seed"] = asg.get("seed")
+        nums["case14_5idc_sum_peak_gpuh"] = asg.get("sum_peak_gpuh")
+        nums["case14_5idc_total_capacity_gpuh"] = tot.get("capacity_sum_gpuh")
+        nums["case14_5idc_base_load_sum_mw"] = tot.get("base_load_sum_mw")
+        nums["case14_5idc_total_demand_gpuh"] = tot.get("total_demand_gpuh")
+    real3 = {(r["scenario"], r["strategy"]): r
+             for r in (round3.get("realistic") or [])
+             if float(r.get("migration_cost_usd_per_gpuh", -1)) == 0.0}
+    for r in (c5.get("summary") or []):
+        tag = "case14_5idc_%s_%s" % (r["scenario"],
+                                     r["strategy"].lower().replace("-", "_"))
+        if r.get("curtail_mwh") is not None:
+            nums[tag + "_curtail_mwh"] = round(float(r["curtail_mwh"]), 4)
+        if r.get("curtail_rate_pct") is not None:
+            nums[tag + "_curtail_rate_pct"] = round(float(r["curtail_rate_pct"]), 4)
+        if r.get("rounds") is not None:
+            nums[tag + "_rounds"] = int(r["rounds"])
+        nums[tag + "_ac_ok"] = bool(r.get("ac_ok"))
+        r3 = real3.get((r["scenario"], r["strategy"]))
+        if r3 is not None and pd.notna(r3.get("curtail_mwh")) and r.get("curtail_mwh") is not None:
+            nums[tag + "_delta_vs_3idc_mwh"] = round(
+                float(r["curtail_mwh"]) - float(r3["curtail_mwh"]), 4)
+    for r in (c5.get("shared") or []):
+        tag = "case14_5idc_shared_%s_%s" % (r["scenario"],
+                                            r["strategy"].lower().replace("-", "_"))
+        nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
+        nums[tag + "_rounds"] = r.get("rounds")
+        nums[tag + "_ac_ok"] = bool(r.get("ac_ok"))
+    wp1 = c5.get("wp1_10pct_summary") or {}
+    f5 = wp1.get("five_idc") or {}
+    if f5:
+        nums["case14_5idc_wp1_n_samples"] = f5.get("n_samples")
+        nums["case14_5idc_wp1_a_mean_mwh"] = f5.get("a_mean_mwh")
+        nums["case14_5idc_wp1_bac_mean_mwh"] = f5.get("b_ac_mean_mwh")
+        nums["case14_5idc_wp1_c_mean_mwh"] = f5.get("c_mean_mwh")
+        nums["case14_5idc_wp1_diff_mean_mwh"] = f5.get("diff_mean")
+        nums["case14_5idc_wp1_bac_ac_fail"] = f5.get("bac_ac_fail")
+        nums["case14_5idc_wp1_c_ac_fail"] = f5.get("c_ac_fail")
     return nums
 
 
