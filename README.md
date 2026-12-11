@@ -324,3 +324,18 @@ C-Rolling 逐时揭示真实风光、锁定已执行轨迹并对剩余时段联�
 - 碳强度基线使用 A 组首轮发电的逐时系统平均碳强度（全网统一），因工作区无节点碳流
   （CEF）矩阵；已在 `results/round3/baselines/baseline_meta.json` 登记口径。
 - 仓库根目录新增标准 MIT `LICENSE`（含第三方数据声明；Alibaba 轨迹与论文 PDF 不入库）。
+
+## 11. 第四轮（Round 4）：严密性强化包
+
+本节的数值由 `python code/round4.py --what report` 从 `results/round4/**` 与 `results/round4/verify_round4.json` 自动生成，禁止手工抄写。
+
+<!-- ROUND4:AUTO:BEGIN -->
+**Round 4 严密性强化包（4 项独立增量实验，`python code/round4.py --what report` 自动同步）**
+
+- **N-1 交流静态安全**：有效支路-小时 6840，覆盖率 15/16 案例；主工况 C 组 >100% 热稳定越限率 69.52%、>110% 为 38.16%；全策略最严重 N-1 负载率 1.868；电压越限率 0%（3-IDC 压力 A 组封版即无调度，已如实剔除）。
+- **动态 PUE 与基础负荷/MEF**：PUE(t) 均值 1.2500、区间 [1.15, 1.38]；主工况弃电 A 38.63→37.83、B-Linear 55.86→66.55、B-AC 4.86→1.44、C 0.0001→0.0000 MWh（基线→动态 PUE）。基础负荷 15/25/35% 扫描中主工况 A 组弃电 48.85/38.63/28.54 MWh。MEF 均值 0.790（平均碳强度 0.505 t/MWh）；MEF 开环计划在真实限额 AC 校核下不可行（负荷向低 MEF 时段集中，逐时峰值 67.6 MW），B-Carbon-avg 可行。
+- **非高斯爬坡误差（42 样本）**：A 均值 44.10、B-AC 16.47、C-Rolling 11.76 MWh；B-AC−C 配对差 4.71 MWh（95% CI [2.17, 7.64]，p=3.12e-05），高斯 AR(1) 参照为 3.90 MWh；B-AC/C 交流不可行 0/0 次。结论（C ≤ A、B-AC 劣于 C）不依赖高斯对称假设。
+- **B-SSP 两阶段随机规划（S=10，42 样本）**：A 44.10、B-AC 15.99、C-Rolling 12.05、B-SSP 11.97 MWh；B-SSP−B-AC 配对差 -4.02 MWh（95% CI [-6.42, -1.88]），B-SSP−C-Rolling -0.08 MWh；单样本平均 SSP 求解 1.73 s；AC 不可行 A/B-AC/C/B-SSP = 0/0/0/0。
+- **复核**：`verify_solution.py --round4` 28/28 项检查通过，产物级最大差 4.9e-05（容差 1e-4）；`--round3` 11/11、`check_backward_compat.py` 6/6 继续全部通过；冻结区零改动。
+
+<!-- ROUND4:AUTO:END -->

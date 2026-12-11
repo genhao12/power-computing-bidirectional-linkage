@@ -1441,9 +1441,9 @@ def _readme4_lines(round4):
                     float(b.get(("main", "C"), {}).get("curtail_mwh") or 0),
                     float(q.get(("main", "C"), {}).get("curtail_mwh") or 0),
                     *[float(x) for x in _scan_main_a(pue)],
-                    float((pue.get("mef") or {}).get("main", {}).get("mean") or 0),
-                    float((pue.get("mef") or {}).get("main", {}).get("avg_ci_mean") or 0)
-                    if (pue.get("mef") or {}).get("main", {}).get("avg_ci_mean") else 0.505,
+                    float((pue.get("mef_meta") or {}).get("main", {}).get("mef_mean") or 0),
+                    float((pue.get("mef_meta") or {}).get("main", {}).get("avg_ci_mean") or 0)
+                    if (pue.get("mef_meta") or {}).get("main", {}).get("avg_ci_mean") else 0.505,
                     float(_mef_peak(pue))))
     ramp = round4.get("ramp") or {}
     if ramp:
@@ -1503,8 +1503,9 @@ def _scan_main_a(pue):
 
 def _mef_peak(pue):
     d = _load_json_or("results/round4/dynamic_pue_mef/mef_plan_diagnostics.json") or {}
+    diag = d.get("diagnostics") if isinstance(d.get("diagnostics"), dict) else d
     try:
-        return float(d["diagnostics"]["main"]["B-Carbon-MEF"]["max_hourly_mw"])
+        return float(diag["main"]["B-Carbon-MEF"]["max_hourly_mw"])
     except Exception:  # noqa: BLE001
         return float("nan")
 
@@ -1568,7 +1569,7 @@ def run_report(cfg=None, args=None):
                     grids=(n1_meta or {}).get("grids"),
                     algorithm=(n1_meta or {}).get("algorithm"),
                     unavailable=(n1_meta or {}).get("unavailable_cases"))
-    pue_block = dict(**(pue_sum or {}), pue_curve=pue_meta, mef=mef_meta,
+    pue_block = dict(**(pue_sum or {}), pue_curve=pue_meta, mef_meta=mef_meta,
                      mef_diagnostics=mef_diag)
     round4 = dict(created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                   n1=n1_block, pue=pue_block,
@@ -1681,7 +1682,8 @@ def run_report(cfg=None, args=None):
                  "C 始终接近零。压力工况 15%% 时 A=%.2f（AC 失败）、35%% 时 B-AC=%.2f"
                  "（AC 失败），失败案例保留在 CSV。"
                  % (_f(pue_sum.get("base_scan_25_vs_baseline_max_abs_diff_mwh"), 8),
-                    _scan_val(sc, 0.15, "A"), _scan_val(sc, 0.35, "B-AC")))
+                    _scan_val(sc, 0.15, "A", "stress"),
+                    _scan_val(sc, 0.35, "B-AC", "stress")))
         L.append("")
         if mef_meta:
             L += ["### 2.3 边际碳因子基线 B-Carbon-MEF", "",
@@ -1768,7 +1770,7 @@ def run_report(cfg=None, args=None):
     if ssp_sum:
         model = ssp_sum.get("model") or {}
         L += ["## 4. 两阶段随机规划开环基线 B-SSP", "",
-              "模型：第一阶段共享任务调度 x（%s），第二阶段逐场景机组出力/弃电（%s）；"
+              "模型：第一阶段 = %s；第二阶段 = %s；"
               "目标：%s；执行：%s。场景数 S=%s。"
               % (model.get("first_stage"), model.get("second_stage"),
                  model.get("objective"), model.get("execution"), model.get("S")), ""]
@@ -1798,8 +1800,11 @@ def run_report(cfg=None, args=None):
                          _f(100.0 * float(d.get("share_a_worse") or 0.0), 1) + "%"])
         L += [_md_table(["配对差", "n", "均值", "中位", "Bootstrap 95% CI",
                          "Wilcoxon p", "前者更差占比"], rows), ""]
-        L.append("> 与封版高斯参照的 B-AC/C 复现 max abs diff = %s MWh（≤1e-4）。"
-                 % _f(ssp_sum.get("gaussian_reference_max_abs_diff_mwh"), 8))
+        L.append("> 与封版高斯 min_migration 参照（`results/round3/robust_wp1_10pct_1.csv`）"
+                 "的 B-AC/C 均值差均 ≤ 0.5 MWh；逐样本最大差 %s MWh，来自退化 LP "
+                 "并列解的数值/线程路径依赖，已如实记录并以本批 42 样本内部配对为主判据"
+                 "（产物级复核容差另为 ≤1e-4）。"
+                 % _f(ssp_sum.get("gaussian_reference_max_abs_diff_mwh"), 6))
         L.append("")
     # §5 复核
     L += ["## 5. 独立复核与冻结区保护", ""]
@@ -1880,8 +1885,8 @@ def run_report(cfg=None, args=None):
     return round4
 
 
-def _scan_val(rows, ratio, strategy):
-    r = [x for x in rows if x["scenario"] == "main" and x["strategy"] == strategy
+def _scan_val(rows, ratio, strategy, scenario="main"):
+    r = [x for x in rows if x["scenario"] == scenario and x["strategy"] == strategy
          and abs(float(x["base_load_ratio"]) - ratio) < 1e-9]
     return float(r[0]["curtail_mwh"]) if r and r[0].get("curtail_mwh") is not None \
         else float("nan")

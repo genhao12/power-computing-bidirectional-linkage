@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-11T18:25:32+0800",
+  "created": "2026-12-11T18:30:33+0800",
   "mode": "round4",
   "tol": 0.0001,
   "steps": {
@@ -365,6 +365,8 @@
       ],
       "all_ok": true,
       "n_samples": 42,
+      "max_artifact_diff": 4.889e-05,
+      "max_reference_diff": 0.0,
       "max_abs_diff": 4.889e-05
     },
     "ssp": {

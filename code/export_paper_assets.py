@@ -17,6 +17,7 @@ import json
 import os
 import sys
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -65,6 +66,21 @@ def _g(v, nd=4, dash="--"):
         return ("%%.%dg" % nd) % f
     except (TypeError, ValueError):
         return dash
+
+
+def _tex_p(p, dash="--"):
+    """LaTeX 科学计数法 p 值。"""
+    try:
+        v = float(p)
+    except (TypeError, ValueError):
+        return dash
+    if v != v:
+        return dash
+    if v < 1e-3:
+        exp = int(np.floor(np.log10(max(v, 1e-300))))
+        man = v / (10.0 ** exp)
+        return "$%.1f\\times10^{%d}$" % (man, exp)
+    return "%.3f" % v
 
 
 def _rate_pct(row, key="curtail_rate_pct", fallback="curtail_rate"):
@@ -522,7 +538,7 @@ def build_tables(round2, groups, round3, dual, round4=None):
             "(3-IDC and 5-IDC, main/stress, four strategies). Each in-service "
             "non-radial branch is outaged per hour and the AC power flow is re-solved. "
             "The radial branch 7--8 (which islands bus~8) is excluded by construction. "
-            "``$>100\\%%$''/``$>110\\%%$'' are the shares of N-1 cases with any branch "
+            "``$>100\\%$''/``$>110\\%$'' are the shares of N-1 cases with any branch "
             "loading above the threshold; ``V'' counts voltage violations outside "
             "0.90--1.10~pu. All N-1 flows converge; the network has no N-1 thermal "
             "margin under the calibrated ratings, independently of the task strategy.",
@@ -565,13 +581,13 @@ def build_tables(round2, groups, round3, dual, round4=None):
             "by a temperature-driven diurnal PUE(t) with exactly the same daily mean "
             "(IT energy unchanged), which re-orders B-Linear and B-AC but leaves the "
             "qualitative ranking and AC feasibility of the main condition unchanged. "
-            "Panel B sweeps the static base-load share (15/25/35\\%% of the fixed-plan "
+            "Panel B sweeps the static base-load share (15/25/35\\% of the fixed-plan "
             "peak); curtailment decreases monotonically with the load share.",
             "tab:r4pue", "lrrrrr",
             ["Strategy", "B0 (MWh)", "PUE(t) (MWh)", "$\\Delta$ (MWh)", "AC"], body,
             size="\\footnotesize"))
     # ---- Table 15: MEF 碳基线
-    mef_meta = pue.get("mef") or {}
+    mef_meta = pue.get("mef_meta") or {}
     if mef_meta:
         rows = pue.get("mef_rows") or []
         body = []
@@ -609,21 +625,19 @@ def build_tables(round2, groups, round3, dual, round4=None):
         body = []
         for s in ("A", "B-AC", "C-Rolling"):
             x = st.get(s) or {}
-            body.append("%s & %s & %s & %s & %s & %s & %s \\\\" % (
+            body.append("%s & %s & %s & %s & %s & -- & %s \\\\" % (
                 name.get(s, s), x.get("n_feasible"), _f(x.get("mean")),
-                _f(x.get("median")), _f(x.get("iqr")),
-                _f(100.0 * float(x.get("zero_share") or 0.0), 1),
-                x.get("n_ac_fail")))
+                _f(x.get("median")), _f(x.get("iqr")), x.get("n_ac_fail")))
         body.append("\\midrule")
         pj = ramp.get("paired") or {}
         for label, key in (("$B_{AC}-C$", "bac_minus_c"),
                            ("$B_{AC}-A$", "bac_minus_a"),
                            ("$C-A$", "c_minus_a")):
             d = pj.get(key) or {}
-            body.append("%s & %s & %s & %s & %s & %s & -- \\\\" % (
+            body.append("%s & %s & %s & %s & %s & [%s, %s] ($p=%s$) & -- \\\\" % (
                 label, d.get("n"), _f(d.get("mean")), _f(d.get("median")),
-                "[%s, %s]" % (_f(d.get("ci_lo")), _f(d.get("ci_hi"))),
-                _f(d.get("p_two"), 4)))
+                _f(d.get("iqr")), _f(d.get("ci_lo")), _f(d.get("ci_hi")),
+                _tex_p(d.get("p_two"))))
         ref = ramp.get("gaussian_reference") or {}
         ref_note = ""
         if ref:
@@ -632,15 +646,15 @@ def build_tables(round2, groups, round3, dual, round4=None):
                         "order of magnitude." % _f((ref.get("diff_bac_c") or {}).get("mean")))
         blocks.append(_tex_table(
             "Non-Gaussian forecast-error robustness on the 42-sample WP1 subset "
-            "(14 windows $\\times$ 3 seeds, exactly 10\\%% NRMSE). The error model "
+            "(14 windows $\\times$ 3 seeds, exactly 10\\% NRMSE). The error model "
             "combines a heavy-tailed Student-$t$ AR(1) driver (df = 4) with a "
             "ramp-phase lag (systematic under-shoot on |$\\Delta$cf| $\\geq$ 0.05). "
             "Estimates are means over AC-feasible samples; the paired rows report "
-            "bootstrap 95\\%% CIs (10{,}000 resamples) and two-sided Wilcoxon p-values."
+            "bootstrap 95\\% CIs (10{,}000 resamples) and two-sided Wilcoxon p-values."
             + ref_note,
             "tab:r4ramp", "lrrrrrr",
             ["Strategy", "Feasible $n$", "Mean (MWh)", "Median (MWh)", "IQR (MWh)",
-             "Zero share (\\%)", "AC fails"], body, size="\\footnotesize"))
+             "95\\% CI / $p$", "AC fails"], body, size="\\footnotesize"))
     # ---- Table 17: B-SSP
     ssp = r4.get("ssp") or {}
     if ssp:
@@ -656,9 +670,10 @@ def build_tables(round2, groups, round3, dual, round4=None):
                            ("$B_{SSP}-C$", "B-SSP_minus_C-Rolling"),
                            ("$B_{AC}-C$", "B-AC_minus_C-Rolling")):
             d = (ssp.get("paired") or {}).get(key) or {}
-            body.append("%s & %s & %s & %s & %s & [%s, %s] & -- \\\\" % (
+            body.append("%s & %s & %s & %s & %s & [%s, %s] ($p=%s$) & -- \\\\" % (
                 label, d.get("n"), _f(d.get("mean")), _f(d.get("median")),
-                _f(d.get("iqr")), _f(d.get("ci_lo")), _f(d.get("ci_hi"))))
+                _f(d.get("iqr")), _f(d.get("ci_lo")), _f(d.get("ci_hi")),
+                _tex_p(d.get("p_two"))))
         blocks.append(_tex_table(
             "Two-stage stochastic-programming open-loop baseline $B_{SSP}$ on the "
             "42-sample 10\\%% NRMSE subset. Stage~1 optimises a scenario-shared frozen "
@@ -671,7 +686,7 @@ def build_tables(round2, groups, round3, dual, round4=None):
             % ((ssp.get("model") or {}).get("S")),
             "tab:r4ssp", "lrrrrrr",
             ["Strategy", "Feasible $n$", "Mean (MWh)", "Median (MWh)", "IQR (MWh)",
-             "95\\% CI / paired diff", "AC fails"], body, size="\\footnotesize"))
+             "95\\% CI / $p$", "AC fails"], body, size="\\footnotesize"))
     return blocks
 
 
@@ -887,7 +902,7 @@ def build_numbers(round2, groups, round3, dual, round4=None):
             str(r["strategy"]).lower().replace("-", "_"))
         nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
         nums[tag + "_ac_ok"] = bool(r.get("ac_ok"))
-    mef_meta = pue.get("mef") or {}
+    mef_meta = pue.get("mef_meta") or {}
     if mef_meta:
         for sc in ("main", "stress"):
             mm = mef_meta.get(sc) or {}
