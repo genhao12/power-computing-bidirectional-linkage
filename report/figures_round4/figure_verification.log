@@ -1,0 +1,75 @@
+
+==============================================================================
+ROUND 4 FIGURE VERIFICATION LOG
+==============================================================================
+[PASS] fig_r4_1 layout (no text overlap/clipping)     clean  source=matplotlib renderer bbox check
+[PASS] fig_r4_1_uncertainty_ssp PDF exists & >10 kB   83611  source=file size
+[PASS] fig_r4_1_uncertainty_ssp PDF TrueType embedded (fonttype=42) FontFile2=4, Type3=0  source=pdf binary scan
+[PASS] fig_r4_1_uncertainty_ssp PNG exists & 600 dpi  4233x1863 @ 600 dpi  source=PIL image metadata
+[PASS] fig_r4_2 layout (no text overlap/clipping)     clean  source=matplotlib renderer bbox check
+[PASS] fig_r4_2_5idc_pue_baseload PDF exists & >10 kB 80337  source=file size
+[PASS] fig_r4_2_5idc_pue_baseload PDF TrueType embedded (fonttype=42) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_r4_2_5idc_pue_baseload PNG exists & 600 dpi 4233x1743 @ 600 dpi  source=PIL image metadata
+[PASS] fig_r4_3 layout (no text overlap/clipping)     clean  source=matplotlib renderer bbox check
+[PASS] fig_r4_3_mef_peaking PDF exists & >10 kB       57598  source=file size
+[PASS] fig_r4_3_mef_peaking PDF TrueType embedded (fonttype=42) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_r4_3_mef_peaking PNG exists & 600 dpi      4233x1743 @ 600 dpi  source=PIL image metadata
+[PASS] B-SSP mean curtailment (MWh)                   value=11.9691        expected=11.9691        tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] B-SSP IQR (MWh)                                value=2.9722         expected=2.9722         tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] B-SSP planning time (s)                        value=1.734          expected=1.734          tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] C-Rolling mean curtailment (MWh)               value=12.0508        expected=12.0508        tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] C-Rolling IQR (MWh)                            value=0.0008         expected=0.0008         tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] C-Rolling exec. time (s)                       value=28.339         expected=28.339         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] B-SSP - B-AC paired diff (MWh)                 value=-4.0181        expected=-4.0181        tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] B-SSP - B-AC p-value                           value=0.004985195813 expected=0.004985       tol=1e-05    source=wp1_ssp_baseline/summary.json
+[PASS] B-SSP - C paired diff (MWh)                    value=-0.0817        expected=-0.0817        tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] B-SSP vs C p-value                             value=0.2460864094   expected=0.24609        tol=0.0001   source=wp1_ssp_baseline/summary.json
+[PASS] Gaussian B-AC - C mean (MWh)                   value=3.9013         expected=3.9013         tol=0.0001   source=round3/robust_wp1_10pct_1.csv via ramp summary
+[PASS] Gaussian B-AC - C CI low (MWh)                 value=1.6358         expected=1.6358         tol=0.0001   source=round3/robust_wp1_10pct_1.csv via ramp summary
+[PASS] Gaussian B-AC - C CI high (MWh)                value=6.6124         expected=6.6124         tol=0.0001   source=round3/robust_wp1_10pct_1.csv via ramp summary
+[PASS] Gaussian B-AC - C p-value                      value=2.256335301e-05 expected=2.2563e-05     tol=1e-08    source=round3/robust_wp1_10pct_1.csv via ramp summary
+[PASS] Gaussian worse-share                           value=0.5476         expected=0.5476         tol=0.0001   source=round3/robust_wp1_10pct_1.csv via ramp summary
+[PASS] Non-Gaussian B-AC - C mean (MWh)               value=4.7107         expected=4.7107         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] Non-Gaussian B-AC - C CI low (MWh)             value=2.1716         expected=2.1716         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] Non-Gaussian B-AC - C CI high (MWh)            value=7.6444         expected=7.6444         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] Non-Gaussian B-AC - C p-value                  value=3.123479379e-05 expected=3.1235e-05     tol=1e-08    source=wp1_ramp_error/summary.json
+[PASS] Non-Gaussian worse-share                       value=0.5952         expected=0.5952         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] Non-Gaussian A/B-AC zero-share                 value=0.6429         expected=0.6429         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] Non-Gaussian C zero-share                      value=0.7143         expected=0.7143         tol=0.0001   source=wp1_ramp_error/summary.json
+[PASS] paper_numbers key: round4_ssp_b_ssp_mean_mwh   value=11.9691        expected=True           tol=exact    source=report/paper_numbers.json
+[PASS] paper_numbers key: round4_ssp_c_rolling_mean_mwh value=12.0508        expected=True           tol=exact    source=report/paper_numbers.json
+[PASS] paper_numbers key: round4_ssp_b_ac_mean_mwh    value=15.9872        expected=True           tol=exact    source=report/paper_numbers.json
+[PASS] paper_numbers key: round4_ramp_paired_bac_minus_c_mean value=4.7107         expected=True           tol=exact    source=report/paper_numbers.json
+[PASS] paper_numbers key: round4_mef_main_mean        value=0.790403       expected=True           tol=exact    source=report/paper_numbers.json
+[PASS] paper_numbers B-SSP mean                       value=11.9691        expected=11.9691        tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers MEF mean                         value=0.790403       expected=0.790403       tol=1e-08    source=report/paper_numbers.json
+[PASS] 3-IDC main C curtailment (MWh)                 value=0.0001         expected=0.0001         tol=0.0001   source=round3/realistic/summary.csv
+[PASS] 3-IDC stress B-Linear curtailment (MWh)        value=123.0091       expected=123.0091       tol=0.0001   source=round3/realistic/summary.csv
+[PASS] 5-IDC stress C curtailment (MWh)               value=5.5933         expected=5.5933         tol=0.0001   source=round3/case14_5idc/summary.csv
+[PASS] 5-IDC main A curtailment (MWh)                 value=55.4868        expected=55.4868        tol=0.0001   source=round3/case14_5idc/summary.csv
+[PASS] 5-IDC 8/8 AC feasible                          all ac_ok=True  source=round3/case14_5idc/summary.csv
+[PASS] Static PUE B-Linear curtailment (MWh)          value=55.8615        expected=55.8615        tol=0.0001   source=dynamic_pue_mef/summary.json
+[PASS] Dynamic PUE B-Linear curtailment (MWh)         value=66.5494        expected=66.5494        tol=0.0001   source=dynamic_pue_mef/summary.json
+[PASS] Dynamic PUE B-Linear delta (MWh)               value=10.6879        expected=10.6879        tol=0.0001   source=dynamic_pue_mef/summary.json
+[PASS] Dynamic PUE C curtailment (MWh)                value=0              expected=0              tol=0.0001   source=dynamic_pue_mef/summary.json
+[PASS] Base-load scan 15% A curtailment (MWh)         value=48.8548        expected=48.8548        tol=0.0001   source=dynamic_pue_mef/base_scan.csv
+[PASS] Base-load scan 25% A curtailment (MWh)         value=38.6293        expected=38.6293        tol=0.0001   source=dynamic_pue_mef/base_scan.csv
+[PASS] Base-load scan 35% A curtailment (MWh)         value=28.5361        expected=28.5361        tol=0.0001   source=dynamic_pue_mef/base_scan.csv
+[PASS] Avg CI mean (t/MWh)                            value=0.5045144583   expected=0.504514       tol=0.0001   source=dynamic_pue_mef/mef_meta.json
+[PASS] MEF main mean (t/MWh)                          value=0.7904029583   expected=0.790403       tol=0.0001   source=dynamic_pue_mef/mef_meta.json
+[PASS] MEF stress mean (t/MWh)                        value=0.798177875    expected=0.798178       tol=0.0001   source=dynamic_pue_mef/mef_meta.json
+[PASS] MEF main range max (t/MWh)                     value=0.923758       expected=0.923758       tol=0.0001   source=dynamic_pue_mef/mef_meta.json
+[PASS] MEF main range min (t/MWh)                     value=0.572395       expected=0.572395       tol=0.0001   source=dynamic_pue_mef/mef_meta.json
+[PASS] B-Carbon-MEF plan peak (MW)                    value=67.5869        expected=67.5869        tol=0.0001   source=dynamic_pue_mef/mef_plan_diagnostics.json
+[PASS] B-Carbon-MEF quoted peak 67.6 MW               value=67.5869        expected=67.6           tol=0.05     source=quoted in task spec (1-decimal)
+[PASS] B-Carbon-avg plan peak (MW)                    value=51.5505        expected=51.5505        tol=0.0001   source=dynamic_pue_mef/mef_plan_diagnostics.json
+[PASS] B-Carbon-avg quoted peak 51.6 MW               value=51.5505        expected=51.6           tol=0.05     source=quoted in task spec (1-decimal)
+[PASS] B-Carbon-MEF IT-power rebuild from execution artifacts max_abs_diff=9.80e-05 MW (exec-total minus base load)  source=round4 timeseries vs plan diagnostics
+[PASS] B-Carbon-MEF IT peak from both sources (MW)    value=67.586904      expected=67.5869        tol=0.0001   source=peak cross-check (<=1e-4)
+[PASS] B-Carbon-avg IT-power rebuild from execution artifacts max_abs_diff=4.04e-04 MW (exec-total minus base load)  source=round4 timeseries vs plan diagnostics
+[PASS] B-Carbon-avg IT peak from both sources (MW)    value=51.550557      expected=51.5505        tol=0.0001   source=peak cross-check (<=1e-4)
+[PASS] C-Rolling IT peak (MW)                         value=40.070126      expected=40.070126      tol=0.0001   source=round4 baseline/main_c_timeseries.csv
+[PASS] Static base load total (MW)                    value=13.5173        expected=13.5173        tol=0.0001   source=config/case14_round3.yaml (read-only)
+------------------------------------------------------------------------------
+SUMMARY: 68 checks, 0 failed, tolerance = 1e-04
+==============================================================================

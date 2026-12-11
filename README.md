@@ -339,3 +339,15 @@ C-Rolling 逐时揭示真实风光、锁定已执行轨迹并对剩余时段联�
 - **复核**：`verify_solution.py --round4` 28/28 项检查通过，产物级最大差 4.9e-05（容差 1e-4）；`--round3` 11/11、`check_backward_compat.py` 6/6 继续全部通过；冻结区零改动。
 
 <!-- ROUND4:AUTO:END -->
+
+### 11.1 图件（Round 4 + `case14_5idc`，`report/figures_round4/`）
+
+3 张双栏宽（7.1 in）出版级英文图件，每张同时输出矢量 PDF（`pdf.fonttype = 42`，TrueType 嵌入）与 600 dpi PNG；不覆盖 Round 3 的 5 组图件（`results/round3/figures/`）。
+
+| 图 | 内容 | 文件（PDF + 600 dpi PNG） |
+|---|---|---|
+| 图 1 | WP1 不确定性与随机规划权衡：42 样本 10% NRMSE 弃电（均值柱 + Bootstrap 95% CI，IQR 标注；B-SSP 11.97 MWh / 1.73 s vs C-Rolling 12.05 MWh / 28.3 s，p = 0.246；B-SSP−B-AC = −4.02 MWh，p = 0.0050），以及高斯 AR(1) vs 非高斯爬坡厚尾下 B-AC−C 配对差的稳健性（+3.90 vs +4.71 MWh） | `report/figures_round4/fig_r4_1_uncertainty_ssp.{pdf,png}` |
+| 图 2 | 空间扩展与物理真实性：(a) 3-IDC vs 5-IDC 主/压工况弃电对照（3-IDC 压力 A 不可行、B-Linear AC 失效；5-IDC 8/8 全可行，压力 C 残余 5.59 MWh）；(b) 静态 PUE=1.25 vs 动态 PUE(t)（B-Linear +10.69 MWh，C 仍 ≈0）；(c) 静态基础负荷 15/25/35% 敏感性（C ≈ 0 稳健） | `report/figures_round4/fig_r4_2_5idc_pue_baseload.{pdf,png}` |
+| 图 3 | 边际碳因子聚峰机理：(a) 平均碳强度（均值 0.505）vs 逐时 MEF（主/压均值 0.790/0.798，峰谷 0.92/0.57）的陡峭度差异；(b) 24 h 数据中心聚合 IT 功率（B-Carbon-avg 峰值 51.6 MW 可行、B-Carbon-MEF 峰值 67.6 MW 且 `RT_SOLVE_INFEASIBLE`、C 闭环峰值 40.1 MW 可行） | `report/figures_round4/fig_r4_3_mef_peaking.{pdf,png}` |
+
+生成与核对：`python code/plot_round4_figures.py`。绘图数值只读自 `results/round3/`、`results/round4/` 与 `report/paper_numbers.json`（仅 `config/case14_round3.yaml` 只读用于从执行态功率中扣除静态基础负荷以还原 IT 功率），采用色盲友好低饱和配色 + 斜线填充/线型/标记以兼容灰度打印；脚本末尾自动打印并落盘核对日志 `report/figures_round4/figure_verification.log`（68 项数值断言，容差 ≤ 1e-4，全部 PASS；另含版式无文字重叠/越界、PNG 600 dpi 与 PDF TrueType 嵌入检查，任一失败退出码非 0）。
