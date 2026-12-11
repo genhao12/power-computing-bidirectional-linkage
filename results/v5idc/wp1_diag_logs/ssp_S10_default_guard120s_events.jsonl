@@ -1,0 +1,11 @@
+{"phase": "start", "tag": "ssp_S10_default_guard120s", "cfg_solver": null, "threads": 8, "time_limit_s": 120, "ts": 1797001390.707}
+{"phase": "window_start", "window": "ho_00", "window_index": 0, "ts": 1797001390.765}
+{"phase": "scenario_done", "window": "ho_00", "elapsed": 0.012, "ts": 1797001390.777}
+{"phase": "a_rt_start", "window": "ho_00", "ts": 1797001390.777}
+{"phase": "a_rt_done", "window": "ho_00", "elapsed": 0.702, "curt": 167.4121, "status": "AC_PASS", "ts": 1797001391.479}
+{"phase": "sample_start", "tag": "ho_00_seed42", "ts": 1797001391.479}
+{"phase": "da_ready", "tag": "ho_00_seed42", "elapsed": 0.333, "ts": 1797001391.813}
+{"phase": "a_da_done", "tag": "ho_00_seed42", "elapsed": 1.089, "curt": 119.8982, "ts": 1797001392.902}
+{"phase": "ssp_done", "tag": "ho_00_seed42", "elapsed": 2.491, "status": null, "ts": 1797001395.394}
+{"phase": "sample_done", "tag": "ho_00_seed42", "t_ssp_solve": 2.491, "t_sample_total": 3.915, "ts": 1797001395.394}
+{"phase": "end", "tag": "ssp_S10_default_guard120s", "wall_s": 4.69, "ts": 1797001395.396}

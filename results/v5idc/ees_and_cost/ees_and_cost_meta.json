@@ -1,0 +1,34 @@
+{
+  "target_curtailment_mwh": 0.0,
+  "equivalent_ees_mwh": {
+    "A": null,
+    "B-Linear": null
+  },
+  "ees_scan_mwh": [
+    0.0,
+    20.0,
+    40.0,
+    80.0,
+    120.0
+  ],
+  "migration_costs_usd_per_gpuh": [
+    0.0,
+    0.005,
+    0.02
+  ],
+  "ees_params": {
+    "eta": 0.95,
+    "soc_min": 0.2,
+    "soc_max": 0.9,
+    "soc_init": 0.5
+  },
+  "created": "2026-12-11T22:42:02+0800",
+  "grid": "ieee14_5idc",
+  "tie_break": "min_migration",
+  "note": "统一主口径：默认求解器 + min_migration；开环策略 qaware 规划 -> 冻结任务 -> 真实限额 AC 执行",
+  "equivalent_ees_extrapolated_mwh": {
+    "A": 206.93,
+    "B-Linear": 129.95
+  },
+  "equivalent_ees_note": "扫描上限 120 MWh 内未达无储能 C 弃电水平；extrapolated 为末段斜率线性外推，仅供参考"
+}

@@ -1,0 +1,47 @@
+{
+  "scenario": "sens_branch_limit_scale_0.9",
+  "strategy": "A",
+  "status": "AC_PASS",
+  "curtail_mwh": 105.050514,
+  "avail_mwh": 830.63808,
+  "wind_used_mwh": 427.536457,
+  "pv_used_mwh": 298.051109,
+  "emissions_tco2": 3196.5778908731354,
+  "cost_usd": 304937.3184991422,
+  "rounds": 4,
+  "ac_ok": true,
+  "ac": {
+    "ok": true,
+    "n_hours": 24,
+    "converged_hours": 24,
+    "n_branch_violations": 0,
+    "n_voltage_violations": 0,
+    "n_gen_violations": 0,
+    "max_loading": 1.0024456955609549,
+    "worst_hour": 7,
+    "min_load_bus_vm": 1.0183455530402445,
+    "max_load_bus_vm": 1.0586897129970454,
+    "avg_loss_mw": 3.61133434884542,
+    "hours_nonconverged": 0
+  },
+  "caps": {
+    "cost": 365930.1992345666,
+    "emissions": 3836.0492383036944
+  },
+  "limit_changes": {},
+  "dc_energy_by_site_gpuh": [
+    196934.354312,
+    153120.583254,
+    141000.878806,
+    88109.948197,
+    83874.235431
+  ],
+  "meta": {
+    "dim": "branch_limit_scale",
+    "param_value": 0.9,
+    "solver": "default",
+    "tie_break": "min_migration",
+    "ees_mwh_total": 0.0,
+    "migration_cost": 0.0
+  }
+}

@@ -1,0 +1,18 @@
+{"phase": "start", "tag": "param_dual_simplex", "cfg_solver": {"Method": 1, "Seed": 42}, "threads": 8, "time_limit_s": 300, "ts": 1797000950.669}
+{"phase": "window_start", "window": "ho_00", "window_index": 0, "ts": 1797000950.729}
+{"phase": "scenario_done", "window": "ho_00", "elapsed": 0.011, "ts": 1797000950.74}
+{"phase": "a_rt_start", "window": "ho_00", "ts": 1797000950.74}
+{"phase": "a_rt_done", "window": "ho_00", "elapsed": 0.837, "curt": 167.412, "status": "AC_PASS", "ts": 1797000951.578}
+{"phase": "sample_start", "tag": "ho_00_seed44", "ts": 1797000951.578}
+{"phase": "da_ready", "tag": "ho_00_seed44", "elapsed": 0.393, "ts": 1797000951.971}
+{"phase": "a_da_done", "tag": "ho_00_seed44", "elapsed": 0.693, "curt": 140.8462, "ts": 1797000952.664}
+{"phase": "A_start", "tag": "ho_00_seed44", "ts": 1797000952.664}
+{"phase": "A_done", "tag": "ho_00_seed44", "elapsed": 0.842, "curt": 167.2031, "status": "AC_PASS", "ts": 1797000953.506}
+{"phase": "B-AC_plan_start", "tag": "ho_00_seed44", "ts": 1797000953.506}
+{"phase": "B-AC_plan_done", "tag": "ho_00_seed44", "elapsed": 1.468, "status": "OPTIMAL", "da_curt": 101.2781, "ts": 1797000954.974}
+{"phase": "B-AC_rt_start", "tag": "ho_00_seed44", "ts": 1797000954.974}
+{"phase": "B-AC_rt_done", "tag": "ho_00_seed44", "elapsed": 1.006, "curt": 132.8563, "status": "AC_PASS", "ts": 1797000955.98}
+{"phase": "C_start", "tag": "ho_00_seed44", "ts": 1797000955.98}
+{"phase": "C_done", "tag": "ho_00_seed44", "elapsed": 31.042, "curt": 129.8481, "status": "ROLLING_OK", "ts": 1797000987.022}
+{"phase": "sample_done", "tag": "ho_00_seed44", "t_A": 0.841862678527832, "t_Bplan": 1.4682002067565918, "t_B": 1.00608229637146, "t_C": 31.041918754577637, "t_sample_total": 36.355, "ts": 1797000987.023}
+{"phase": "end", "tag": "param_dual_simplex", "wall_s": 36.356, "ts": 1797000987.024}

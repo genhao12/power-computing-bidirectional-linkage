@@ -1,0 +1,47 @@
+{
+  "scenario": "sens_deadline_slack_h_12",
+  "strategy": "C",
+  "status": "AC_PASS",
+  "curtail_mwh": 2e-06,
+  "avail_mwh": 830.63808,
+  "wind_used_mwh": 532.586959,
+  "pv_used_mwh": 298.05112,
+  "emissions_tco2": 3132.875807828066,
+  "cost_usd": 300569.17276121076,
+  "rounds": 4,
+  "ac_ok": true,
+  "ac": {
+    "ok": true,
+    "n_hours": 24,
+    "converged_hours": 24,
+    "n_branch_violations": 0,
+    "n_voltage_violations": 0,
+    "n_gen_violations": 0,
+    "max_loading": 0.9973512871589715,
+    "worst_hour": 3,
+    "min_load_bus_vm": 1.0195119944307038,
+    "max_load_bus_vm": 1.0608844273460971,
+    "avg_loss_mw": 3.4905288541438844,
+    "hours_nonconverged": 0
+  },
+  "caps": {
+    "cost": 363479.33012431493,
+    "emissions": 3799.388245699498
+  },
+  "limit_changes": {},
+  "dc_energy_by_site_gpuh": [
+    196934.354296,
+    153120.583268,
+    141000.878803,
+    88109.948188,
+    83874.235444
+  ],
+  "meta": {
+    "dim": "deadline_slack_h",
+    "param_value": 12.0,
+    "solver": "default",
+    "tie_break": "min_migration",
+    "ees_mwh_total": 0.0,
+    "migration_cost": 0.0
+  }
+}

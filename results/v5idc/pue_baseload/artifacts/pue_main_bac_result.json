@@ -1,0 +1,18 @@
+{
+  "scenario": "pue_main",
+  "strategy": "B-AC",
+  "status": "RT_SOLVE_INFEASIBLE",
+  "ac_ok": false,
+  "curtail_mwh": null,
+  "caps": {
+    "cost": 363379.97001924546,
+    "emissions": 3798.016126852635
+  },
+  "extra": {
+    "pue": "dynamic",
+    "solver": "default",
+    "tie_break": "min_migration",
+    "ees_mwh_total": 0.0,
+    "migration_cost": 0.0
+  }
+}

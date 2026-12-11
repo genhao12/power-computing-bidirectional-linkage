@@ -1,0 +1,42 @@
+{
+  "tag": "param_dual_simplex",
+  "results": [
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 44,
+      "t_prep": 0.693,
+      "a_da_curtail": 140.8462,
+      "caps_da": {
+        "cost": 360104.298938952,
+        "emissions": 3751.348709837129
+      },
+      "caps_rt": {
+        "cost": 358236.9329848878,
+        "emissions": 3724.20954591217
+      },
+      "t_A": 0.841862678527832,
+      "t_Bplan": 1.4682002067565918,
+      "t_B": 1.00608229637146,
+      "t_C": 31.041918754577637,
+      "A_curtail": 167.2031,
+      "A_status": "AC_PASS",
+      "A_ac_ok": true,
+      "A_cost": 298517.954,
+      "A_emissions": 3103.3826,
+      "B-AC_curtail": 132.8563,
+      "B-AC_status": "AC_PASS",
+      "B-AC_ac_ok": true,
+      "B-AC_cost": 297088.424,
+      "B-AC_emissions": 3082.7745,
+      "C-Rolling_curtail": 129.8481,
+      "C-Rolling_status": "ROLLING_OK",
+      "C-Rolling_ac_ok": true,
+      "C-Rolling_cost": 296906.904,
+      "C-Rolling_emissions": 3080.9697,
+      "t_sample_total": 36.355
+    }
+  ],
+  "wall_s": 36.357,
+  "completed": true
+}

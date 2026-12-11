@@ -1,0 +1,55 @@
+{
+  "scenario": "baselines_stress",
+  "strategy": "B-Carbon-MEF",
+  "status": "ROLLBACK_SOLVE_INFEASIBLE",
+  "curtail_mwh": 4.7e-05,
+  "avail_mwh": 830.63808,
+  "wind_used_mwh": 532.586934,
+  "pv_used_mwh": 298.0511,
+  "emissions_tco2": 3166.124518537993,
+  "cost_usd": 299232.6371912543,
+  "rounds": 14,
+  "ac_ok": false,
+  "ac": {
+    "ok": false,
+    "n_hours": 24,
+    "converged_hours": 24,
+    "n_branch_violations": 3,
+    "n_voltage_violations": 0,
+    "n_gen_violations": 0,
+    "max_loading": 1.0365867276099174,
+    "worst_hour": 12,
+    "min_load_bus_vm": 1.0159383166720197,
+    "max_load_bus_vm": 1.0601948926434404,
+    "avg_loss_mw": 3.474029547616766,
+    "hours_nonconverged": 0
+  },
+  "caps": {
+    "cost": 365930.17511968093,
+    "emissions": 3836.0485386408877
+  },
+  "limit_changes": {
+    "14": {
+      "branch": 14,
+      "scale": 0.9,
+      "from_mva": 22.9105,
+      "to_mva": 20.6194
+    }
+  },
+  "dc_energy_by_site_gpuh": [
+    367752.770179,
+    76359.882121,
+    116176.931279,
+    61956.713074,
+    40793.703348
+  ],
+  "meta": {
+    "role": "external",
+    "da_curtail_mwh": 6.4372,
+    "plan_cost_usd": 183715.284,
+    "solver": "default",
+    "tie_break": "min_migration",
+    "ees_mwh_total": 0.0,
+    "migration_cost": 0.0
+  }
+}

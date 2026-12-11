@@ -1,0 +1,13 @@
+{
+  "windows": [
+    0,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "guard_time_limit_s": 120,
+  "tag": "six_default_guard120s"
+}

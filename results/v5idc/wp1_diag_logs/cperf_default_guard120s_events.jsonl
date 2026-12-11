@@ -1,0 +1,12 @@
+{"phase": "start", "tag": "cperf_default_guard120s", "cfg_solver": null, "threads": 8, "time_limit_s": 120, "ts": 1797001356.587}
+{"phase": "window_start", "window": "ho_00", "window_index": 0, "ts": 1797001356.642}
+{"phase": "scenario_done", "window": "ho_00", "elapsed": 0.012, "ts": 1797001356.655}
+{"phase": "a_rt_start", "window": "ho_00", "ts": 1797001356.656}
+{"phase": "a_rt_done", "window": "ho_00", "elapsed": 0.662, "curt": 167.4121, "status": "AC_PASS", "ts": 1797001357.317}
+{"phase": "sample_start", "tag": "ho_00_seed42", "ts": 1797001357.317}
+{"phase": "da_ready", "tag": "ho_00_seed42", "elapsed": 0.336, "ts": 1797001357.653}
+{"phase": "a_da_done", "tag": "ho_00_seed42", "elapsed": 0.673, "curt": 167.4121, "ts": 1797001358.327}
+{"phase": "C_perfect_start", "tag": "ho_00_seed42", "ts": 1797001358.328}
+{"phase": "C_perfect_done", "tag": "ho_00_seed42", "elapsed": 29.946, "curt": 129.7488, "ts": 1797001388.273}
+{"phase": "sample_done", "tag": "ho_00_seed42", "t_C_perfect": 29.946, "t_sample_total": 30.956, "ts": 1797001388.273}
+{"phase": "end", "tag": "cperf_default_guard120s", "wall_s": 31.688, "ts": 1797001388.274}

@@ -1,0 +1,28 @@
+{
+  "tag": "ssp_S10_guard",
+  "results": [
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 42,
+      "t_prep": 1.256,
+      "a_da_curtail": 119.8982,
+      "caps_da": {
+        "cost": 358584.38792629424,
+        "emissions": 3729.3381315819556
+      },
+      "caps_rt": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "t_ssp_solve": 2.408,
+      "ssp_status": "OPTIMAL",
+      "ssp_curtail": null,
+      "ssp_S": 10,
+      "t_stage2": 0,
+      "t_sample_total": 4.007
+    }
+  ],
+  "wall_s": 4.751,
+  "completed": true
+}

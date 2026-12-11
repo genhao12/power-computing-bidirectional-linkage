@@ -1,0 +1,13 @@
+﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,module,wall_s,solver,tie_break,migration_cost_usd_per_gpuh,ees_mwh_total,base_load_ratio
+AC_PASS,null,61.897446,7.4518,3092.152,297773.9,1.0,True,4,,-0.0,-0.0,0.998791,1.01901,1.06027,1.257,base15,A,pue_baseload,3.129,default,min_migration,0.0,0.0,0.15
+AC_PASS,null,56.292358,6.777,3088.789,297544.527,1.0,True,2,,0.0,0.0,1.000955,1.01933,1.06184,1.881,base15,B-Linear,pue_baseload,3.579,default,min_migration,0.0,0.0,0.15
+AC_PASS,ac_loop(default tiers),0.973382,0.1172,3055.5976,295237.187,1.0,True,2,,19525.848,0.0,0.997446,1.02019,1.06198,0.334,base15,B-AC,pue_baseload,4.261,default,min_migration,0.0,0.0,0.15
+AC_PASS,null,0.0001,0.0,3055.0136,295180.972,1.0,True,4,,18843.083,0.0,0.987319,1.02039,1.0619,7.706,base15,C,pue_baseload,10.757,default,min_migration,0.0,0.0,0.15
+AC_PASS,null,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,0.868,base25,A,pue_baseload,2.276,default,min_migration,0.0,0.0,0.25
+AC_PASS,null,45.981395,5.5357,3160.8887,302480.156,1.0,True,2,,0.0,0.0,0.992076,1.01883,1.06073,2.234,base25,B-Linear,pue_baseload,4.114,default,min_migration,0.0,0.0,0.25
+AC_PASS,ac_loop(default tiers),1.071085,0.1289,3133.5184,300601.81,1.0,True,2,,2434.114,0.0,1.00114,1.01948,1.0608,0.331,base25,B-AC,pue_baseload,4.599,default,min_migration,0.0,0.0,0.25
+AC_PASS,null,2e-06,0.0,3132.8758,300566.539,1.0,True,4,,0.0,0.0,1.002802,1.01931,1.0608,8.552,base25,C,pue_baseload,11.893,default,min_migration,0.0,0.0,0.25
+AC_PASS,null,51.19869,6.1638,3242.2241,308110.686,1.0,True,5,,0.0,0.0,1.003581,1.01845,1.05777,1.587,base35,A,pue_baseload,4.024,default,min_migration,0.0,0.0,0.35
+AC_PASS,null,36.186658,4.3565,3233.5145,307455.319,1.0,True,3,,0.0,0.0,0.993669,1.01884,1.05959,2.174,base35,B-Linear,pue_baseload,4.877,default,min_migration,0.0,0.0,0.35
+AC_PASS,ac_loop(default tiers),0.988241,0.119,3211.4679,305978.35,1.0,True,2,,0.0,0.0,1.003377,1.01882,1.0596,0.362,base35,B-AC,pue_baseload,4.714,default,min_migration,0.0,0.0,0.35
+AC_PASS,null,0.0,0.0,3210.7352,305948.115,1.0,True,3,,0.0,0.0,0.993533,1.01886,1.05956,5.641,base35,C,pue_baseload,7.907,default,min_migration,0.0,0.0,0.35

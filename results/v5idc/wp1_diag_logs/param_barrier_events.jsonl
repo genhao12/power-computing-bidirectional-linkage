@@ -1,0 +1,18 @@
+{"phase": "start", "tag": "param_barrier", "cfg_solver": {"Method": 2, "Seed": 42}, "threads": 8, "time_limit_s": 300, "ts": 1797000583.966}
+{"phase": "window_start", "window": "ho_00", "window_index": 0, "ts": 1797000584.055}
+{"phase": "scenario_done", "window": "ho_00", "elapsed": 0.014, "ts": 1797000584.069}
+{"phase": "a_rt_start", "window": "ho_00", "ts": 1797000584.069}
+{"phase": "a_rt_done", "window": "ho_00", "elapsed": 0.856, "curt": 167.4123, "status": "AC_PASS", "ts": 1797000584.926}
+{"phase": "sample_start", "tag": "ho_00_seed44", "ts": 1797000584.926}
+{"phase": "da_ready", "tag": "ho_00_seed44", "elapsed": 0.419, "ts": 1797000585.344}
+{"phase": "a_da_done", "tag": "ho_00_seed44", "elapsed": 0.872, "curt": 140.8475, "ts": 1797000586.216}
+{"phase": "A_start", "tag": "ho_00_seed44", "ts": 1797000586.217}
+{"phase": "A_done", "tag": "ho_00_seed44", "elapsed": 0.814, "curt": 167.2031, "status": "AC_PASS", "ts": 1797000587.031}
+{"phase": "B-AC_plan_start", "tag": "ho_00_seed44", "ts": 1797000587.031}
+{"phase": "B-AC_plan_done", "tag": "ho_00_seed44", "elapsed": 1.381, "status": "OPTIMAL", "da_curt": 101.2781, "ts": 1797000588.412}
+{"phase": "B-AC_rt_start", "tag": "ho_00_seed44", "ts": 1797000588.412}
+{"phase": "B-AC_rt_done", "tag": "ho_00_seed44", "elapsed": 1.011, "curt": 132.6674, "status": "AC_PASS", "ts": 1797000589.423}
+{"phase": "C_start", "tag": "ho_00_seed44", "ts": 1797000589.423}
+{"phase": "C_done", "tag": "ho_00_seed44", "elapsed": 32.247, "curt": 129.5746, "status": "ROLLING_OK", "ts": 1797000621.67}
+{"phase": "sample_done", "tag": "ho_00_seed44", "t_A": 0.8138220310211182, "t_Bplan": 1.3807733058929443, "t_B": 1.0110886096954346, "t_C": 32.24666237831116, "t_sample_total": 37.704, "ts": 1797000621.67}
+{"phase": "end", "tag": "param_barrier", "wall_s": 37.706, "ts": 1797000621.671}

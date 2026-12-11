@@ -1,0 +1,87 @@
+{
+  "tie_breaks": [
+    "none",
+    "min_migration",
+    "max_migration"
+  ],
+  "solvers": [
+    {
+      "name": "default",
+      "params": null
+    },
+    {
+      "name": "barrier",
+      "params": {
+        "Method": 2,
+        "Seed": 42
+      }
+    }
+  ],
+  "n_runs": 48,
+  "intervals": {
+    "main": {
+      "A": {
+        "n": 6,
+        "min_mwh": 55.4868,
+        "max_mwh": 55.5111,
+        "mean_mwh": 55.4991,
+        "ac_feasible": 6
+      },
+      "B-Linear": {
+        "n": 6,
+        "min_mwh": 43.1474,
+        "max_mwh": 75.6336,
+        "mean_mwh": 54.2664,
+        "ac_feasible": 6
+      },
+      "B-AC": {
+        "n": 6,
+        "min_mwh": 0.0,
+        "max_mwh": 1.0932,
+        "mean_mwh": 0.7214,
+        "ac_feasible": 6
+      },
+      "C": {
+        "n": 6,
+        "min_mwh": 0.0,
+        "max_mwh": 0.0001,
+        "mean_mwh": 0.0001,
+        "ac_feasible": 6
+      }
+    },
+    "stress": {
+      "A": {
+        "n": 6,
+        "min_mwh": 105.0498,
+        "max_mwh": 105.0508,
+        "mean_mwh": 105.0504,
+        "ac_feasible": 6
+      },
+      "B-Linear": {
+        "n": 6,
+        "min_mwh": 101.2518,
+        "max_mwh": 129.6311,
+        "mean_mwh": 110.9352,
+        "ac_feasible": 6
+      },
+      "B-AC": {
+        "n": 6,
+        "min_mwh": 3.7438,
+        "max_mwh": 10.44,
+        "mean_mwh": 8.1236,
+        "ac_feasible": 6
+      },
+      "C": {
+        "n": 6,
+        "min_mwh": 4.1341,
+        "max_mwh": 5.5933,
+        "mean_mwh": 5.0835,
+        "ac_feasible": 6
+      }
+    }
+  },
+  "created": "2026-12-11T22:35:31+0800",
+  "grid": "ieee14_5idc",
+  "tie_break": "min_migration",
+  "note": "统一主口径：默认求解器 + min_migration；开环策略 qaware 规划 -> 冻结任务 -> 真实限额 AC 执行"
+}

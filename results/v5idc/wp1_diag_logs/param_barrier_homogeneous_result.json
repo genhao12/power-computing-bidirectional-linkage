@@ -1,0 +1,42 @@
+{
+  "tag": "param_barrier_homogeneous",
+  "results": [
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 44,
+      "t_prep": 17.729,
+      "a_da_curtail": 52.8745,
+      "caps_da": {
+        "cost": 355723.16408300656,
+        "emissions": 3688.0090601112443
+      },
+      "caps_rt": {
+        "cost": null,
+        "emissions": null
+      },
+      "t_A": 34.296348333358765,
+      "t_Bplan": 111.54682612419128,
+      "t_B": 0.0,
+      "t_C": 113.71876764297485,
+      "A_curtail": null,
+      "A_status": "RT_SOLVE_STATUS_7",
+      "A_ac_ok": false,
+      "A_cost": null,
+      "A_emissions": null,
+      "B-AC_curtail": null,
+      "B-AC_status": "DA_SOLVE_STATUS_7",
+      "B-AC_ac_ok": false,
+      "B-AC_cost": null,
+      "B-AC_emissions": null,
+      "C-Rolling_curtail": 722.5788,
+      "C-Rolling_status": "ROLL_H00_NO_FALLBACK",
+      "C-Rolling_ac_ok": true,
+      "C-Rolling_cost": 0.0,
+      "C-Rolling_emissions": 0.0,
+      "t_sample_total": 295.394
+    }
+  ],
+  "wall_s": 295.395,
+  "completed": true
+}

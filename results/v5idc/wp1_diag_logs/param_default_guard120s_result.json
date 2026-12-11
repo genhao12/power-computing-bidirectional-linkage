@@ -1,0 +1,42 @@
+{
+  "tag": "param_default_guard120s",
+  "results": [
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 44,
+      "t_prep": 0.804,
+      "a_da_curtail": 140.846,
+      "caps_da": {
+        "cost": 360104.2819563108,
+        "emissions": 3751.3485436322835
+      },
+      "caps_rt": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "t_A": 0.7396466732025146,
+      "t_Bplan": 1.4545741081237793,
+      "t_B": 0.9452896118164062,
+      "t_C": 33.10571813583374,
+      "A_curtail": 167.203,
+      "A_status": "AC_PASS",
+      "A_ac_ok": true,
+      "A_cost": 298517.948,
+      "A_emissions": 3103.3826,
+      "B-AC_curtail": 132.8609,
+      "B-AC_status": "AC_PASS",
+      "B-AC_ac_ok": true,
+      "B-AC_cost": 297088.585,
+      "B-AC_emissions": 3082.7773,
+      "C-Rolling_curtail": 129.8429,
+      "C-Rolling_status": "ROLLING_OK",
+      "C-Rolling_ac_ok": true,
+      "C-Rolling_cost": 296906.712,
+      "C-Rolling_emissions": 3080.9666,
+      "t_sample_total": 38.27
+    }
+  ],
+  "wall_s": 38.271,
+  "completed": true
+}

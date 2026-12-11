@@ -1,0 +1,9 @@
+﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,module,wall_s,solver,tie_break,migration_cost_usd_per_gpuh,ees_mwh_total,pue
+AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",54.53209,6.5651,3164.9847,302818.646,1.0,True,5,,-0.0,-0.0,0.999363,1.01847,1.05979,2.299,pue_main,A,pue_baseload,5.995,default,min_migration,0.0,0.0,dynamic
+AC_PASS,null,69.21199,8.3324,3164.3597,302736.068,1.0,True,3,,54994.234,0.0,0.998162,1.01807,1.06123,2.11,pue_main,B-Linear,pue_baseload,3.565,default,min_migration,0.0,0.0,dynamic
+RT_SOLVE_INFEASIBLE,ac_loop(default tiers),,0.0,,,,False,1,,,,,,,0.011,pue_main,B-AC,pue_baseload,3.231,default,min_migration,0.0,0.0,dynamic
+AC_PASS,null,0.0,0.0,3124.0878,299945.95,1.0,True,3,,123834.758,0.0,1.00081,1.01947,1.06127,11.485,pue_main,C,pue_baseload,13.95,default,min_migration,0.0,0.0,dynamic
+AC_FAIL_AFTER_ROLLBACK,null,110.712971,13.3287,3213.6506,304575.592,1.0,False,14,,0.0,0.0,1.051503,1.01554,1.0599,5.189,pue_stress,A,pue_baseload,13.395,default,min_migration,0.0,0.0,dynamic
+SOLVE_SUBOPTIMAL,"{""BarHomogeneous"": 1}",,0.0,,,,False,1,,,,,,,4.317,pue_stress,B-Linear,pue_baseload,101.499,default,min_migration,0.0,0.0,dynamic
+AC_PASS,ac_loop(default tiers),4.2e-05,0.0,3125.9375,300097.006,1.0,True,3,,182461.483,0.0,1.002427,1.01907,1.06115,0.698,pue_stress,B-AC,pue_baseload,7.225,default,min_migration,0.0,0.0,dynamic
+AC_PASS,null,0.0,0.0,3125.2288,300057.99,1.0,True,3,,173620.957,0.0,1.000879,1.01946,1.06114,8.917,pue_stress,C,pue_baseload,11.261,default,min_migration,0.0,0.0,dynamic

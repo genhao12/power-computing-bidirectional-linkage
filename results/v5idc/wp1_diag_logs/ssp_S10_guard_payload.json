@@ -1,0 +1,11 @@
+{
+  "windows": [
+    0
+  ],
+  "seeds": [
+    42
+  ],
+  "ssp_S": 10,
+  "guard_time_limit_s": 120,
+  "tag": "ssp_S10_guard"
+}

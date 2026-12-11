@@ -1,0 +1,25 @@
+﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,module,wall_s,solver,tie_break,migration_cost_usd_per_gpuh,ees_mwh_total
+AC_PASS,null,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,1.218,mc_main_0,A,ees_cost,2.918,default,min_migration,0.0,0.0
+AC_PASS,null,45.981395,5.5357,3160.8887,302480.156,1.0,True,2,,0.0,0.0,0.992076,1.01883,1.06073,2.853,mc_main_0,B-Linear,ees_cost,4.767,default,min_migration,0.0,0.0
+AC_PASS,ac_loop(default tiers),1.071085,0.1289,3133.5184,300601.81,1.0,True,2,,2434.114,0.0,1.00114,1.01948,1.0608,0.39,mc_main_0,B-AC,ees_cost,4.863,default,min_migration,0.0,0.0
+AC_PASS,null,2e-06,0.0,3132.8758,300566.539,1.0,True,4,,0.0,0.0,1.002802,1.01931,1.0608,8.392,mc_main_0,C,ees_cost,11.526,default,min_migration,0.0,0.0
+AC_PASS,null,105.050769,12.647,3196.5782,304937.321,1.0,True,4,,-0.0,-0.0,1.002446,1.01835,1.05869,1.523,mc_stress_0,A,ees_cost,3.795,default,min_migration,0.0,0.0
+AC_PASS,null,105.322414,12.6797,3196.3716,304970.22,1.0,True,3,,0.0,0.0,1.003421,1.01882,1.06075,2.589,mc_stress_0,B-Linear,ees_cost,5.593,default,min_migration,0.0,0.0
+AC_PASS,ac_loop(default tiers),10.44005,1.2569,3139.1398,301018.506,1.0,True,2,,80813.792,0.0,0.999873,1.01976,1.06103,0.461,mc_stress_0,B-AC,ees_cost,5.557,default,min_migration,0.0,0.0
+AC_PASS,null,5.593292,0.6734,3136.2317,300828.047,1.0,True,4,,81276.398,0.0,0.996688,1.01957,1.06064,11.541,mc_stress_0,C,ees_cost,15.322,default,min_migration,0.0,0.0
+AC_PASS,null,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,1.484,mc_main_0.005,A,ees_cost,3.077,default,min_migration,0.005,0.0
+AC_PASS,null,45.952356,5.5322,3160.8382,302479.289,1.0,True,2,,0.0,0.0,0.992084,1.01883,1.06073,2.796,mc_main_0.005,B-Linear,ees_cost,4.701,default,min_migration,0.005,0.0
+AC_PASS,ac_loop(default tiers),1.07819,0.1298,3133.5227,300602.056,1.0,True,2,,2434.114,12.171,1.001215,1.01949,1.0608,0.538,mc_main_0.005,B-AC,ees_cost,5.968,default,min_migration,0.005,0.0
+AC_PASS,null,1e-06,0.0,3132.8758,300566.41,1.0,True,4,,0.0,0.0,1.003098,1.01931,1.06079,9.653,mc_main_0.005,C,ees_cost,13.002,default,min_migration,0.005,0.0
+AC_PASS,null,105.050769,12.647,3196.5782,304937.321,1.0,True,4,,-0.0,-0.0,1.002446,1.01835,1.05869,1.338,mc_stress_0.005,A,ees_cost,3.392,default,min_migration,0.005,0.0
+AC_PASS,null,105.323349,12.6798,3196.3733,304970.248,1.0,True,3,,0.0,0.0,1.003422,1.01882,1.06075,2.473,mc_stress_0.005,B-Linear,ees_cost,5.508,default,min_migration,0.005,0.0
+AC_PASS,ac_loop(default tiers),10.309017,1.2411,3139.0612,301013.167,1.0,True,2,,80813.793,404.069,1.000498,1.01976,1.06102,0.471,mc_stress_0.005,B-AC,ees_cost,5.215,default,min_migration,0.005,0.0
+AC_PASS,null,5.592864,0.6733,3136.2315,300827.542,1.0,True,4,,81339.482,406.697,0.996951,1.01957,1.06065,11.071,mc_stress_0.005,C,ees_cost,14.646,default,min_migration,0.005,0.0
+AC_PASS,null,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,0.994,mc_main_0.02,A,ees_cost,2.505,default,min_migration,0.02,0.0
+AC_PASS,null,46.193575,5.5612,3160.9877,302492.299,1.0,True,2,,0.0,0.0,0.992064,1.01883,1.06074,2.806,mc_main_0.02,B-Linear,ees_cost,4.672,default,min_migration,0.02,0.0
+AC_PASS,ac_loop(default tiers),1.077513,0.1297,3133.5223,300602.482,1.0,True,2,,2434.114,48.682,1.001582,1.01949,1.06082,0.512,mc_main_0.02,B-AC,ees_cost,6.421,default,min_migration,0.02,0.0
+AC_PASS,null,1e-06,0.0,3132.8758,300569.737,1.0,True,4,,0.0,0.0,1.003245,1.0193,1.06079,9.068,mc_main_0.02,C,ees_cost,12.42,default,min_migration,0.02,0.0
+AC_PASS,null,105.050769,12.647,3196.5782,304937.321,1.0,True,4,,-0.0,-0.0,1.002446,1.01835,1.05869,1.542,mc_stress_0.02,A,ees_cost,3.574,default,min_migration,0.02,0.0
+AC_PASS,null,105.327806,12.6803,3196.3799,304970.395,1.0,True,3,,0.0,0.0,1.003421,1.01882,1.06075,3.154,mc_stress_0.02,B-Linear,ees_cost,6.046,default,min_migration,0.02,0.0
+AC_PASS,ac_loop(default tiers),10.309497,1.2412,3139.0615,301013.162,1.0,True,2,,80813.792,1616.276,1.000492,1.01976,1.06102,0.497,mc_stress_0.02,B-AC,ees_cost,6.287,default,min_migration,0.02,0.0
+AC_PASS,null,5.591941,0.6732,3136.2309,300827.612,1.0,True,4,,81351.084,1627.022,0.99617,1.01957,1.06065,8.856,mc_stress_0.02,C,ees_cost,11.655,default,min_migration,0.02,0.0

@@ -1,0 +1,18 @@
+{
+  "scenario": "pue_stress",
+  "strategy": "B-Linear",
+  "status": "SOLVE_SUBOPTIMAL",
+  "ac_ok": false,
+  "curtail_mwh": null,
+  "caps": {
+    "cost": 365498.8880974887,
+    "emissions": 3856.500256037867
+  },
+  "extra": {
+    "pue": "dynamic",
+    "solver": "default",
+    "tie_break": "min_migration",
+    "ees_mwh_total": 0.0,
+    "migration_cost": 0.0
+  }
+}

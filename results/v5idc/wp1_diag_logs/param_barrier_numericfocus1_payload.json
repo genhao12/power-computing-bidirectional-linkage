@@ -1,0 +1,14 @@
+{
+  "windows": [
+    0
+  ],
+  "seeds": [
+    44
+  ],
+  "solver": {
+    "Method": 2,
+    "Seed": 42,
+    "NumericFocus": 1
+  },
+  "tag": "param_barrier_numericfocus1"
+}

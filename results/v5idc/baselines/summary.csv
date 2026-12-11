@@ -1,0 +1,11 @@
+﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,module,wall_s,solver,tie_break,migration_cost_usd_per_gpuh,ees_mwh_total,role,da_curtail_mwh,plan_cost_usd
+AC_PASS,null,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,1.302,baselines_main,A,baselines,7.32,default,min_migration,0.0,0.0,baseline-anchor,,
+AC_PASS,,3.936908,0.474,3135.265,300747.263,1.0,True,3,,302007.921,0.0,1.002983,1.01867,1.05841,0.962,baselines_main,B-TOU,baselines,5.031,default,min_migration,0.0,0.0,external,5.291,183548.173
+AC_PASS,,4.7e-05,0.0,3132.8758,300519.881,1.0,True,1,,270086.071,0.0,0.988237,1.02096,1.0568,0.258,baselines_main,B-Carbon-avg,baselines,2.464,default,min_migration,0.0,0.0,external,0.0,183127.587
+RT_SOLVE_INFEASIBLE,,3.6e-05,0.0,3147.723,300488.897,1.0,False,2,,260411.636,0.0,1.307103,1.01888,1.06048,0.434,baselines_main,B-Carbon-MEF,baselines,4.904,default,min_migration,0.0,0.0,external,0.0,183578.358
+AC_PASS,null,2e-06,0.0,3132.8758,300566.539,1.0,True,4,,0.0,0.0,1.002802,1.01931,1.0608,10.937,baselines_main,C,baselines,14.832,default,min_migration,0.0,0.0,reference,,
+AC_PASS,null,105.050769,12.647,3196.5782,304937.321,1.0,True,4,,-0.0,-0.0,1.002446,1.01835,1.05869,1.637,baselines_stress,A,baselines,6.999,default,min_migration,0.0,0.0,baseline-anchor,,
+AC_PASS,,18.410054,2.2164,3144.4544,301379.9,1.0,True,3,,306795.428,0.0,1.004403,1.01858,1.05801,0.927,baselines_stress,B-TOU,baselines,5.766,default,min_migration,0.0,0.0,external,19.9114,184130.009
+AC_PASS,,3.671246,0.442,3135.0785,300695.824,1.0,True,2,,278384.873,0.0,1.004082,1.02097,1.05681,0.878,baselines_stress,B-Carbon-avg,baselines,4.193,default,min_migration,0.0,0.0,external,6.4372,183378.295
+ROLLBACK_SOLVE_INFEASIBLE,,4.7e-05,0.0,3166.1245,299232.637,1.0,False,14,,297773.892,0.0,1.036587,1.01594,1.06019,4.196,baselines_stress,B-Carbon-MEF,baselines,19.012,default,min_migration,0.0,0.0,external,6.4372,183715.284
+AC_PASS,null,5.593292,0.6734,3136.2317,300828.047,1.0,True,4,,81276.398,0.0,0.996688,1.01957,1.06064,7.238,baselines_stress,C,baselines,9.541,default,min_migration,0.0,0.0,reference,,

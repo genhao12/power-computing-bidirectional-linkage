@@ -1,0 +1,25 @@
+{
+  "tag": "cperf_default_guard120s",
+  "results": [
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 42,
+      "t_prep": 0.674,
+      "a_da_curtail": 167.4121,
+      "caps_da": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "caps_rt": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "t_C_perfect": 29.946,
+      "perfect_curtail": 129.7488,
+      "t_sample_total": 30.956
+    }
+  ],
+  "wall_s": 31.688,
+  "completed": true
+}

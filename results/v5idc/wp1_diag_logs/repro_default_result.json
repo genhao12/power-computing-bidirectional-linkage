@@ -1,0 +1,112 @@
+{
+  "tag": "repro_default",
+  "results": [
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 42,
+      "t_prep": 1.161,
+      "a_da_curtail": 119.8982,
+      "caps_da": {
+        "cost": 358584.38792629424,
+        "emissions": 3729.3381315819556
+      },
+      "caps_rt": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "t_A": 0.7904567718505859,
+      "t_Bplan": 1.5051734447479248,
+      "t_B": 0.9327421188354492,
+      "t_C": 30.189091205596924,
+      "A_curtail": 167.203,
+      "A_status": "AC_PASS",
+      "A_ac_ok": true,
+      "A_cost": 298517.948,
+      "A_emissions": 3103.3826,
+      "B-AC_curtail": 130.1425,
+      "B-AC_status": "AC_PASS",
+      "B-AC_ac_ok": true,
+      "B-AC_cost": 296977.793,
+      "B-AC_emissions": 3081.1463,
+      "C-Rolling_curtail": 129.3124,
+      "C-Rolling_status": "ROLLING_OK",
+      "C-Rolling_ac_ok": true,
+      "C-Rolling_cost": 296896.537,
+      "C-Rolling_emissions": 3080.6482,
+      "t_sample_total": 34.904
+    },
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 43,
+      "t_prep": 0.733,
+      "a_da_curtail": 160.9929,
+      "caps_da": {
+        "cost": 358206.1534620912,
+        "emissions": 3723.7261911960686
+      },
+      "caps_rt": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "t_A": 0.6948330402374268,
+      "t_Bplan": 1.3203482627868652,
+      "t_B": 1.0368461608886719,
+      "t_C": 29.454842805862427,
+      "A_curtail": 167.203,
+      "A_status": "AC_PASS",
+      "A_ac_ok": true,
+      "A_cost": 298517.948,
+      "A_emissions": 3103.3826,
+      "B-AC_curtail": 126.6288,
+      "B-AC_status": "AC_PASS",
+      "B-AC_ac_ok": true,
+      "B-AC_cost": 296833.963,
+      "B-AC_emissions": 3079.0381,
+      "C-Rolling_curtail": 129.3958,
+      "C-Rolling_status": "ROLLING_OK",
+      "C-Rolling_ac_ok": true,
+      "C-Rolling_cost": 296889.13,
+      "C-Rolling_emissions": 3080.6982,
+      "t_sample_total": 33.628
+    },
+    {
+      "window": "ho_00",
+      "window_index": 0,
+      "seed": 44,
+      "t_prep": 0.676,
+      "a_da_curtail": 140.846,
+      "caps_da": {
+        "cost": 360104.2819563108,
+        "emissions": 3751.3485436322835
+      },
+      "caps_rt": {
+        "cost": 358236.9390849082,
+        "emissions": 3724.2096309521194
+      },
+      "t_A": 0.7037544250488281,
+      "t_Bplan": 1.4443292617797852,
+      "t_B": 1.0044224262237549,
+      "t_C": 30.338927030563354,
+      "A_curtail": 167.203,
+      "A_status": "AC_PASS",
+      "A_ac_ok": true,
+      "A_cost": 298517.948,
+      "A_emissions": 3103.3826,
+      "B-AC_curtail": 132.8609,
+      "B-AC_status": "AC_PASS",
+      "B-AC_ac_ok": true,
+      "B-AC_cost": 297088.585,
+      "B-AC_emissions": 3082.7773,
+      "C-Rolling_curtail": 129.8429,
+      "C-Rolling_status": "ROLLING_OK",
+      "C-Rolling_ac_ok": true,
+      "C-Rolling_cost": 296906.712,
+      "C-Rolling_emissions": 3080.9666,
+      "t_sample_total": 34.553
+    }
+  ],
+  "wall_s": 103.834,
+  "completed": true
+}

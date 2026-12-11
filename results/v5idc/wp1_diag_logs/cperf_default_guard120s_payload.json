@@ -1,0 +1,14 @@
+{
+  "windows": [
+    0
+  ],
+  "seeds": [
+    42
+  ],
+  "perfect": true,
+  "strategies": [
+    "C-Rolling"
+  ],
+  "guard_time_limit_s": 120,
+  "tag": "cperf_default_guard120s"
+}
