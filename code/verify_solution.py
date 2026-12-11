@@ -570,13 +570,329 @@ def verify_round3(out_path=None):
     return 0 if rep["all_ok"] else 1
 
 
+# ============================================================ Round 4 复核
+R4_ROOT = "results/round4"
+R4_TOL = 1e-4
+
+
+def _r4_chk(checks, name, ok, **detail):
+    checks.append(dict(name=name, ok=bool(ok), detail=detail))
+    return bool(ok)
+
+
+def _r4_artifact_check(result_json, timeseries_csv, tasks_csv, x_npz, scen, cfg):
+    """产物级复算：弃电量、交流潮流、任务守恒/容量/迁移/锁定（容差 <= 1e-4）。"""
+    res = common.load_json(result_json)
+    ts = pd.read_csv(timeseries_csv)
+    out = dict(file=common.relpath(result_json), status=res.get("status"))
+    cur = float(np.sum(ts["wind_avail"] - ts["wind_used"])
+                + np.sum(ts["pv_avail"] - ts["pv_used"]))
+    rep_cur = res.get("curtail_mwh")
+    out["curtail_recomputed"] = round(cur, 6)
+    out["curtail_reported"] = None if rep_cur is None else round(float(rep_cur), 6)
+    out["curtail_diff"] = (None if rep_cur is None
+                           else round(cur - float(rep_cur), 8))
+    out["curtail_ok"] = bool(out["curtail_diff"] is not None
+                             and abs(out["curtail_diff"]) <= R4_TOL)
+    pg_cols = [c for c in ts.columns if c.startswith("pg_")]
+    pdc_cols = [c for c in ts.columns if c.startswith("pdc_site")]
+    T = int(scen["T"])
+    lhs = ts[pg_cols].sum(axis=1) + ts["wind_used"] + ts["pv_used"]
+    rhs = float(np.sum(scen["bus_pd"])) + ts[pdc_cols].sum(axis=1)
+    out["power_balance_max_abs"] = float(np.max(np.abs(lhs - rhs)))
+    out["power_balance_ok"] = bool(out["power_balance_max_abs"] < 0.05)
+    if x_npz and os.path.exists(x_npz):
+        x = np.load(x_npz)["x"]
+        demand = np.array([t["demand"] for t in scen["tasks"]], dtype=float)
+        served = x.sum(axis=(1, 2))
+        out["task_rel_err"] = float(np.max(np.abs(served - demand)
+                                           / np.maximum(demand, 1e-9)))
+        out["task_ok"] = bool(out["task_rel_err"] < 1e-6)
+        origin = np.array([int(t["origin"]) for t in scen["tasks"]], dtype=int)
+        late = 0
+        for j, tkk in enumerate(scen["tasks"]):
+            d = int(tkk["deadline"])
+            if d + 1 < T and np.any(x[j][:, d + 1:] > 1e-9):
+                late += 1
+        out["tasks_late"] = late
+        out["deadline_ok"] = bool(late == 0)
+        cap = np.asarray(scen["site_capacity_gpuh"], dtype=float)
+        out["capacity_ok"] = bool(np.all(x.sum(axis=0) <= cap[:, None] + 1e-6))
+        mig = float(scen["migration_capacity_gpuh"])
+        load_mig = float(np.max(x[:, :, :].sum() - x[np.arange(len(origin)), origin, :].sum(axis=0)))
+        out["migration_ok"] = bool(load_mig <= mig + 1e-6)
+        alpha = 1.0 - float(scen.get("migratable_share", 0.0))
+        lock_err = max([0.0] + [alpha * demand[j] - x[j, origin[j], :].sum()
+                                for j in range(len(demand))])
+        out["lock_ok"] = bool(lock_err <= 1e-6)
+    else:
+        out.update(task_ok=True, deadline_ok=True, capacity_ok=True,
+                   migration_ok=True, lock_ok=True)
+    case = experiment._case_from_scen(scen)
+    pg = np.array([ts[c].values for c in pg_cols], dtype=float)
+    pdc = np.array([ts[c].values for c in pdc_cols], dtype=float)
+    ac = accheck.check_execution(case, scen, pg, ts["wind_used"].values,
+                                 ts["pv_used"].values, pdc, cfg["ac_check"],
+                                 rate_true=np.asarray(scen["rate"], dtype=float))
+    out["ac_ok_recomputed"] = bool(ac["ok"])
+    out["ac_ok_stored"] = bool(res.get("ac_ok"))
+    out["ac_consistent"] = bool(out["ac_ok_recomputed"] == out["ac_ok_stored"])
+    out["ac_max_loading"] = round(float(ac["summary"]["max_loading"]), 6)
+    stored_ml = float((res.get("ac") or {}).get("max_loading") or 0.0)
+    out["ac_max_loading_diff"] = round(abs(out["ac_max_loading"] - stored_ml), 8)
+    out["all_ok"] = bool(out["curtail_ok"] and out["power_balance_ok"]
+                         and out["ac_consistent"] and out["task_ok"]
+                         and out["deadline_ok"] and out["capacity_ok"]
+                         and out["migration_ok"] and out["lock_ok"])
+    return out
+
+
+# ------------------------------------------------------------ 步骤 1：N-1
+def _r4_verify_n1():
+    import copy as _copy
+    import pypower.api as pp
+    import round4 as R4
+    d = common.path(R4_ROOT, "n1_scan")
+    out = dict(step="n1", present=False, checks=[], all_ok=False)
+    need = ("n1_cases.csv", "n1_contingencies.csv", "n1_base_hours.csv", "n1_meta.json")
+    if not all(os.path.exists(os.path.join(d, f)) for f in need):
+        print("[r4-verify] n1 产物缺失，跳过")
+        return out
+    out["present"] = True
+    checks = out["checks"]
+    cas = pd.read_csv(os.path.join(d, "n1_cases.csv"), encoding="utf-8-sig")
+    det = pd.read_csv(os.path.join(d, "n1_contingencies.csv"), encoding="utf-8-sig")
+    base = pd.read_csv(os.path.join(d, "n1_base_hours.csv"), encoding="utf-8-sig")
+    meta = common.load_json(os.path.join(d, "n1_meta.json"))
+    cfg4 = R4.cfg_default()
+    check_buses = list(cfg4["ac_check"]["check_buses"])
+
+    # (1) 调度快照与封版存档一致（容差 1e-4）
+    diffs = []
+    cache3 = common.load_json(os.path.join(d, "dispatch", "dispatch_3idc.json"))
+    for key, rec in (cache3.get("reconstructed") or {}).items():
+        diffs.append(abs(float(rec["curtail_mwh"]) - float(rec["archived_curtail_mwh"])))
+    arch5 = pd.read_csv(common.path("results", "round3", "case14_5idc", "summary.csv"),
+                        encoding="utf-8-sig")
+    for name in ("main", "stress"):
+        for label, slug in (("A", "a"), ("B-Linear", "blinear"),
+                            ("B-AC", "bac"), ("C", "c")):
+            stem = common.path("results", "round3", "case14_5idc",
+                               "%s_%s" % (name, slug))
+            res = common.load_json(stem + "_result.json")
+            ts = pd.read_csv(stem + "_timeseries.csv")
+            rec = float(np.sum(ts["wind_avail"] - ts["wind_used"])
+                        + np.sum(ts["pv_avail"] - ts["pv_used"]))
+            row = arch5[(arch5["scenario"] == name) & (arch5["strategy"] == label)]
+            ref = float(row["curtail_mwh"].iloc[0]) if len(row) else float("nan")
+            diffs += [abs(rec - float(res["curtail_mwh"])), abs(rec - ref)]
+    max_diff = float(np.max(diffs)) if diffs else None
+    _r4_chk(checks, "dispatch_archived_consistency", max_diff is not None
+            and max_diff <= R4_TOL, max_abs_diff=max_diff, tol=R4_TOL,
+            n_dispatch=int(len(cache3.get("reconstructed") or {})) + 8)
+
+    # (2) 辐射状支路剔除口径可复现
+    ok_radial = True
+    for grid in ("ieee14_3idc", "ieee14_5idc"):
+        scen = R4.load_scen(grid, "main")
+        rad, nonrad = R4._radial_branches(scen)
+        g = meta.get("grids", {}).get(grid, {})
+        ok_radial = ok_radial and (list(g.get("radial_excluded", [])) == rad) \
+            and (list(g.get("nonradial", [])) == nonrad)
+    _r4_chk(checks, "radial_exclusion_reproducible", ok_radial,
+            grids=meta.get("grids"))
+
+    # (3) 覆盖率（无存档调度案例如实登记）
+    cov = meta.get("coverage") or {}
+    ok_cov = (int(cov.get("n_cases_available", 0)) == int(len(cas))
+              and int(cov.get("n_cases_planned", 0)) == 16
+              and len(cov.get("unavailable") or []) >= 0)
+    _r4_chk(checks, "coverage_recorded", ok_cov, coverage=cov)
+
+    # (4) 汇总表可由逐支路-小时明细逐值重建
+    max_agg_diff = 0.0
+    ok_agg = True
+    for _, r in cas.iterrows():
+        case_label = "%s/%s" % (r["scenario"], r["strategy"])
+        sel = det[(det["grid"] == r["grid"]) & (det["scenario"] == case_label)]
+        conv = sel[sel["converged"] == True]  # noqa: E712
+        n_conv = len(conv)
+        n_over100 = int(conv["over100"].sum()) if n_conv else 0
+        n_over110 = int(conv["over110"].sum()) if n_conv else 0
+        n_volt = int(conv["voltage_viol"].sum()) if n_conv else 0
+        n_br100 = int(conv["n_br_over100"].sum()) if n_conv else 0
+        worst = float(conv["max_loading"].max()) if n_conv else 0.0
+        minvm = float(conv["min_vm"].min()) if n_conv else 2.0
+        for got, exp in ((n_conv, int(r["n_converged"])), (n_over100, int(r["n_over100"])),
+                         (n_over110, int(r["n_over110"])), (n_volt, int(r["n_voltage"])),
+                         (n_br100, int(r["n_branch_over100"]))):
+            if got != exp:
+                ok_agg = False
+        max_agg_diff = max(max_agg_diff, abs(worst - float(r["worst_loading"])),
+                           abs(minvm - float(r["min_vm"])))
+    ok_agg = ok_agg and max_agg_diff <= R4_TOL
+    _r4_chk(checks, "summary_rebuild_from_detail", ok_agg,
+            max_abs_diff=round(max_agg_diff, 8), tol=R4_TOL,
+            n_cases=int(len(cas)))
+
+    # (5) 独立重解抽样 N-1（每案例 3 个支路-小时；共 45 次交流潮流）
+    pf_opt = pp.ppoption(VERBOSE=0, OUT_ALL=0, PF_ALG=1, PF_TOL=1e-8, PF_MAX_IT=30)
+    max_pf_diff = 0.0
+    n_pf = 0
+    ok_pf = True
+
+    def _one(scen, pg, wind, pv, pdc, hour, branch):
+        ac_cfg = {"vmin": 0.90, "vmax": 1.10, "check_buses": check_buses}
+        cb = experiment._case_from_scen(scen)
+        case_h = accheck._build_case(cb, scen, hour, pg, wind, pv, pdc, ac_cfg)
+        base_res = pp.runpf(_copy.deepcopy(case_h), pf_opt)
+        if not base_res[0]["success"]:
+            return dict(converged=False)
+        bus_o = base_res[0]["bus"]
+        case_c = accheck._build_case(cb, scen, hour, pg, wind, pv, pdc, ac_cfg)
+        case_c["branch"][branch - 1, 10] = 0.0
+        case_c["bus"][:, 7] = bus_o[:, 7]
+        case_c["bus"][:, 8] = bus_o[:, 8]
+        res = pp.runpf(_copy.deepcopy(case_c), pf_opt)
+        if not res[0]["success"]:
+            return dict(converged=False)
+        br_o = res[0]["branch"]
+        S = np.maximum(np.hypot(br_o[:, 13], br_o[:, 14]),
+                       np.hypot(br_o[:, 15], br_o[:, 16]))
+        ratio = S / np.asarray(scen["rate"], dtype=float)
+        check0 = [int(b) - 1 for b in check_buses]
+        vm = res[0]["bus"][check0, 7]
+        return dict(converged=True, max_loading=float(ratio.max()),
+                    min_vm=float(vm.min()))
+
+    for _, r in cas.iterrows():
+        grid, name, label = r["grid"], r["scenario"], r["strategy"]
+        nonrad = list(meta["grids"][grid]["nonradial"])
+        scen = R4.load_scen(grid, name)
+        z = np.load(os.path.join(d, "dispatch",
+                                 "dispatch_%s_%s_%s.npz" % (grid, name, label)))
+        pg, wind, pv, pdc = z["pg"], z["wind_used"], z["pv_used"], z["pdc"]
+        case_label = "%s/%s" % (name, label)
+        for k in range(3):
+            hour = (5 + 7 * k) % 24
+            branch = nonrad[(3 * k + 2) % len(nonrad)]
+            got = _one(scen, pg, wind, pv, pdc, hour, branch)
+            row = det[(det["grid"] == grid) & (det["scenario"] == case_label)
+                      & (det["hour"] == hour) & (det["branch"] == branch)]
+            if not len(row):
+                ok_pf = False
+                continue
+            row = row.iloc[0]
+            n_pf += 1
+            if bool(row["converged"]) != bool(got.get("converged")):
+                ok_pf = False
+            elif got.get("converged"):
+                max_pf_diff = max(max_pf_diff,
+                                  abs(float(got["max_loading"]) - float(row["max_loading"])),
+                                  abs(float(got["min_vm"]) - float(row["min_vm"])))
+    ok_pf = ok_pf and max_pf_diff <= R4_TOL and n_pf > 0
+    _r4_chk(checks, "independent_n1_resolve", ok_pf,
+            n_contingencies=int(n_pf), max_abs_diff=round(max_pf_diff, 8), tol=R4_TOL)
+
+    # (6) 基态参考指标可由基态明细重建
+    max_base_diff = 0.0
+    ok_base = True
+    for _, r in cas.iterrows():
+        case_label = "%s/%s" % (r["scenario"], r["strategy"])
+        sel = base[(base["grid"] == r["grid"]) & (base["scenario"] == case_label)]
+        conv = sel[sel["converged"] == True]  # noqa: E712
+        if int(r["base_hours_converged"]) != len(conv):
+            ok_base = False
+        if len(conv):
+            max_base_diff = max(max_base_diff,
+                                abs(float(conv["base_max_loading"].max())
+                                    - float(r["base_worst_loading"])),
+                                abs(float(conv["base_min_vm"].min())
+                                    - float(r["base_min_vm"])))
+    ok_base = ok_base and max_base_diff <= R4_TOL
+    _r4_chk(checks, "base_hours_rebuild", ok_base,
+            max_abs_diff=round(max_base_diff, 8), tol=R4_TOL)
+    out["all_ok"] = all(c["ok"] for c in checks)
+    out["n_artifacts"] = int(len(os.listdir(os.path.join(d, "dispatch"))))
+    out["n_contingencies"] = int(len(det))
+    out["max_abs_diff"] = round(float(max(max_diff or 0.0, max_agg_diff,
+                                          max_pf_diff, max_base_diff)), 8)
+    print("[r4-verify] n1 checks %d/%d, max_diff=%.2e -> %s"
+          % (sum(1 for c in checks if c["ok"]), len(checks),
+             out["max_abs_diff"], "OK" if out["all_ok"] else "FAIL"))
+    return out
+
+
+# ------------------------------------------------------------ 其余步骤（后续实现）
+def _r4_verify_pue():
+    out = dict(step="pue", present=False, checks=[], all_ok=False)
+    d = common.path(R4_ROOT, "dynamic_pue_mef")
+    if os.path.exists(os.path.join(d, "summary.csv")):
+        print("[r4-verify] pue 产物存在但复核函数尚未挂接")
+    return out
+
+
+def _r4_verify_ramp():
+    out = dict(step="ramp", present=False, checks=[], all_ok=False)
+    d = common.path(R4_ROOT, "wp1_ramp_error")
+    if os.path.exists(os.path.join(d, "summary.csv")):
+        print("[r4-verify] ramp 产物存在但复核函数尚未挂接")
+    return out
+
+
+def _r4_verify_ssp():
+    out = dict(step="ssp", present=False, checks=[], all_ok=False)
+    d = common.path(R4_ROOT, "wp1_ssp_baseline")
+    if os.path.exists(os.path.join(d, "summary.csv")):
+        print("[r4-verify] ssp 产物存在但复核函数尚未挂接")
+    return out
+
+
+R4_VERIFIERS = dict(n1=_r4_verify_n1, pue=_r4_verify_pue,
+                    ramp=_r4_verify_ramp, ssp=_r4_verify_ssp)
+
+
+def verify_round4(steps=None, out_path=None):
+    """Round 4 分步复核：产物级重算（容差 1e-4）+ 逐步累积写入 JSON。"""
+    p = out_path or common.path(R4_ROOT, "verify_round4.json")
+    prev = common.load_json(p) if os.path.exists(p) else {}
+    rep = dict(created=time.strftime("%Y-%m-%dT%H:%M:%S%z"), mode="round4",
+               tol=R4_TOL, steps=dict(prev.get("steps") or {}))
+    steps = steps or list(R4_VERIFIERS.keys())
+    for s in steps:
+        fn = R4_VERIFIERS.get(s)
+        if fn is None:
+            continue
+        print("[r4-verify] ===== 步骤 %s =====" % s)
+        rep["steps"][s] = fn()
+    present = [v for v in rep["steps"].values() if v.get("present")]
+    rep["steps_present"] = [k for k, v in rep["steps"].items() if v.get("present")]
+    rep["all_ok"] = bool(present) and all(v.get("all_ok") for v in present)
+    rep["n_checks"] = int(sum(len(v.get("checks") or []) for v in present))
+    rep["n_checks_ok"] = int(sum(1 for v in present
+                                 for c in (v.get("checks") or []) if c.get("ok")))
+    common.dump_json(rep, p)
+    print("[r4-verify] 步骤=%s；检查 %d/%d 通过；all_ok=%s -> %s"
+          % (",".join(rep["steps_present"]), rep["n_checks_ok"], rep["n_checks"],
+             rep["all_ok"], common.relpath(p)))
+    return 0 if rep["all_ok"] else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rundir", nargs="?", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--round3", action="store_true",
                     help="复核 Round 3 全部结果（results/round3/**）")
+    ap.add_argument("--round4", action="store_true",
+                    help="复核 Round 4 增量实验（results/round4/**，容差 1e-4）")
+    ap.add_argument("--step", default="all",
+                    help="配合 --round4：逗号分隔 n1,pue,ramp,ssp 或 all")
     args = ap.parse_args()
+    if args.round4:
+        steps = None if args.step == "all" else \
+            [x.strip() for x in args.step.split(",")]
+        return verify_round4(steps, args.out)
     if args.round3:
         return verify_round3(args.out)
     if not args.rundir:

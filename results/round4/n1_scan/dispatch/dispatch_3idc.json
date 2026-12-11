@@ -1,0 +1,63 @@
+{
+  "reconstructed": {
+    "ieee14_3idc|main|A": {
+      "scenario": "main",
+      "strategy": "A",
+      "curtail_mwh": 38.629319,
+      "archived_curtail_mwh": 38.6293,
+      "ac_ok": true
+    },
+    "ieee14_3idc|main|B-Linear": {
+      "scenario": "main",
+      "strategy": "B-Linear",
+      "curtail_mwh": 55.861482,
+      "archived_curtail_mwh": 55.8615,
+      "ac_ok": true
+    },
+    "ieee14_3idc|main|B-AC": {
+      "scenario": "main",
+      "strategy": "B-AC",
+      "curtail_mwh": 4.855722,
+      "archived_curtail_mwh": 4.8557,
+      "ac_ok": true
+    },
+    "ieee14_3idc|main|C": {
+      "scenario": "main",
+      "strategy": "C",
+      "curtail_mwh": 0.0001,
+      "archived_curtail_mwh": 0.0001,
+      "ac_ok": true
+    },
+    "ieee14_3idc|stress|B-Linear": {
+      "scenario": "stress",
+      "strategy": "B-Linear",
+      "curtail_mwh": 123.009138,
+      "archived_curtail_mwh": 123.0091,
+      "ac_ok": false
+    },
+    "ieee14_3idc|stress|B-AC": {
+      "scenario": "stress",
+      "strategy": "B-AC",
+      "curtail_mwh": 8.446342,
+      "archived_curtail_mwh": 8.4463,
+      "ac_ok": true
+    },
+    "ieee14_3idc|stress|C": {
+      "scenario": "stress",
+      "strategy": "C",
+      "curtail_mwh": 0.0001,
+      "archived_curtail_mwh": 0.0001,
+      "ac_ok": true
+    }
+  },
+  "unavailable": [
+    {
+      "grid": "ieee14_3idc",
+      "scenario": "stress",
+      "strategy": "A",
+      "reason": "封版 WP2 闭环未产出可执行解（status=SOLVE_SUBOPTIMAL，存档弃电=—），无 24h 调度数组可扫描",
+      "status": "SOLVE_SUBOPTIMAL",
+      "archived_curtail_mwh": null
+    }
+  ]
+}

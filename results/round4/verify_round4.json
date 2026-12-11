@@ -1,0 +1,137 @@
+{
+  "created": "2026-12-11T17:19:02+0800",
+  "mode": "round4",
+  "tol": 0.0001,
+  "steps": {
+    "n1": {
+      "step": "n1",
+      "present": true,
+      "checks": [
+        {
+          "name": "dispatch_archived_consistency",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 4.900000000240823e-05,
+            "tol": 0.0001,
+            "n_dispatch": 15
+          }
+        },
+        {
+          "name": "radial_exclusion_reproducible",
+          "ok": true,
+          "detail": {
+            "grids": {
+              "ieee14_3idc": {
+                "n_bus": 14,
+                "n_branch": 20,
+                "n_nonradial": 19,
+                "radial_excluded": [
+                  14
+                ],
+                "nonradial": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              },
+              "ieee14_5idc": {
+                "n_bus": 14,
+                "n_branch": 20,
+                "n_nonradial": 19,
+                "radial_excluded": [
+                  14
+                ],
+                "nonradial": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "coverage_recorded",
+          "ok": true,
+          "detail": {
+            "coverage": {
+              "n_cases_available": 15,
+              "n_cases_planned": 16,
+              "unavailable": [
+                "ieee14_3idc/stress/A"
+              ]
+            }
+          }
+        },
+        {
+          "name": "summary_rebuild_from_detail",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "tol": 0.0001,
+            "n_cases": 15
+          }
+        },
+        {
+          "name": "independent_n1_resolve",
+          "ok": true,
+          "detail": {
+            "n_contingencies": 45,
+            "max_abs_diff": 5e-07,
+            "tol": 0.0001
+          }
+        },
+        {
+          "name": "base_hours_rebuild",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "tol": 0.0001
+          }
+        }
+      ],
+      "all_ok": true,
+      "n_artifacts": 16,
+      "n_contingencies": 6840,
+      "max_abs_diff": 4.9e-05
+    }
+  },
+  "steps_present": [
+    "n1"
+  ],
+  "all_ok": true,
+  "n_checks": 6,
+  "n_checks_ok": 6
+}

@@ -1,0 +1,109 @@
+{
+  "created": "2026-12-11T17:17:58+0800",
+  "algorithm": "对每个时段非辐射状支路逐一开断（BR_STATUS=0），以基态交流潮流电压为初值重解 AC 潮流；辐射状支路（开断后解列/孤岛）在扫描前剔除并登记。",
+  "pypower_pf": {
+    "alg": "Newton",
+    "tol": 1e-08,
+    "max_it": 30
+  },
+  "thermal_thresholds": [
+    1.0,
+    1.1
+  ],
+  "voltage_band": [
+    0.9,
+    1.1
+  ],
+  "rate_basis": "scenario.rate（真实限额；压力工况含支路 14 ×0.90）",
+  "check_buses": [
+    4,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "unavailable_cases": [
+    {
+      "grid": "ieee14_3idc",
+      "scenario": "stress",
+      "strategy": "A",
+      "reason": "封版 WP2 闭环未产出可执行解（status=SOLVE_SUBOPTIMAL，存档弃电=—），无 24h 调度数组可扫描",
+      "status": "SOLVE_SUBOPTIMAL",
+      "archived_curtail_mwh": null
+    }
+  ],
+  "coverage": {
+    "n_cases_available": 15,
+    "n_cases_planned": 16,
+    "unavailable": [
+      "ieee14_3idc/stress/A"
+    ]
+  },
+  "grids": {
+    "ieee14_3idc": {
+      "n_bus": 14,
+      "n_branch": 20,
+      "n_nonradial": 19,
+      "radial_excluded": [
+        14
+      ],
+      "nonradial": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "ieee14_5idc": {
+      "n_bus": 14,
+      "n_branch": 20,
+      "n_nonradial": 19,
+      "radial_excluded": [
+        14
+      ],
+      "nonradial": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "dispatch_sources": {
+    "ieee14_3idc": "由封版 WP2 代码路径确定性重建（WP2 未存档数组），逐值对照 results/round3/realistic/summary.csv（mc=0，容差 1e-4）",
+    "ieee14_5idc": "直接读取 results/round3/case14_5idc/*_timeseries.csv 与 *_x.npz"
+  }
+}

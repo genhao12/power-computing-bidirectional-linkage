@@ -210,10 +210,18 @@ class JointModel(object):
                             name="task_locked[%d]" % j)
 
         # 站点功率与算力完成量的链接（含可选 EES：净用电 = 基础 + IT + 充电 - 放电）
+        # Round 4 新增可选项 kappa_t（长度 T）：逐时变 kappa（动态 PUE 实验用）。
+        # 缺省 None 时使用标量 self.kappa，与 Round 1-3 完全一致（逐位不变）。
+        kappa_t = s.get("kappa_t")
+        if kappa_t is not None:
+            kappa_t = np.asarray(kappa_t, dtype=float)
+            if kappa_t.shape != (T,):
+                raise ValueError("scenario.kappa_t 必须是长度 T 的数组")
         ees_on = self.ees is not None
         for d in range(ndc):
             for t in range(T):
-                site_expr = (self.kappa * gp.quicksum(by_slot[(d, t)]) / self.dt
+                coef = float(kappa_t[t]) if kappa_t is not None else self.kappa
+                site_expr = (coef * gp.quicksum(by_slot[(d, t)]) / self.dt
                              + float(s["dc_base_load"][d]))
                 if ees_on:
                     site_expr = site_expr + self.chg[d, t] - self.dis[d, t]
