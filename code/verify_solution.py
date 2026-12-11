@@ -989,19 +989,311 @@ def _r4_verify_pue():
     return out
 
 
+# ------------------------------------------------------------ 步骤 3：非高斯爬坡误差
 def _r4_verify_ramp():
-    out = dict(step="ramp", present=False, checks=[], all_ok=False)
+    import round4 as R4
     d = common.path(R4_ROOT, "wp1_ramp_error")
-    if os.path.exists(os.path.join(d, "summary.csv")):
-        print("[r4-verify] ramp 产物存在但复核函数尚未挂接")
+    out = dict(step="ramp", present=False, checks=[], all_ok=False)
+    need = ("pairs.csv", "diagnostics.csv", "summary.json", "summary.csv",
+            "forecasts.npz", "forecast_index.csv")
+    if not all(os.path.exists(os.path.join(d, f)) for f in need):
+        print("[r4-verify] ramp 产物缺失，跳过")
+        return out
+    out["present"] = True
+    checks = out["checks"]
+    cfgp = R4.cfg_physical()
+    net = __import__("build_inputs").build_network(cfgp)
+    df = pd.read_csv(os.path.join(d, "pairs.csv"), encoding="utf-8-sig")
+    dg = pd.read_csv(os.path.join(d, "diagnostics.csv"), encoding="utf-8-sig")
+    idx = pd.read_csv(os.path.join(d, "forecast_index.csv"), encoding="utf-8-sig")
+    fz = np.load(os.path.join(d, "forecasts.npz"))
+    meta = common.load_json(os.path.join(d, "summary.json"))
+    sum_csv = pd.read_csv(os.path.join(d, "summary.csv"), encoding="utf-8-sig")
+    df = df.drop_duplicates(subset=["window_id", "seed", "strategy"], keep="last")
+    wins = {w["window_id"]: w
+            for w in R4.R.load_windows(cfgp, 14)["windows"]}
+
+    # (1) 覆盖：42 样本 × 3 策略
+    samples = sorted(set(zip(df["window_id"], df["seed"])))
+    strategies = sorted(df["strategy"].unique())
+    _r4_chk(checks, "coverage_42x3",
+            bool(len(samples) == 42 and len(strategies) == 3 and len(df) == 126),
+            n_samples=len(samples), strategies=strategies, n_rows=int(len(df)))
+
+    # (2) 误差生成器可复现 + 精确 10% NRMSE
+    max_fc_diff = 0.0
+    max_nr_diff = 0.0
+    for _, r in idx.iterrows():
+        w = wins[r["window_id"]]
+        base, _ = R4._sample_context(cfgp, net, w)
+        fc = R4.ramp_forecast(base["wind_avail"], base["pv_avail"],
+                              base["wind_capacity"], base["pv_capacity"],
+                              0.10, rho=0.7, df=4.0, lag=0.40,
+                              ramp_thresh=0.05, seed=int(r["seed"]))
+        i = int(r["sample_id"])
+        max_fc_diff = max(max_fc_diff,
+                          float(np.max(np.abs(np.asarray(fc["wind_avail"])
+                                              - fz["wind"][i]))),
+                          float(np.max(np.abs(np.asarray(fc["pv_avail"])
+                                              - fz["pv"][i]))))
+        row = dg[(dg["window_id"] == r["window_id"])
+                 & (dg["seed"] == int(r["seed"]))]
+        if len(row):
+            max_nr_diff = max(max_nr_diff,
+                              abs(float(fc["nrmse_actual"])
+                                  - float(row["nrmse_actual"].iloc[0])),
+                              abs(float(fc["nrmse_actual"]) - 0.10))
+    _r4_chk(checks, "error_generator_reproducible",
+            bool(max_fc_diff <= 1e-9 and max_nr_diff <= 1e-9),
+            max_forecast_abs_diff=round(float(max_fc_diff), 12),
+            max_nrmse_abs_diff=round(float(max_nr_diff), 12), n=len(idx))
+
+    # (3) 汇总统计可由 pairs 逐值重建
+    max_stat_diff = 0.0
+    ok_stat = True
+    for s in ("A", "B-AC", "C-Rolling"):
+        st = R4._strategy_stats(df, s)
+        row = sum_csv[sum_csv["strategy"] == s]
+        if not len(row):
+            ok_stat = False
+            continue
+        row = row.iloc[0]
+        for key, got in (("curtail_mean", st.get("mean")),
+                         ("curtail_median", st.get("median")),
+                         ("curtail_iqr", st.get("iqr")),
+                         ("zero_share", st.get("zero_share"))):
+            exp = row.get(key)
+            if pd.notna(exp) and got is not None:
+                max_stat_diff = max(max_stat_diff, abs(float(got) - float(exp)))
+        for key, got in (("n_feasible", st.get("n_feasible")),
+                         ("n_ac_fail", st.get("n_ac_fail"))):
+            if pd.notna(row.get(key)) and int(row.get(key)) != int(got):
+                ok_stat = False
+    piv = df.pivot_table(index=["window_id", "seed"], columns="strategy",
+                         values="curtail_mwh", aggfunc="first")
+    diff = R4._paired_stats(piv["B-AC"], piv["C-Rolling"])
+    pj = (meta.get("paired") or {}).get("bac_minus_c") or {}
+    for key in ("mean", "median", "ci_lo", "ci_hi", "share_a_worse"):
+        if pj.get(key) is not None and diff.get(key) is not None:
+            max_stat_diff = max(max_stat_diff, abs(float(diff[key]) - float(pj[key])))
+    if pj.get("p_two") is not None and diff.get("p_two") is not None:
+        max_stat_diff = max(max_stat_diff, abs(float(diff["p_two"]) - float(pj["p_two"])))
+    _r4_chk(checks, "summary_rebuild", bool(ok_stat and max_stat_diff <= 1e-4),
+            max_abs_diff=round(float(max_stat_diff), 8), tol=R4_TOL)
+
+    # (4) 独立重跑审计样本（2 个）
+    audit = []
+    ok_audit = True
+    max_audit = 0.0
+    for i in (0, 3):
+        r = idx.iloc[i]
+        w = wins[r["window_id"]]
+        base, caps_rt = R4._sample_context(cfgp, net, w)
+        fc = R4.ramp_forecast(base["wind_avail"], base["pv_avail"],
+                              base["wind_capacity"], base["pv_capacity"],
+                              0.10, rho=0.7, df=4.0, lag=0.40,
+                              ramp_thresh=0.05, seed=int(r["seed"]))
+        scen_da, caps_da = R4._prepare_da(cfgp, base, fc)
+        got = R4._run_closed_loop(cfgp, base, scen_da, caps_da, caps_rt)
+        for s in ("A", "B-AC", "C-Rolling"):
+            row = df[(df["window_id"] == r["window_id"])
+                     & (df["seed"] == int(r["seed"])) & (df["strategy"] == s)]
+            if not len(row) or got[s].get("curtail_mwh") is None:
+                continue
+            dcur = abs(float(got[s]["curtail_mwh"]) - float(row["curtail_mwh"].iloc[0]))
+            max_audit = max(max_audit, dcur)
+            ok_audit = ok_audit and dcur <= R4_TOL
+            audit.append(dict(window_id=r["window_id"], seed=int(r["seed"]),
+                              strategy=s,
+                              got=round(float(got[s]["curtail_mwh"]), 6),
+                              stored=round(float(row["curtail_mwh"].iloc[0]), 6)))
+    _r4_chk(checks, "independent_audit_rerun", ok_audit,
+            max_abs_diff=round(float(max_audit), 8), n=len(audit), tol=R4_TOL,
+            audit=audit)
+
+    # (5) 高斯参照统计与封版文件一致
+    ref = (meta.get("gaussian_reference") or {})
+    ok_ref = True
+    max_ref = 0.0
+    if ref.get("source"):
+        d3 = pd.read_csv(common.path(ref["source"]))
+        for key in ("bac", "c"):
+            st_ref = R4._strategy_stats(d3, "B-AC" if key == "bac" else "C-Rolling")
+            for fld in ("mean", "median", "iqr"):
+                if ref.get(key, {}).get(fld) is not None:
+                    max_ref = max(max_ref, abs(float(st_ref[fld])
+                                               - float(ref[key][fld])))
+        p3 = d3.pivot_table(index=["window_id", "seed"], columns="strategy",
+                            values="curtail_mwh", aggfunc="first")
+        rr = R4._paired_stats(p3["B-AC"], p3["C-Rolling"])
+        for fld in ("mean", "ci_lo", "ci_hi"):
+            if ref.get("diff_bac_c", {}).get(fld) is not None:
+                max_ref = max(max_ref, abs(float(rr[fld])
+                                           - float(ref["diff_bac_c"][fld])))
+        ok_ref = max_ref <= 1e-4
+    _r4_chk(checks, "gaussian_reference_consistent", ok_ref,
+            max_abs_diff=round(float(max_ref), 8), source=ref.get("source"))
+    out["all_ok"] = all(c["ok"] for c in checks)
+    out["n_samples"] = int(len(samples))
+    out["max_abs_diff"] = round(float(max(max_fc_diff, max_stat_diff,
+                                          max_audit, max_ref)), 8)
+    print("[r4-verify] ramp checks %d/%d, max_diff=%.2e -> %s"
+          % (sum(1 for c in checks if c["ok"]), len(checks),
+             out["max_abs_diff"], "OK" if out["all_ok"] else "FAIL"))
     return out
 
 
+# ------------------------------------------------------------ 步骤 4：B-SSP
 def _r4_verify_ssp():
-    out = dict(step="ssp", present=False, checks=[], all_ok=False)
+    import round4 as R4
     d = common.path(R4_ROOT, "wp1_ssp_baseline")
-    if os.path.exists(os.path.join(d, "summary.csv")):
-        print("[r4-verify] ssp 产物存在但复核函数尚未挂接")
+    out = dict(step="ssp", present=False, checks=[], all_ok=False)
+    need = ("pairs.csv", "diagnostics.csv", "summary.json", "summary.csv")
+    if not all(os.path.exists(os.path.join(d, f)) for f in need):
+        print("[r4-verify] ssp 产物缺失，跳过")
+        return out
+    out["present"] = True
+    checks = out["checks"]
+    cfgp = R4.cfg_physical()
+    net = __import__("build_inputs").build_network(cfgp)
+    df = pd.read_csv(os.path.join(d, "pairs.csv"), encoding="utf-8-sig")
+    dg = pd.read_csv(os.path.join(d, "diagnostics.csv"), encoding="utf-8-sig")
+    meta = common.load_json(os.path.join(d, "summary.json"))
+    sum_csv = pd.read_csv(os.path.join(d, "summary.csv"), encoding="utf-8-sig")
+    df = df.drop_duplicates(subset=["window_id", "seed", "strategy"], keep="last")
+    wins = {w["window_id"]: w
+            for w in R4.R.load_windows(cfgp, 14)["windows"]}
+    S = int((meta.get("model") or {}).get("S") or 0)
+
+    samples = sorted(set(zip(df["window_id"], df["seed"])))
+    strata = sorted(df["strategy"].unique())
+    _r4_chk(checks, "coverage_and_S",
+            bool(len(samples) == 42 and len(strata) == 4
+                 and len(df) == 168 and S in (5, 10)),
+            n_samples=len(samples), strategies=strata, n_rows=int(len(df)),
+            S=S, budget=meta.get("budget"))
+
+    max_stat = 0.0
+    ok_stat = True
+    for s in ("A", "B-AC", "C-Rolling", "B-SSP"):
+        st = R4._strategy_stats(df, s)
+        row = sum_csv[sum_csv["strategy"] == s]
+        if not len(row):
+            ok_stat = False
+            continue
+        row = row.iloc[0]
+        for key, got in (("curtail_mean", st.get("mean")),
+                         ("curtail_median", st.get("median")),
+                         ("curtail_iqr", st.get("iqr")),
+                         ("zero_share", st.get("zero_share"))):
+            exp = row.get(key)
+            if pd.notna(exp) and got is not None:
+                max_stat = max(max_stat, abs(float(got) - float(exp)))
+        if int(row.get("n_ac_fail", -1)) != int(st.get("n_ac_fail")):
+            ok_stat = False
+    piv = df.pivot_table(index=["window_id", "seed"], columns="strategy",
+                         values="curtail_mwh", aggfunc="first")
+    for a, b in (("B-SSP", "B-AC"), ("B-SSP", "C-Rolling"), ("B-AC", "C-Rolling")):
+        key = "%s_minus_%s" % (a, b)
+        dd = R4._paired_stats(piv[a], piv[b])
+        pj = (meta.get("paired") or {}).get(key) or {}
+        for fld in ("mean", "median", "ci_lo", "ci_hi", "p_two"):
+            if pj.get(fld) is not None and dd.get(fld) is not None:
+                max_stat = max(max_stat, abs(float(dd[fld]) - float(pj[fld])))
+    _r4_chk(checks, "summary_rebuild", bool(ok_stat and max_stat <= 1e-4),
+            max_abs_diff=round(float(max_stat), 8), tol=R4_TOL)
+
+    # 与封版高斯参照的 B-AC/C 一致性（跨批次：退化 LP 并列解对线程/数值路径敏感，
+    # 逐样本差异只能定性比较；本批 42 样本内部配对仍是主判据）
+    max_ref = 0.0
+    ok_ref = True
+    ref_detail = {}
+    if meta.get("gaussian_reference_max_abs_diff_mwh") is not None:
+        d3 = pd.read_csv(common.path("results", "round3", "robust_wp1_10pct_1.csv"))
+        piv3 = d3.pivot_table(index=["window_id", "seed"], columns="strategy",
+                              values="curtail_mwh", aggfunc="first")
+        for st in ("B-AC", "C-Rolling"):
+            ours = df[df["strategy"] == st].set_index(["window_id", "seed"])["curtail_mwh"]
+            refv = piv3[st]
+            common_idx = [i for i in ours.index if i in refv.index]
+            if not common_idx:
+                continue
+            diff = np.abs(np.asarray([float(ours.loc[i]) for i in common_idx])
+                          - np.asarray([float(refv.loc[i]) for i in common_idx]))
+            mean_gap = abs(float(np.mean([float(ours.loc[i]) for i in common_idx]))
+                           - float(np.mean([float(refv.loc[i]) for i in common_idx])))
+            max_ref = max(max_ref, float(np.max(diff)))
+            ref_detail[st] = dict(mean_gap_mwh=round(mean_gap, 6),
+                                  max_abs_diff_mwh=round(float(np.max(diff)), 6))
+            ok_ref = ok_ref and mean_gap <= 0.5
+        ref_detail["note"] = ("同口径（默认求解器+min_migration）封版参照；逐样本差异来自"
+                              "退化 LP 并列解对数值/线程路径的敏感性，均值差异 <=0.5 MWh "
+                              "视为一致，本批内部配对为主判据")
+    _r4_chk(checks, "gaussian_reference_consistent", ok_ref,
+            max_abs_diff=round(float(max_ref), 6), detail=ref_detail)
+
+    # SSP 场景生成可复现（首个样本的场景 1）
+    fs_path = os.path.join(d, "ssp_scenarios.npz")
+    ok_sc = True
+    max_sc = 0.0
+    if os.path.exists(fs_path):
+        fz = np.load(fs_path)
+        r = dg.iloc[0]
+        w = wins[r["window_id"]]
+        base, _ = R4._sample_context(cfgp, net, w)
+        fcast = R4.rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                          base["wind_capacity"],
+                                          base["pv_capacity"], 0.10, rho=0.7,
+                                          seed=int(r["seed"]))
+        scen_da, _ = R4._prepare_da(cfgp, base, fcast)
+        scens = R4._ssp_scenarios(cfgp, scen_da, S)
+        max_sc = max(float(np.max(np.abs(np.asarray(scens[0]["wind_avail"])
+                                         - fz["wind0"][0]))),
+                     float(np.max(np.abs(np.asarray(scens[0]["pv_avail"])
+                                         - fz["pv0"][0]))))
+        ok_sc = max_sc <= 1e-9
+    _r4_chk(checks, "ssp_scenarios_reproducible", bool(ok_sc),
+            max_abs_diff=round(float(max_sc), 12))
+
+    # 独立重跑审计样本（1 个样本：A/B-AC/C-Rolling/B-SSP）
+    max_audit = 0.0
+    ok_audit = True
+    r = dg.iloc[0]
+    w = wins[r["window_id"]]
+    base, caps_rt = R4._sample_context(cfgp, net, w)
+    fcast = R4.rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                      base["wind_capacity"], base["pv_capacity"],
+                                      0.10, rho=0.7, seed=int(r["seed"]))
+    scen_da, caps_da = R4._prepare_da(cfgp, base, fcast)
+    got = R4._run_closed_loop(cfgp, base, scen_da, caps_da, caps_rt)
+    scens = R4._ssp_scenarios(cfgp, scen_da, S)
+    plan = __import__("round4_models").TwoStagePlan(
+        cfgp, scen_da, scens, caps=caps_da,
+        rate_plan=R4.rolling._rates(scen_da, "qaware"), tie_break=R4.TIE,
+        name="audit_ssp").solve()
+    if plan.get("solve_status") == "OPTIMAL":
+        got["B-SSP"] = R4.rolling.ac_loop(
+            base, cfgp, R4.rolling._rates(base, "naive"), "flex",
+            x_fix=np.asarray(plan["x"], dtype=float), caps=caps_rt,
+            tie_break=R4.TIE)
+    for s in ("A", "B-AC", "C-Rolling", "B-SSP"):
+        row = df[(df["window_id"] == r["window_id"])
+                 & (df["seed"] == int(r["seed"])) & (df["strategy"] == s)]
+        if not len(row) or got.get(s, {}).get("curtail_mwh") is None:
+            continue
+        dcur = abs(float(got[s]["curtail_mwh"]) - float(row["curtail_mwh"].iloc[0]))
+        max_audit = max(max_audit, dcur)
+        ok_audit = ok_audit and dcur <= R4_TOL
+    _r4_chk(checks, "independent_audit_rerun", ok_audit,
+            max_abs_diff=round(float(max_audit), 8), tol=R4_TOL,
+            sample="%s/seed%s" % (r["window_id"], int(r["seed"])),
+            ssp_status=plan.get("solve_status"))
+    out["all_ok"] = all(c["ok"] for c in checks)
+    out["S"] = S
+    out["max_abs_diff"] = round(float(max(max_stat, max_ref, max_sc, max_audit)), 8)
+    print("[r4-verify] ssp checks %d/%d (S=%d), max_diff=%.2e -> %s"
+          % (sum(1 for c in checks if c["ok"]), len(checks), S,
+             out["max_abs_diff"], "OK" if out["all_ok"] else "FAIL"))
     return out
 
 

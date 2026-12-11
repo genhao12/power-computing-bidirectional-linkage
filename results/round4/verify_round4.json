@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-11T17:31:23+0800",
+  "created": "2026-12-11T18:01:14+0800",
   "mode": "round4",
   "tol": 0.0001,
   "steps": {
@@ -266,13 +266,114 @@
       "all_ok": true,
       "n_artifacts": 37,
       "max_abs_diff": 1e-05
+    },
+    "ramp": {
+      "step": "ramp",
+      "present": true,
+      "checks": [
+        {
+          "name": "coverage_42x3",
+          "ok": true,
+          "detail": {
+            "n_samples": 42,
+            "strategies": [
+              "A",
+              "B-AC",
+              "C-Rolling"
+            ],
+            "n_rows": 126
+          }
+        },
+        {
+          "name": "error_generator_reproducible",
+          "ok": true,
+          "detail": {
+            "max_forecast_abs_diff": 0.0,
+            "max_nrmse_abs_diff": 0.0,
+            "n": 42
+          }
+        },
+        {
+          "name": "summary_rebuild",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "tol": 0.0001
+          }
+        },
+        {
+          "name": "independent_audit_rerun",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 4.889e-05,
+            "n": 6,
+            "tol": 0.0001,
+            "audit": [
+              {
+                "window_id": "ho_00",
+                "seed": 42,
+                "strategy": "A",
+                "got": 167.354049,
+                "stored": 167.354
+              },
+              {
+                "window_id": "ho_00",
+                "seed": 42,
+                "strategy": "B-AC",
+                "got": 66.074542,
+                "stored": 66.0745
+              },
+              {
+                "window_id": "ho_00",
+                "seed": 42,
+                "strategy": "C-Rolling",
+                "got": 61.515367,
+                "stored": 61.5154
+              },
+              {
+                "window_id": "ho_01",
+                "seed": 42,
+                "strategy": "A",
+                "got": 334.404151,
+                "stored": 334.4042
+              },
+              {
+                "window_id": "ho_01",
+                "seed": 42,
+                "strategy": "B-AC",
+                "got": 120.142478,
+                "stored": 120.1425
+              },
+              {
+                "window_id": "ho_01",
+                "seed": 42,
+                "strategy": "C-Rolling",
+                "got": 108.250918,
+                "stored": 108.2509
+              }
+            ]
+          }
+        },
+        {
+          "name": "gaussian_reference_consistent",
+          "ok": true,
+          "detail": {
+            "max_abs_diff": 0.0,
+            "source": "results/round3/robust_wp1_10pct_1.csv"
+          }
+        }
+      ],
+      "all_ok": true,
+      "n_samples": 42,
+      "max_abs_diff": 4.889e-05
     }
   },
   "steps_present": [
     "n1",
-    "pue"
+    "pue",
+    "ramp"
   ],
   "all_ok": true,
-  "n_checks": 18,
-  "n_checks_ok": 18
+  "n_checks": 23,
+  "n_checks_ok": 23
 }

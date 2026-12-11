@@ -1,0 +1,141 @@
+{
+  "created": "2026-12-11T18:01:02+0800",
+  "scope": "WP1 14 留出窗口 × 3 种子 = 42 样本，10% NRMSE 精确标定",
+  "solver": "default(no lock)+min_migration",
+  "error_model": "gaussian 对照=AR(1) rho=0.7；本实验=厚尾 AR(1)（Student-t df=4 标准化驱动）+ 爬坡相位滞后项（|Δcf|>=0.05 时预测只跟上涨落 1-lag，lag=0.40）；逐样本二分 sigma 使合并 NRMSE 精确=0.10（容差 1e-9）",
+  "policy": "A / B-AC / C-Rolling；B-AC = qaware 规划 + 冻结任务 + 真实限额 AC 执行；caps_rt 由未加 caps 的 A 组真实执行派生，caps_da 由 A 组日前执行派生",
+  "n_samples": 42,
+  "n_rows": 126,
+  "stats": {
+    "A": {
+      "n": 42,
+      "mean": 44.1031,
+      "ci_lo": 18.1702,
+      "ci_hi": 74.7261,
+      "median": 0.0,
+      "iqr": 18.6945,
+      "p95": 326.0517,
+      "zero_share": 0.6429,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 1.329
+    },
+    "B-AC": {
+      "n": 42,
+      "mean": 16.4712,
+      "ci_lo": 7.0693,
+      "ci_hi": 27.7091,
+      "median": 0.0001,
+      "iqr": 12.1976,
+      "p95": 117.452,
+      "zero_share": 0.6429,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 2.515
+    },
+    "C-Rolling": {
+      "n": 42,
+      "mean": 11.7605,
+      "ci_lo": 3.879,
+      "ci_hi": 21.4647,
+      "median": 0.0,
+      "iqr": 0.0009,
+      "p95": 98.981,
+      "zero_share": 0.7143,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": 28.339
+    }
+  },
+  "paired": {
+    "bac_minus_c": {
+      "n": 42,
+      "n_nonzero": 26,
+      "mean": 4.7107,
+      "median": 0.0001,
+      "ci_lo": 2.1716,
+      "ci_hi": 7.6444,
+      "iqr": 3.9449,
+      "share_a_worse": 0.5952,
+      "p_two": 3.1234793789238326e-05
+    },
+    "bac_minus_a": {
+      "n": 42,
+      "n_nonzero": 25,
+      "mean": -27.6319,
+      "median": 0.0,
+      "ci_lo": -47.0189,
+      "ci_hi": -11.1831,
+      "iqr": 5.3659,
+      "share_a_worse": 0.2857,
+      "p_two": 0.027459821235626777
+    },
+    "c_minus_a": {
+      "n": 42,
+      "n_nonzero": 18,
+      "mean": -32.3426,
+      "median": 0.0,
+      "ci_lo": -53.5929,
+      "ci_hi": -14.155,
+      "iqr": 18.0701,
+      "share_a_worse": 0.0,
+      "p_two": 0.00019336227204951276
+    }
+  },
+  "gaussian_reference": {
+    "source": "results/round3/robust_wp1_10pct_1.csv",
+    "error_model": "gaussian_ar1",
+    "n_pairs": 42,
+    "bac": {
+      "n": 42,
+      "mean": 15.9668,
+      "ci_lo": 6.7958,
+      "ci_hi": 26.7644,
+      "median": 0.0001,
+      "iqr": 13.1465,
+      "p95": 104.8839,
+      "zero_share": 0.6905,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": null
+    },
+    "c": {
+      "n": 42,
+      "mean": 12.0655,
+      "ci_lo": 4.0205,
+      "ci_hi": 21.9973,
+      "median": 0.0,
+      "iqr": 0.0008,
+      "p95": 99.6035,
+      "zero_share": 0.7143,
+      "n_rows": 42,
+      "n_feasible": 42,
+      "n_infeasible": 0,
+      "n_ac_fail": 0,
+      "mean_wall_s": null
+    },
+    "diff_bac_c": {
+      "n": 42,
+      "n_nonzero": 23,
+      "mean": 3.9013,
+      "median": 0.0001,
+      "ci_lo": 1.6358,
+      "ci_hi": 6.6124,
+      "iqr": 1.3049,
+      "share_a_worse": 0.5476,
+      "p_two": 2.2563353012625202e-05
+    }
+  },
+  "implementation": {
+    "code": "code/round4.py:run_ramp",
+    "generator": "code/round4_models.py:ramp_forecast"
+  }
+}

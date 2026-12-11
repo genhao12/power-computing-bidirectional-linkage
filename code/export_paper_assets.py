@@ -160,7 +160,8 @@ def _tex_table(caption, label, colspec, header, body, note=None, size="\\small")
     return "\n".join(lines)
 
 
-def build_tables(round2, groups, round3, dual):
+def build_tables(round2, groups, round3, dual, round4=None):
+    round4 = round4 or {}
     blocks = []
     canon = _canonical_table(groups)
     real = _realistic_rows(round3)
@@ -503,10 +504,179 @@ def build_tables(round2, groups, round3, dual):
             "tab:case14_5idc", "llrrrrrr",
             ["Condition", "Strategy", "3-IDC (MWh)", "5-IDC (MWh)", "$\\Delta$ (MWh)",
              "5-IDC common-limit (MWh)", "Rounds", "AC"], body, size="\\footnotesize"))
+    # ==================== Round 4：严密性强化包（独立表格） ====================
+    r4 = round4 or {}
+    # ---- Table 13: N-1 安全扫描
+    n1 = r4.get("n1") or {}
+    n1_rows = n1.get("rows") or []
+    if n1_rows:
+        grid_name = {"ieee14_3idc": "3-IDC", "ieee14_5idc": "5-IDC"}
+        body = ["%s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
+            grid_name.get(r["grid"], r["grid"]), r["scenario"],
+            name.get(r["strategy"], r["strategy"]),
+            _f(r["conv_rate_pct"], 2), _f(r["over100_pct"], 2),
+            _f(r["over110_pct"], 2), _f(r["voltage_viol_pct"], 2),
+            _f(r["worst_loading"], 4)) for r in n1_rows]
+        blocks.append(_tex_table(
+            "N-1 AC static-security screening of the final 24-h dispatches "
+            "(3-IDC and 5-IDC, main/stress, four strategies). Each in-service "
+            "non-radial branch is outaged per hour and the AC power flow is re-solved. "
+            "The radial branch 7--8 (which islands bus~8) is excluded by construction. "
+            "``$>100\\%%$''/``$>110\\%%$'' are the shares of N-1 cases with any branch "
+            "loading above the threshold; ``V'' counts voltage violations outside "
+            "0.90--1.10~pu. All N-1 flows converge; the network has no N-1 thermal "
+            "margin under the calibrated ratings, independently of the task strategy.",
+            "tab:r4n1", "llrrrrrr",
+            ["Grid", "Condition", "Strategy", "Conv. (\\%)", "$>100\\%$",
+             "$>110\\%$", "V viol. (\\%)", "Worst loading"], body,
+            size="\\footnotesize"))
+    # ---- Table 14: 动态 PUE + 基础负荷扫描
+    pue = r4.get("pue") or {}
+    if pue:
+        b = {(r["scenario"], r["strategy"]): r for r in (pue.get("baseline") or [])}
+        q = {(r["scenario"], r["strategy"]): r for r in (pue.get("pue_rows") or [])}
+        body = []
+        body.append("\\multicolumn{5}{l}{\\textit{Panel A: dynamic PUE(t), "
+                    "mean = 1.25, range [1.15, 1.38] (main condition)}} \\\\")
+        for st in ("A", "B-Linear", "B-AC", "C"):
+            bb, qq = b.get(("main", st)) or {}, q.get(("main", st)) or {}
+            d = (float(qq.get("curtail_mwh")) - float(bb.get("curtail_mwh"))
+                 if bb.get("curtail_mwh") is not None
+                 and qq.get("curtail_mwh") is not None else None)
+            body.append("%s & %s & %s & %s & %s \\\\" % (
+                name.get(st, st), _f(bb.get("curtail_mwh"), 4),
+                _f(qq.get("curtail_mwh"), 4), _f(d, 4),
+                "yes" if qq.get("ac_ok") else "no"))
+        body.append("\\midrule")
+        body.append("\\multicolumn{5}{l}{\\textit{Panel B: static base-load share "
+                    "sweep, main-condition curtailment (MWh)}} \\\\")
+        rows = pue.get("base_scan_rows") or []
+        for ratio in (0.15, 0.25, 0.35):
+            cells = []
+            for st in ("A", "B-Linear", "B-AC", "C"):
+                rr = [x for x in rows if x["scenario"] == "main"
+                      and x["strategy"] == st
+                      and abs(float(x["base_load_ratio"]) - ratio) < 1e-9]
+                cells.append(_f(rr[0]["curtail_mwh"], 3) if rr else "--")
+            body.append("%d\\%% & %s \\\\" % (int(round(ratio * 100)),
+                                              " & ".join(cells)))
+        blocks.append(_tex_table(
+            "Data-centre physical realism. Panel A replaces the static PUE of 1.25 "
+            "by a temperature-driven diurnal PUE(t) with exactly the same daily mean "
+            "(IT energy unchanged), which re-orders B-Linear and B-AC but leaves the "
+            "qualitative ranking and AC feasibility of the main condition unchanged. "
+            "Panel B sweeps the static base-load share (15/25/35\\%% of the fixed-plan "
+            "peak); curtailment decreases monotonically with the load share.",
+            "tab:r4pue", "lrrrrr",
+            ["Strategy", "B0 (MWh)", "PUE(t) (MWh)", "$\\Delta$ (MWh)", "AC"], body,
+            size="\\footnotesize"))
+    # ---- Table 15: MEF 碳基线
+    mef_meta = pue.get("mef") or {}
+    if mef_meta:
+        rows = pue.get("mef_rows") or []
+        body = []
+        for r in rows:
+            body.append("%s & %s & %s & %s & %s & %s & %s \\\\" % (
+                r["scenario"], r["strategy"], _f(r.get("da_curtail_mwh"), 4),
+                _f(r.get("curtail_mwh"), 4), _f(r.get("emissions_tco2"), 2),
+                _f(r.get("cost_usd"), 1), "yes" if r.get("ac_ok") else "no"))
+        dig = ((pue.get("mef_diagnostics") or {}).get("diagnostics") or {})
+        try:
+            pk = dig["main"]["B-Carbon-MEF"]["max_hourly_mw"]
+            pk2 = dig["main"]["B-Carbon-avg"]["max_hourly_mw"]
+            pk_txt = ("%.1f vs %.1f MW" % (float(pk), float(pk2)))
+        except Exception:  # noqa: BLE001
+            pk_txt = "--"
+        blocks.append(_tex_table(
+            "Marginal-emission-factor (MEF) open-loop baseline. MEF(t) is obtained by "
+            "load-perturbation network-constrained economic dispatch on the A-group "
+            "execution point (per-site $+1$~MW, load-weighted into an hourly scalar; "
+            "mean %.3f vs average carbon intensity %.3f t/MWh). Both carbon baselines "
+            "use the unified open-loop semantics (qaware plan, frozen tasks, true-limit "
+            "AC execution). The MEF plan concentrates computing load into low-MEF hours "
+            "(hourly peak %s) and becomes AC-infeasible under the true limits, whereas "
+            "the average-intensity baseline stays feasible --- a safety caveat for "
+            "marginal-signal-only carbon coordination."
+            % (float((mef_meta.get("main") or {}).get("mef_mean") or 0.0),
+               float((mef_meta.get("main") or {}).get("avg_ci_mean") or 0.0), pk_txt),
+            "tab:r4mef", "llrrrrr",
+            ["Condition", "Strategy", "DA curtail (MWh)", "RT curtail (MWh)",
+             "Emissions (t)", "Cost (USD)", "AC"], body, size="\\footnotesize"))
+    # ---- Table 16: 非高斯误差
+    ramp = r4.get("ramp") or {}
+    if ramp:
+        st = ramp.get("stats") or {}
+        body = []
+        for s in ("A", "B-AC", "C-Rolling"):
+            x = st.get(s) or {}
+            body.append("%s & %s & %s & %s & %s & %s & %s \\\\" % (
+                name.get(s, s), x.get("n_feasible"), _f(x.get("mean")),
+                _f(x.get("median")), _f(x.get("iqr")),
+                _f(100.0 * float(x.get("zero_share") or 0.0), 1),
+                x.get("n_ac_fail")))
+        body.append("\\midrule")
+        pj = ramp.get("paired") or {}
+        for label, key in (("$B_{AC}-C$", "bac_minus_c"),
+                           ("$B_{AC}-A$", "bac_minus_a"),
+                           ("$C-A$", "c_minus_a")):
+            d = pj.get(key) or {}
+            body.append("%s & %s & %s & %s & %s & %s & -- \\\\" % (
+                label, d.get("n"), _f(d.get("mean")), _f(d.get("median")),
+                "[%s, %s]" % (_f(d.get("ci_lo")), _f(d.get("ci_hi"))),
+                _f(d.get("p_two"), 4)))
+        ref = ramp.get("gaussian_reference") or {}
+        ref_note = ""
+        if ref:
+            ref_note = (" The Gaussian AR(1) reference (same 42 samples, same solver "
+                        "semantics) gives $B_{AC}-C=%s$~MWh, i.e. the same sign and "
+                        "order of magnitude." % _f((ref.get("diff_bac_c") or {}).get("mean")))
+        blocks.append(_tex_table(
+            "Non-Gaussian forecast-error robustness on the 42-sample WP1 subset "
+            "(14 windows $\\times$ 3 seeds, exactly 10\\%% NRMSE). The error model "
+            "combines a heavy-tailed Student-$t$ AR(1) driver (df = 4) with a "
+            "ramp-phase lag (systematic under-shoot on |$\\Delta$cf| $\\geq$ 0.05). "
+            "Estimates are means over AC-feasible samples; the paired rows report "
+            "bootstrap 95\\%% CIs (10{,}000 resamples) and two-sided Wilcoxon p-values."
+            + ref_note,
+            "tab:r4ramp", "lrrrrrr",
+            ["Strategy", "Feasible $n$", "Mean (MWh)", "Median (MWh)", "IQR (MWh)",
+             "Zero share (\\%)", "AC fails"], body, size="\\footnotesize"))
+    # ---- Table 17: B-SSP
+    ssp = r4.get("ssp") or {}
+    if ssp:
+        st = ssp.get("stats") or {}
+        body = []
+        for s in ("A", "B-AC", "C-Rolling", "B-SSP"):
+            x = st.get(s) or {}
+            body.append("%s & %s & %s & %s & %s & -- & %s \\\\" % (
+                name.get(s, s), x.get("n_feasible"), _f(x.get("mean")),
+                _f(x.get("median")), _f(x.get("iqr")), x.get("n_ac_fail")))
+        body.append("\\midrule")
+        for label, key in (("$B_{SSP}-B_{AC}$", "B-SSP_minus_B-AC"),
+                           ("$B_{SSP}-C$", "B-SSP_minus_C-Rolling"),
+                           ("$B_{AC}-C$", "B-AC_minus_C-Rolling")):
+            d = (ssp.get("paired") or {}).get(key) or {}
+            body.append("%s & %s & %s & %s & %s & [%s, %s] & -- \\\\" % (
+                label, d.get("n"), _f(d.get("mean")), _f(d.get("median")),
+                _f(d.get("iqr")), _f(d.get("ci_lo")), _f(d.get("ci_hi"))))
+        blocks.append(_tex_table(
+            "Two-stage stochastic-programming open-loop baseline $B_{SSP}$ on the "
+            "42-sample 10\\%% NRMSE subset. Stage~1 optimises a scenario-shared frozen "
+            "compute schedule under qaware limits (min-migration tie-break); stage~2 "
+            "optimises conventional generation and curtailment per scenario. "
+            "S = %s independent AR(1) scenarios are generated with fixed seeds "
+            "(9000+s) independent of the realised availability. The frozen stage-1 "
+            "schedule is then executed under the true realisation with the true-limit "
+            "AC loop. Paired rows: bootstrap 95\\%% CI and two-sided Wilcoxon p."
+            % ((ssp.get("model") or {}).get("S")),
+            "tab:r4ssp", "lrrrrrr",
+            ["Strategy", "Feasible $n$", "Mean (MWh)", "Median (MWh)", "IQR (MWh)",
+             "95\\% CI / paired diff", "AC fails"], body, size="\\footnotesize"))
     return blocks
 
 
-def build_numbers(round2, groups, round3, dual):
+def build_numbers(round2, groups, round3, dual, round4=None):
+    round4 = round4 or {}
     nums = {}
     canon = {(r["scenario"], r["strategy"]): r for r in _canonical_table(groups)}
     for (sc, st), r in canon.items():
@@ -680,6 +850,95 @@ def build_numbers(round2, groups, round3, dual):
         nums["case14_5idc_wp1_diff_mean_mwh"] = f5.get("diff_mean")
         nums["case14_5idc_wp1_bac_ac_fail"] = f5.get("bac_ac_fail")
         nums["case14_5idc_wp1_c_ac_fail"] = f5.get("c_ac_fail")
+    # ==================== Round 4：严密性强化包 ====================
+    n1 = (round4 or {}).get("n1") or {}
+    for row in (n1.get("rows") or []):
+        tag = "round4_n1_%s_%s_%s" % (
+            row["grid"], row["scenario"], str(row["strategy"]).lower().replace("-", "_"))
+        for key in ("conv_rate_pct", "over100_pct", "over110_pct",
+                    "voltage_viol_pct", "worst_loading", "min_vm"):
+            if row.get(key) is not None:
+                nums[tag + "_" + key] = round(float(row[key]), 6)
+    cov = n1.get("coverage") or {}
+    nums["round4_n1_cases_available"] = cov.get("n_cases_available")
+    nums["round4_n1_cases_planned"] = cov.get("n_cases_planned")
+    nums["round4_n1_valid_branch_hours"] = cov.get("n_valid_branch_hours")
+    pue = (round4 or {}).get("pue") or {}
+    pm = pue.get("pue_curve") or {}
+    if pm:
+        nums["round4_pue_mean"] = pm.get("pue_mean")
+        nums["round4_pue_min"] = pm.get("pue_min")
+        nums["round4_pue_max"] = pm.get("pue_max")
+        nums["round4_pue_p"] = pm.get("p")
+    b = {(r["scenario"], r["strategy"]): r for r in (pue.get("baseline") or [])}
+    for r in (pue.get("pue_rows") or []):
+        tag = "round4_pue_%s_%s" % (r["scenario"],
+                                    str(r["strategy"]).lower().replace("-", "_"))
+        nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
+        nums[tag + "_ac_ok"] = bool(r.get("ac_ok"))
+        bb = b.get((r["scenario"], r["strategy"]))
+        if bb is not None and r.get("curtail_mwh") is not None \
+                and bb.get("curtail_mwh") is not None:
+            nums[tag + "_delta_vs_baseline_mwh"] = round(
+                float(r["curtail_mwh"]) - float(bb["curtail_mwh"]), 4)
+    for r in (pue.get("base_scan_rows") or []):
+        tag = "round4_basescan_%d_%s_%s" % (
+            int(round(100 * float(r["base_load_ratio"]))), r["scenario"],
+            str(r["strategy"]).lower().replace("-", "_"))
+        nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
+        nums[tag + "_ac_ok"] = bool(r.get("ac_ok"))
+    mef_meta = pue.get("mef") or {}
+    if mef_meta:
+        for sc in ("main", "stress"):
+            mm = mef_meta.get(sc) or {}
+            nums["round4_mef_%s_mean" % sc] = mm.get("mef_mean")
+            nums["round4_mef_%s_min" % sc] = mm.get("mef_min")
+            nums["round4_mef_%s_max" % sc] = mm.get("mef_max")
+            nums["round4_avg_ci_%s_mean" % sc] = mm.get("avg_ci_mean")
+    for r in (pue.get("mef_rows") or []):
+        tag = "round4_mef_%s_%s" % (r["scenario"],
+                                    str(r["strategy"]).lower().replace("-", "_"))
+        nums[tag + "_da_curtail_mwh"] = r.get("da_curtail_mwh")
+        nums[tag + "_rt_curtail_mwh"] = r.get("curtail_mwh")
+        nums[tag + "_ac_ok"] = bool(r.get("ac_ok"))
+        nums[tag + "_status"] = r.get("status")
+    ramp = (round4 or {}).get("ramp") or {}
+    for s, x in (ramp.get("stats") or {}).items():
+        tag = "round4_ramp_%s" % str(s).lower().replace("-", "_")
+        nums[tag + "_mean_mwh"] = x.get("mean")
+        nums[tag + "_median_mwh"] = x.get("median")
+        nums[tag + "_iqr_mwh"] = x.get("iqr")
+        nums[tag + "_zero_share"] = x.get("zero_share")
+        nums[tag + "_ac_fail"] = x.get("n_ac_fail")
+    for name, d in (ramp.get("paired") or {}).items():
+        tag = "round4_ramp_paired_%s" % name
+        for key in ("mean", "median", "ci_lo", "ci_hi", "p_two", "share_a_worse"):
+            if (d or {}).get(key) is not None:
+                nums[tag + "_" + key] = d[key]
+    gd = ((ramp.get("gaussian_reference") or {}).get("diff_bac_c") or {})
+    if gd:
+        nums["round4_ramp_gaussian_diff_bac_c_mean"] = gd.get("mean")
+    ssp = (round4 or {}).get("ssp") or {}
+    for s, x in (ssp.get("stats") or {}).items():
+        tag = "round4_ssp_%s" % str(s).lower().replace("-", "_")
+        nums[tag + "_mean_mwh"] = x.get("mean")
+        nums[tag + "_median_mwh"] = x.get("median")
+        nums[tag + "_iqr_mwh"] = x.get("iqr")
+        nums[tag + "_ac_fail"] = x.get("n_ac_fail")
+    for name, d in (ssp.get("paired") or {}).items():
+        tag = "round4_ssp_paired_%s" % name
+        for key in ("mean", "median", "ci_lo", "ci_hi", "p_two"):
+            if (d or {}).get(key) is not None:
+                nums[tag + "_" + key] = d[key]
+    nums["round4_ssp_S"] = (ssp.get("model") or {}).get("S")
+    nums["round4_ssp_solve_s_mean"] = ssp.get("ssp_solve_s_mean")
+    nums["round4_ssp_solve_s_max"] = ssp.get("ssp_solve_s_max")
+    ver = (round4 or {}).get("verify") or {}
+    if ver:
+        nums["round4_verify_all_ok"] = bool(ver.get("all_ok"))
+        nums["round4_verify_checks_ok"] = ver.get("n_checks_ok")
+        nums["round4_verify_checks"] = ver.get("n_checks")
+        nums["round4_verify_max_abs_diff"] = ver.get("max_abs_diff")
     return nums
 
 
@@ -688,27 +947,34 @@ def main():
     groups = _read_csv("results/round2/canonical/groups.csv")
     round3 = _read_json("results/round3/round3_summary.json")
     dual = _read_csv("results/round3/forecast_error/summary_dual_basis.csv")
+    r4p = common.path("results", "round4", "round4_summary.json")
+    round4 = None
+    if os.path.exists(r4p):
+        with open(r4p, "r", encoding="utf-8") as fh:
+            round4 = json.load(fh)
 
     tex = ["% Auto-generated by code/export_paper_assets.py -- do not edit by hand.",
            "% Sources: results/round2/round2_summary.json, "
            "results/round2/canonical/groups.csv,",
            "%          results/round3/round3_summary.json, "
-           "results/round3/forecast_error/summary_dual_basis.csv",
+           "results/round3/forecast_error/summary_dual_basis.csv,",
+           "%          results/round4/round4_summary.json",
            "% Requires: \\usepackage{booktabs}", ""]
-    tex += build_tables(round2, groups, round3, dual)
+    tex += build_tables(round2, groups, round3, dual, round4)
     tex.append("")
     tex_path = common.path(OUT_TEX)
     common.ensure_dir(os.path.dirname(tex_path))
     with open(tex_path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(tex))
 
-    numbers = build_numbers(round2, groups, round3, dual)
+    numbers = build_numbers(round2, groups, round3, dual, round4)
     json_path = common.path(OUT_JSON)
     common.dump_json(dict(created=common.now_iso() if hasattr(common, "now_iso") else None,
                           sources=dict(round2="results/round2/round2_summary.json",
                                        round2_canonical="results/round2/canonical/groups.csv",
                                        round3="results/round3/round3_summary.json",
-                                       wp1_dual="results/round3/forecast_error/summary_dual_basis.csv"),
+                                       wp1_dual="results/round3/forecast_error/summary_dual_basis.csv",
+                                       round4="results/round4/round4_summary.json"),
                           numbers=numbers), json_path)
     print("[export] %s（%d 个表）" % (common.relpath(tex_path),
                                      sum(1 for ln in tex if "\\begin{table}" in ln)))
