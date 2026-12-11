@@ -1,0 +1,5 @@
+﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,avg_solve_s,total_wall_s,mip_gap,limit_changes
+AC_PASS,,1177.3327,9.4492,40109.5865,3105554.097,1.0,True,3,,0.0,0.0,0.997885,0.955,1.04,3.236,highRE,A,1.079,7.034,,{}
+AC_PASS,,1177.7402,9.4525,40109.7593,3086843.46,1.0,True,3,,0.0,0.0,0.995707,0.955,1.04,2.714,highRE,B-Linear,0.905,12.664,,{}
+AC_PASS,,1177.7113,9.4523,40109.7471,3086838.749,1.0,True,3,,0.0,0.0,0.995686,0.955,1.04,2.685,highRE,B-AC,0.895,12.794,,{}
+AC_PASS,,1178.3115,9.4571,40110.0016,3091296.625,1.0,True,3,,0.0,0.0,0.990207,0.955,1.04,11.935,highRE,C,3.978,17.298,,{}

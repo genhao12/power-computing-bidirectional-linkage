@@ -403,9 +403,11 @@ def build_tables(round2, groups, round3, dual):
              "[Min, Max] (MWh)", "Range/mean (\\%)"], body))
     rw1 = round3.get("robust_wp1_summary") or []
     if rw1:
-        body = ["%s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
+        body = ["%s & %s & %s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
             r["solver"], r["tie_break"], _f(r.get("bac_mean")), _f(r.get("c_mean")),
             _f(r.get("diff_mean")), _f(r.get("share_bac_worse"), 3),
+            "%d/%d" % (int(r.get("bac_ac_fail", 0)), int(r.get("n_samples", 42))),
+            "%d/%d" % (int(r.get("c_ac_fail", 0)), int(r.get("n_samples", 42))),
             _g(r.get("p_two"), 2) if r.get("p_two") is not None else "--",
             int(r.get("n_nonzero") or 0)) for r in rw1]
         blocks.append(_tex_table(
@@ -413,10 +415,54 @@ def build_tables(round2, groups, round3, dual):
             "samples): B-AC minus C curtailment under six solver/tie-break "
             "configurations. The gap is significant only under the declared "
             "\\texttt{min\\_migration} rule; under other tie-break rules it is "
-            "statistically indistinguishable from zero or reverses sign.",
-            "tab:robustwp1", "llrrrrrr",
+            "statistically indistinguishable from zero or reverses sign. The two "
+            "count columns report AC-infeasible samples: the feasibility advantage "
+            "does not belong to C.",
+            "tab:robustwp1", "llrrrrrrrr",
             ["Solver", "Tie-break", "$B_{AC}$ (MWh)", "C (MWh)", "Paired diff",
-             "Share $B>C$", "$p$", "$n_{\\neq 0}$"], body,
+             "Share $B>C$", "$B_{AC}$ infeas.", "C infeas.", "$p$", "$n_{\\neq 0}$"],
+            body, size="\\footnotesize"))
+    # ---- Table 11: IEEE 118 高比例风光变体（独立登记）
+    hre = round3.get("case118_highRE") or {}
+    hr_meta = hre.get("meta") or {}
+    hr_rows = hre.get("summary") or []
+    hr_shared = hre.get("shared") or []
+    if hr_meta and hr_rows:
+        body = []
+        body.append("\\multicolumn{5}{l}{\\textit{Panel A: availability scaling scan "
+                    "(A group, no caps)}} \\\\")
+        for r in hr_meta.get("scan", []):
+            body.append("$\\times$%.2f & %s & %s & %s & %s \\\\" % (
+                float(r["scale"]), _f(r["avail_mwh"], 0),
+                _f(r["a0_curtail_mwh"], 1),
+                _f(r["a0_curtail_rate_pct"], 2) + "\\%", int(r.get("a0_rounds") or 0)))
+        body.append("\\midrule")
+        body.append("\\multicolumn{5}{l}{\\textit{Panel B: four strategies at the "
+                    "selected scale ($\\times$%.2f)}} \\\\" % float(hr_meta["scale"]))
+        for r in hr_rows:
+            body.append("%s & %s & %s & %s & %s \\\\" % (
+                r["strategy"], _f(r.get("curtail_mwh"), 2),
+                _f(r.get("curtail_rate_pct"), 3), int(r.get("rounds") or 0),
+                "yes" if r.get("ac_ok") else "no"))
+        if hr_shared:
+            body.append("\\midrule")
+            body.append("\\multicolumn{5}{l}{\\textit{Panel C: common-limit "
+                        "cross-check}} \\\\")
+            for r in hr_shared:
+                body.append("%s & %s & %s & %s & %s \\\\" % (
+                    r["strategy"], _f(r.get("curtail_mwh"), 2),
+                    _f(r.get("curtail_rate_pct"), 3), int(r.get("rounds") or 0),
+                    "yes" if r.get("ac_ok") else "no"))
+        blocks.append(_tex_table(
+            "Registered high-renewable variant of the IEEE 118-bus case ($\\times$%.2f "
+            "wind/PV capacity, %.0f + %.0f MW). The native 118 main/stress tables are "
+            "unchanged. At this penetration the four strategies collapse to the same "
+            "curtailment, i.e.\\ the spill is set by the export corridor rather than by "
+            "computing-load flexibility." % (
+                float(hr_meta["scale"]), float(hr_meta["wind_capacity_mw"]),
+                float(hr_meta["pv_capacity_mw"])),
+            "tab:case118highre", "lrrrr",
+            ["Case", "Curtailment (MWh)", "Rate (\\%)", "Rounds", "AC"], body,
             size="\\footnotesize"))
     return blocks
 
@@ -533,6 +579,22 @@ def build_numbers(round2, groups, round3, dual):
         tag = "robust_wp1_%s_%s" % (r["solver"], r["tie_break"])
         nums[tag + "_diff_mean_mwh"] = r.get("diff_mean")
         nums[tag + "_share_bac_worse"] = r.get("share_bac_worse")
+    hr = round3.get("case118_highRE") or {}
+    if hr.get("meta"):
+        m = hr["meta"]
+        nums["case118_highre_scale"] = m.get("scale")
+        nums["case118_highre_wind_mw"] = m.get("wind_capacity_mw")
+        nums["case118_highre_pv_mw"] = m.get("pv_capacity_mw")
+        nums["case118_highre_avail_mwh"] = m.get("avail_mwh")
+        nums["case118_highre_a0_rate_pct"] = (m.get("chosen") or {}).get(
+            "a0_curtail_rate_pct")
+    for r in (hr.get("summary") or []):
+        tag = "case118_highre_%s" % r["strategy"].lower().replace("-", "_")
+        nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
+        nums[tag + "_rate_pct"] = r.get("curtail_rate_pct")
+    for r in (hr.get("shared") or []):
+        tag = "case118_highre_shared_%s" % r["strategy"].lower().replace("-", "_")
+        nums[tag + "_curtail_mwh"] = r.get("curtail_mwh")
     return nums
 
 

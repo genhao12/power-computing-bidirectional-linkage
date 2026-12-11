@@ -1370,8 +1370,12 @@ def _readme_auto_lines(cfg, fc, real, ees, sens, base, c118, dual):
                  "仅 `min_migration` 主口径下显著为正（+%s MWh，p<1e-4）；"
                  "`none`/`max_migration` 下不显著甚至可为负——**B-AC 相对 C 的劣势依赖并列规则**，"
                  "正文须声明主口径并同时给出区间；C 相对 A 的优势在所有组合下成立。"
+                 "可行性方面：主口径下两者均 42/42 可行，6 组合中 B-AC 不可行 %d–%d 例、"
+                 "C 不可行 %d–%d 例——**可行性优势不属于 C**，不应写成 C 更可执行。"
                  % (_f(rw1_a["diff_mean"].min()), _f(rw1_a["diff_mean"].max()),
-                    _f(prim["diff_mean"].iloc[0]) if len(prim) else "—"))
+                    _f(prim["diff_mean"].iloc[0]) if len(prim) else "—",
+                    int(rw1_a["bac_ac_fail"].min()), int(rw1_a["bac_ac_fail"].max()),
+                    int(rw1_a["c_ac_fail"].min()), int(rw1_a["c_ac_fail"].max())))
         L.append("")
     if sens is not None:
         def _pick(dim, val, strat, col="curtail_rate_pct"):
@@ -1408,6 +1412,25 @@ def _readme_auto_lines(cfg, fc, real, ees, sens, base, c118, dual):
             L.append("")
             L.append(_md_table(["工况", "A", "B-Linear", "B-AC", "C"], rows))
             L.append("")
+            hr_meta = _read_json_path("results/round3/case118_highRE/variant_meta.json")
+            hr_s = _read_csv(r3, "case118_highRE/summary.csv")
+            hr_sh_a = _read_csv(r3, "case118_highRE/shared_limit.csv")
+            if hr_s is not None and hr_meta is not None:
+                vals = [float(v) for v in hr_s["curtail_mwh"].dropna()]
+                sh_c = "—"
+                if hr_sh_a is not None and len(hr_sh_a[hr_sh_a["strategy"] == "C"]):
+                    sh_c = _f(float(
+                        hr_sh_a[hr_sh_a["strategy"] == "C"]["curtail_mwh"].iloc[0]), 2)
+                L.append("**IEEE 118 高比例风光变体（×%.2f：%.0f+%.0f MW，独立登记）**："
+                         "A 组弃电率 %s%%；四组弃电 %s–%s MWh（极差 %s MWh），"
+                         "共享限额下同为 %s MWh——弃电由网架外送通道决定，"
+                         "灵活性收益不随规模出现（算力负荷占比 4.0%%，14 节点真实化工况 13.2%%）。"
+                         % (hr_meta["scale"], hr_meta["wind_capacity_mw"],
+                            hr_meta["pv_capacity_mw"],
+                            _f(hr_meta["chosen"]["a0_curtail_rate_pct"], 2),
+                            _f(min(vals), 1), _f(max(vals), 1), _f(max(vals) - min(vals), 2),
+                            sh_c))
+                L.append("")
     return L
 
 
@@ -1992,11 +2015,21 @@ def wp5_report(cfg, args):
             L.append("")
             rows = [[r["solver"], r["tie_break"], _f(r["bac_mean"]), _f(r["c_mean"]),
                      _f(r["diff_mean"]), _f(r["share_bac_worse"], 3),
+                     "%d/%d" % (int(r["bac_ac_fail"]), int(r["n_samples"])),
+                     "%d/%d" % (int(r["c_ac_fail"]), int(r["n_samples"])),
                      _f(r.get("p_two"), 4), int(r["n_nonzero"])
                      if pd.notna(r.get("n_nonzero")) else "—"]
                     for _, r in rw1.iterrows()]
             L.append(_md_table(["求解器", "tie-break", "B-AC 均值", "C 均值", "配对差",
-                                "B 更差占比", "p(双)", "n≠0"], rows))
+                                "B 更差占比", "B-AC 不可行", "C 不可行", "p(双)", "n≠0"],
+                               rows))
+            L.append("")
+            L.append("**可行性是否跨组合稳健**：主口径下 B-AC 与 C 均为 42/42 交流可行；"
+                     "6 组合中 B-AC 不可行 %d–%d 例、C 不可行 %d–%d 例（各 42 样本）。"
+                     "即**可行性优势并不属于 C**——在部分并列规则下 C 的逐时重规划反而更容易"
+                     "触发不可行，正文不应声称 C 更“可执行”，可行性结论应只在主口径下表述。"
+                     % (int(rw1["bac_ac_fail"].min()), int(rw1["bac_ac_fail"].max()),
+                        int(rw1["c_ac_fail"].min()), int(rw1["c_ac_fail"].max())))
             L.append("")
             prim = rw1[(rw1["solver"] == "default")
                        & (rw1["tie_break"] == "min_migration")]
@@ -2021,6 +2054,64 @@ def wp5_report(cfg, args):
                         if len(rw1[(rw1["solver"] == "default")
                                    & (rw1["tie_break"] == "max_migration")]) else "—"))
             L.append("")
+
+    # ---------------------------------------------------------------- 高比例风光 118
+    hr_meta = _read_json_path("results/round3/case118_highRE/variant_meta.json")
+    hr = _read_csv(r3, "case118_highRE/summary.csv")
+    hr_shared = _read_csv(r3, "case118_highRE/shared_limit.csv")
+    if hr is not None:
+        L.append("### 4.4 IEEE 118 高比例风光变体（P1-1，独立登记）")
+        L.append("")
+        L.append("原生的 118 主/压力工况弃电率不足 0.1%（网架相对 800 MW 风光并不紧张），"
+                 "无法检验“灵活性收益是否随规模出现”。为此新增**独立登记变体** "
+                 "`scenario118_highRE`：只放大风光容量与逐时可用出力，网架、任务与其余参数不变；"
+                 "原生 `results/round3/case118/` 主表与压力表**不改动**。"
+                 "倍数由 A0（无成本/碳上限、默认求解器、min_migration）弃电率扫描确定，"
+                 "目标区间 5%–15%。")
+        L.append("")
+        if hr_meta is not None:
+            L.append("变体参数：风电 %.0f MW、光伏 %.0f MW（基准各 %.0f MW，倍数 **×%.2f**），"
+                     "日可用电量 %.0f MWh；选择规则 `%s`。"
+                     % (hr_meta["wind_capacity_mw"], hr_meta["pv_capacity_mw"],
+                        hr_meta["base_wind_capacity_mw"], hr_meta["scale"],
+                        hr_meta["avail_mwh"], hr_meta["selection_rule"]))
+            L.append("")
+            rows = [[("×%.2f" % r["scale"]), _f(r["avail_mwh"], 0),
+                     _f(r["a0_curtail_mwh"], 1), _f(r["a0_curtail_rate_pct"], 2) + "%",
+                     r["a0_rounds"], "✓" if r["ac_ok"] else "✗"]
+                    for r in hr_meta.get("scan", [])]
+            L.append("**倍数扫描（A 组，无上限）**")
+            L.append("")
+            L.append(_md_table(["倍数", "日可用 MWh", "A0 弃电 MWh", "A0 弃电率",
+                                "闭环轮次", "交流"], rows))
+            L.append("")
+        rows = [[r["strategy"], _f(r["curtail_mwh"], 2),
+                 _f(r["curtail_rate_pct"], 3), int(r["rounds"]),
+                 "✓" if bool(r["ac_ok"]) else "✗"] for _, r in hr.iterrows()]
+        L.append("**四组策略（WP2 口径：默认求解器、min_migration、真实限额执行）**")
+        L.append("")
+        L.append(_md_table(["策略", "弃电 MWh", "弃电率 %", "闭环轮次", "交流"], rows))
+        L.append("")
+        if hr_shared is not None:
+            rows = [[r["strategy"], int(r["rounds"]), _f(r["curtail_mwh"], 2),
+                     _f(r["curtail_rate_pct"], 3), "✓" if bool(r["ac_ok"]) else "✗"]
+                    for _, r in hr_shared.iterrows()]
+            L.append("**共享限额交叉检验**")
+            L.append("")
+            L.append(_md_table(["策略", "闭环轮次", "弃电 MWh", "弃电率 %", "交流"], rows))
+            L.append("")
+        vals = [float(v) for v in hr["curtail_mwh"].dropna()]
+        spread = (max(vals) - min(vals)) if vals else 0.0
+        L.append("> **机理解释（重要）**：在该变体下四组弃电差异仅 %.2f MWh（%.3f%% of "
+                 "A 组），且共同收敛到同一量级——弃电由 118 网架的外送通道能力决定，"
+                 "算力时空灵活性无法缓解。根因是负荷占比：14 节点真实化工况中算力负荷约占"
+                 "系统负荷 **13.2%%**（13.5 MW 静态 + 20.7 MW 平均 IT），而 118 节点仅约 "
+                 "**4.0%%**（169.7 MW），任务可迁移带来的功率重分布不足以改变潮流瓶颈。"
+                 "因此本文**不应**把 14 节点的灵活性收益外推到 118：规模算例的定位是"
+                 "“可解性 + 交流可执行性”，其消纳对比在中高渗透下由网架瓶颈主导，"
+                 "这一点与 §4.2 的共享限额结论一致。"
+                 % (spread, 100.0 * spread / max(vals) if vals else 0.0))
+        L.append("")
 
     # ---------------------------------------------------------------- 复核
     L.append("## 5. 独立复核")
@@ -2143,6 +2234,9 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
     shl = _read_csv(r3, "shared_limit_all.csv")
     rw2s = _read_csv(r3, "robust_wp2_summary.csv")
     rw1s = _read_csv(r3, "robust_wp1_summary.csv")
+    hr_s = _read_csv(r3, "case118_highRE/summary.csv")
+    hr_sh = _read_csv(r3, "case118_highRE/shared_limit.csv")
+    hr_meta = _read_json_path("results/round3/case118_highRE/variant_meta.json")
     rw2 = _read_csv(r3, "robust_wp2_summary.csv")
     rw1 = _read_csv(r3, "robust_wp1_summary.csv")
     locked = None
@@ -2167,6 +2261,7 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
         wp1_oracle=_rec(orc), wp1_decomposition=_rec(dec), wp1_stats=_rec(sts),
         r2_bac_unified=_rec(r2b), shared_limit=_rec(shl),
         robust_wp2_summary=_rec(rw2s), robust_wp1_summary=_rec(rw1s),
+        case118_highRE=dict(meta=hr_meta, summary=_rec(hr_s), shared=_rec(hr_sh)),
         realistic=_rec(real), ees=_rec(ees),
         sensitivity=_rec(sens), baselines=_rec(base), case118=_rec(c118),
         verify=common.load_json(vp) if os.path.exists(vp) else None,
@@ -2185,6 +2280,10 @@ def _write_summary_json(r3, fc, real, ees, sens, base, c118, cfg=None):
             robust_wp2_summary="results/round3/robust_wp2_summary.csv",
             robust_wp1_10pct="results/round3/robust_wp1_10pct.csv",
             robust_wp1_summary="results/round3/robust_wp1_summary.csv",
+            case118_highRE="results/round3/case118_highRE/summary.csv",
+            case118_highRE_meta="results/round3/case118_highRE/variant_meta.json",
+            case118_highRE_shared="results/round3/case118_highRE/shared_limit.csv",
+            scenario118_highRE="data/processed/scenario118_highRE.json",
             realistic="results/round3/realistic/summary.csv",
             ees="results/round3/ees/summary.csv",
             sensitivity="results/round3/sensitivity/sensitivity_all.csv",
@@ -2813,11 +2912,19 @@ def merge_robust_wp1(cfg, args):
         st = _dist_stats(d.values)
         wt = _wilcoxon_pair(piv["B-AC"].reindex(d.index).values,
                             piv["C-Rolling"].reindex(d.index).values)
+        gb = g[g["strategy"] == "B-AC"]
+        gc = g[g["strategy"] == "C-Rolling"]
+        n_s = int(len(gb))
+        fail_b = int((~gb["ac_ok"].astype(bool)).sum())
+        fail_c = int((~gc["ac_ok"].astype(bool)).sum())
         summ.append(dict(solver=solver, tie_break=tb,
                          bac_mean=_r(piv["B-AC"].mean()),
                          c_mean=_r(piv["C-Rolling"].mean()),
                          diff_mean=_r(d.mean()), diff_median=_r(d.median()),
                          share_bac_worse=_r(float((d > 1e-6).mean())),
+                         n_samples=n_s, bac_ac_fail=fail_b, c_ac_fail=fail_c,
+                         bac_feasible_pct=_r(100.0 * (n_s - fail_b) / max(n_s, 1), 2),
+                         c_feasible_pct=_r(100.0 * (n_s - fail_c) / max(n_s, 1), 2),
                          p_two=wt["p_two"], **st))
     ds = pd.DataFrame(summ)
     ds.to_csv(os.path.join(root, "robust_wp1_summary.csv"), index=False,
@@ -2840,12 +2947,123 @@ def merge_robust_wp1(cfg, args):
     return ds
 
 
+# ==================================================================== P1-1 118 高比例风光
+HIGHRE_SCAN = (1.20, 1.30, 1.40, 1.50, 1.60, 1.80, 2.00)
+
+
+def _highre_build(cfg118, base, k, with_qaware=True):
+    """按倍数 k 放大 118 节点风光容量与逐时可用出力，其余输入保持不变。"""
+    s = copy.deepcopy(base)
+    s["name"] = "highRE"
+    s["wind_capacity"] = round(float(base["wind_capacity"]) * float(k), 6)
+    s["pv_capacity"] = round(float(base["pv_capacity"]) * float(k), 6)
+    s["wind_avail"] = [round(float(v) * float(k), 6) for v in base["wind_avail"]]
+    s["pv_avail"] = [round(float(v) * float(k), 6) for v in base["pv_avail"]]
+    s.pop("rate_mw_qaware", None)
+    s.pop("qaware_stats", None)
+    if with_qaware:
+        lim = qa.add_qaware_limits(cfg118, s)
+        if lim:
+            s["rate_mw_qaware"] = lim["rate_mw_qaware"]
+            s["qaware_stats"] = lim["q_stats"]
+    return s
+
+
+def wp4_case118_highre(cfg, args):
+    """独立登记的高比例风光 118 变体（P1-1）。
+
+    - 不改动原生 results/round3/case118 的主表/压力表；
+    - 先扫描倍数使 A 组弃电率落在 5%–15%，再按 WP2 口径（默认求解器、
+      min_migration、真实限额执行）对比 A / B-Linear / B-AC / C；
+    - 附共享限额交叉检验；产物写入 results/round3/case118_highRE/。
+    """
+    r3 = cfg["round3"]
+    root = common.path(r3["root"])
+    outdir = common.ensure_dir(common.path(root, "case118_highRE"))
+    cfg118 = bi.load_config(common.path(r3["case118_config"]))
+    base = common.load_json(common.path("data", "processed", "scenario118_main.json"))
+    combos = [("A", "A", "naive"), ("B-Linear", "B", "naive"),
+              ("B-AC", "B", "qaware"), ("C", "C", "naive")]
+    t_all = time.time()
+
+    # 1) 倍数扫描（A0，无上限）
+    scan = []
+    for k in HIGHRE_SCAN:
+        scen_k = _highre_build(cfg118, base, k, with_qaware=False)
+        avail = sum(scen_k["wind_avail"]) + sum(scen_k["pv_avail"])
+        a0 = _run_118(scen_k, "A", cfg118, None)
+        rate = 100.0 * float(a0.get("curtail_mwh") or 0.0) / avail
+        scan.append(dict(scale=k, avail_mwh=round(avail, 3),
+                         a0_curtail_mwh=_r(a0.get("curtail_mwh")),
+                         a0_curtail_rate_pct=_r(rate, 4),
+                         a0_rounds=a0.get("n_rounds"), ac_ok=bool(a0.get("ac_ok"))))
+        print("[highRE] scale=%.1f avail=%.0f A0=%.2f MWh (%.2f%%)"
+              % (k, avail, a0.get("curtail_mwh") or 0.0, rate))
+    in_range = [r for r in scan if 5.0 <= r["a0_curtail_rate_pct"] <= 15.0]
+    if in_range:
+        chosen = min(in_range, key=lambda r: abs(r["a0_curtail_rate_pct"] - 10.0))
+        rule = "closest_to_10pct_within_5_15"
+    else:
+        below = [r for r in scan if r["a0_curtail_rate_pct"] < 5.0]
+        chosen = (max(below, key=lambda r: r["a0_curtail_rate_pct"]) if below
+                  else min(scan, key=lambda r: r["a0_curtail_rate_pct"]))
+        rule = "fallback_below_5pct" if below else "fallback_min_rate"
+    k = float(chosen["scale"])
+    print("[highRE] 选择 scale=%.1f（规则 %s，A0=%.2f%%）"
+          % (k, rule, chosen["a0_curtail_rate_pct"]))
+
+    # 2) 登记变体：缩放后的场景 + 元数据
+    scen = _highre_build(cfg118, base, k, with_qaware=True)
+    scen_p = common.path("data", "processed", "scenario118_highRE.json")
+    common.dump_json(scen, scen_p)
+    meta = dict(created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                variant="scenario118_highRE", base="scenario118_main.json",
+                scale=k, selection_rule=rule, scan=scan, chosen=chosen,
+                base_wind_capacity_mw=base["wind_capacity"],
+                base_pv_capacity_mw=base["pv_capacity"],
+                wind_capacity_mw=scen["wind_capacity"],
+                pv_capacity_mw=scen["pv_capacity"],
+                base_avail_mwh=round(float(sum(base["wind_avail"]) + sum(base["pv_avail"])), 3),
+                avail_mwh=round(float(sum(scen["wind_avail"]) + sum(scen["pv_avail"])), 3),
+                note=("独立登记变体：只改风光容量与逐时可用出力，网架/任务/参数不变；"
+                      "原生 case118 主表与压力表不受影响。"))
+    common.dump_json(meta, os.path.join(outdir, "variant_meta.json"))
+
+    # 3) 四组策略（WP2 口径：默认求解器 + min_migration + 真实限额执行）
+    margin = float(cfg118["objective"]["cap_margin"])
+    a0 = _run_118(scen, "A", cfg118, None)
+    caps = _caps(a0, margin)
+    path = os.path.join(outdir, "summary.csv")
+    conv_path = os.path.join(outdir, "convergence_log.csv")
+    if os.path.exists(conv_path):
+        os.remove(conv_path)
+    _row_118(path, conv_path, scen, cfg118, caps, combos, "highRE", {}, time.time())
+
+    # 4) 共享限额交叉检验
+    shared = _shared_limit_generic(scen, cfg118, caps, "highRE",
+                                   _tighten_progressive, max_rounds=40)
+    common.dump_json(dict(rows=shared), os.path.join(outdir, "shared_limit.json"))
+    pd.DataFrame(shared).to_csv(os.path.join(outdir, "shared_limit.csv"),
+                                index=False, encoding="utf-8-sig")
+    # 并入统一共享限额表（覆盖 highRE 行，保留 14 与原生 118 行）
+    allp = common.path(root, "shared_limit_all.csv")
+    if os.path.exists(allp):
+        prev = pd.read_csv(allp)
+        prev = prev[prev.get("grid") != "ieee118_highRE"] if "grid" in prev else prev
+        add = pd.DataFrame(shared).assign(grid="ieee118_highRE")
+        pd.concat([prev, add], ignore_index=True).to_csv(allp, index=False,
+                                                         encoding="utf-8-sig")
+    print("[highRE] 完成，用时 %.1f 分钟 -> %s"
+          % ((time.time() - t_all) / 60.0, common.relpath(path)))
+    return pd.read_csv(path)
+
+
 # ==================================================================== 入口
 ALL_WP = ["windows", "forecast", "realistic", "ees", "sensitivity",
           "baseline", "case118", "compat", "verify", "figures", "report"]
 EXTRA_WP = ["merge-shards", "dual-basis", "export", "shared118",
             "oracle", "decomp", "stats", "r2bac", "shared14",
-            "robust-wp2", "robust-wp1", "merge-robust-wp1"]
+            "robust-wp2", "robust-wp1", "merge-robust-wp1", "highre"]
 
 
 def main():
@@ -2931,6 +3149,9 @@ def main():
 
     if "merge-robust-wp1" in todo:
         merge_robust_wp1(cfg0, args)
+
+    if "highre" in todo:
+        wp4_case118_highre(cfg3, args)
 
     if "compat" in todo:
         import check_backward_compat

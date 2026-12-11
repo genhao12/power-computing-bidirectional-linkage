@@ -97,7 +97,8 @@ def verify_one(result_path, timeseries_path, tasks_path, scen, cfg, tol=1e-5):
 # ============================================================ Round 3 复核
 R3_FILES = (("forecast_error", "pairs.csv"), ("realistic", "summary.csv"),
             ("ees", "summary.csv"), ("sensitivity", "sensitivity_all.csv"),
-            ("baselines", "summary.csv"), ("case118", "summary.csv"))
+            ("baselines", "summary.csv"), ("case118", "summary.csv"),
+            ("case118_highRE", "summary.csv"))
 
 
 def _r3_structural(rep):
@@ -410,6 +411,55 @@ def verify_round3(out_path=None):
         print("[r3-derived] shared-limit monotonic %s (%d cases)"
               % ("OK" if ok else "FAIL:%s" % bad,
                  int(sh.groupby(["grid", "scenario"]).ngroups)))
+    # (d) 118 高比例风光变体：容量缩放登记 + 4 个产物级重算 + 共享限额单调性
+    hr_dir = common.path("results", "round3", "case118_highRE")
+    hr_sum = os.path.join(hr_dir, "summary.csv")
+    hr_meta = os.path.join(hr_dir, "variant_meta.json")
+    if os.path.exists(hr_sum) and os.path.exists(hr_meta):
+        meta = common.load_json(hr_meta)
+        scen_hr = common.load_json(common.path("data", "processed",
+                                               "scenario118_highRE.json"))
+        base118 = common.load_json(common.path("data", "processed",
+                                               "scenario118_main.json"))
+        avail_hr = float(sum(scen_hr["wind_avail"]) + sum(scen_hr["pv_avail"]))
+        avail_bs = float(sum(base118["wind_avail"]) + sum(base118["pv_avail"]))
+        ratio = avail_hr / avail_bs
+        ratio_ok = bool(abs(ratio - float(meta["scale"])) <= 1e-6)
+        hr_runs, hr_ok = [], True
+        for f in sorted(os.listdir(hr_dir)):
+            if not f.endswith("_result.json"):
+                continue
+            stem = f[: -len("_result.json")]
+            rep_one = verify_one(os.path.join(hr_dir, f),
+                                 os.path.join(hr_dir, stem + "_timeseries.csv"),
+                                 os.path.join(hr_dir, stem + "_tasks.csv"),
+                                 scen_hr, cfg118)
+            c = rep_one["checks"]
+            rep_cur = c.get("curtail_reported_mwh")
+            rec_cur = c.get("curtail_recomputed_mwh")
+            diff = None if rep_cur is None else round(float(rec_cur) - float(rep_cur), 8)
+            ok = bool(rep_one["all_ok"] and diff is not None and abs(diff) <= 1e-4)
+            hr_ok = hr_ok and ok
+            hr_runs.append(dict(file=common.relpath(os.path.join(hr_dir, f)),
+                                reported=rep_cur, recomputed=rec_cur,
+                                diff=diff, all_ok=ok))
+            print("[r3-derived] highRE %-14s 存档=%s 重算=%s %s"
+                  % (stem, rep_cur, rec_cur, "OK" if ok else "FAIL"))
+        shared_ok = True
+        shp2 = os.path.join(hr_dir, "shared_limit.csv")
+        if os.path.exists(shp2):
+            sh = pd.read_csv(shp2)
+            a = sh[sh["strategy"] == "A"]["curtail_mwh"]
+            c = sh[sh["strategy"] == "C"]["curtail_mwh"]
+            shared_ok = bool(len(a) and len(c) and c.iloc[0] <= a.iloc[0] + 1e-6)
+        derived.append(dict(label="case118_highRE", scale=meta.get("scale"),
+                            avail_ratio=round(ratio, 6), avail_ratio_ok=ratio_ok,
+                            runs=hr_runs, shared_monotonic=shared_ok,
+                            all_ok=bool(hr_ok and ratio_ok and shared_ok)))
+        print("[r3-derived] highRE scale=%.2f ratio=%.6f shared=%s %s"
+              % (float(meta.get("scale", 0)), ratio, shared_ok,
+                 "OK" if (hr_ok and ratio_ok and shared_ok) else "FAIL"))
+
     rep["derived"] = derived
     rep["derived_all_ok"] = bool(all(d.get("all_ok") for d in derived)) if derived else True
     rep["n_executions"] = len(ex)

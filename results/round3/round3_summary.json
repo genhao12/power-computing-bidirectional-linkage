@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T23:11:18+0800",
+  "created": "2026-12-11T12:05:04+0800",
   "config": "config/case14_round3.yaml",
   "solver": {
     "locked_params": {
@@ -20626,6 +20626,50 @@
       "ac_max_loading": 1.004398,
       "basis": "shared_limits",
       "grid": "ieee118"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "A",
+      "rounds": 2,
+      "curtail_mwh": 1186.1045,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.997832,
+      "basis": "shared_limits",
+      "grid": "ieee118_highRE"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "B-Linear",
+      "rounds": 2,
+      "curtail_mwh": 1186.1046,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.995698,
+      "basis": "shared_limits",
+      "grid": "ieee118_highRE"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "B-AC",
+      "rounds": 2,
+      "curtail_mwh": 1186.1046,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.995691,
+      "basis": "shared_limits",
+      "grid": "ieee118_highRE"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "C",
+      "rounds": 2,
+      "curtail_mwh": 1186.1045,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.990277,
+      "basis": "shared_limits",
+      "grid": "ieee118_highRE"
     }
   ],
   "robust_wp2_summary": [
@@ -20709,6 +20753,11 @@
       "diff_mean": 0.4612,
       "diff_median": 0.0,
       "share_bac_worse": 0.2143,
+      "n_samples": 42,
+      "bac_ac_fail": 0,
+      "c_ac_fail": 5,
+      "bac_feasible_pct": 100.0,
+      "c_feasible_pct": 88.1,
       "p_two": 0.5700608836,
       "n": 42,
       "mean": 0.4612,
@@ -20727,6 +20776,11 @@
       "diff_mean": 3.9013,
       "diff_median": 0.0001,
       "share_bac_worse": 0.5476,
+      "n_samples": 42,
+      "bac_ac_fail": 0,
+      "c_ac_fail": 0,
+      "bac_feasible_pct": 100.0,
+      "c_feasible_pct": 100.0,
       "p_two": 2.25634e-05,
       "n": 42,
       "mean": 3.9013,
@@ -20745,6 +20799,11 @@
       "diff_mean": -0.7121,
       "diff_median": 0.0,
       "share_bac_worse": 0.2857,
+      "n_samples": 42,
+      "bac_ac_fail": 0,
+      "c_ac_fail": 7,
+      "bac_feasible_pct": 100.0,
+      "c_feasible_pct": 83.33,
       "p_two": 0.3341380806,
       "n": 42,
       "mean": -0.7121,
@@ -20763,6 +20822,11 @@
       "diff_mean": 0.0985,
       "diff_median": 0.0,
       "share_bac_worse": 0.2381,
+      "n_samples": 42,
+      "bac_ac_fail": 0,
+      "c_ac_fail": 4,
+      "bac_feasible_pct": 100.0,
+      "c_feasible_pct": 90.48,
       "p_two": 0.4080442057,
       "n": 42,
       "mean": 0.0985,
@@ -20781,6 +20845,11 @@
       "diff_mean": 4.0313,
       "diff_median": 0.0001,
       "share_bac_worse": 0.5476,
+      "n_samples": 42,
+      "bac_ac_fail": 0,
+      "c_ac_fail": 1,
+      "bac_feasible_pct": 100.0,
+      "c_feasible_pct": 97.62,
       "p_two": 6.19415e-05,
       "n": 42,
       "mean": 4.0313,
@@ -20799,6 +20868,11 @@
       "diff_mean": 3.6336,
       "diff_median": 0.0,
       "share_bac_worse": 0.3171,
+      "n_samples": 42,
+      "bac_ac_fail": 1,
+      "c_ac_fail": 7,
+      "bac_feasible_pct": 97.62,
+      "c_feasible_pct": 83.33,
       "p_two": 0.1569551886,
       "n": 41,
       "mean": 3.6336,
@@ -20810,6 +20884,228 @@
       "zero_share": 0.561
     }
   ],
+  "case118_highRE": {
+    "meta": {
+      "created": "2026-12-11T11:57:59+0800",
+      "variant": "scenario118_highRE",
+      "base": "scenario118_main.json",
+      "scale": 1.5,
+      "selection_rule": "closest_to_10pct_within_5_15",
+      "scan": [
+        {
+          "scale": 1.2,
+          "avail_mwh": 9967.657,
+          "a0_curtail_mwh": 431.1162,
+          "a0_curtail_rate_pct": 4.3252,
+          "a0_rounds": 4,
+          "ac_ok": true
+        },
+        {
+          "scale": 1.3,
+          "avail_mwh": 10798.295,
+          "a0_curtail_mwh": 682.7885,
+          "a0_curtail_rate_pct": 6.3231,
+          "a0_rounds": 3,
+          "ac_ok": true
+        },
+        {
+          "scale": 1.4,
+          "avail_mwh": 11628.933,
+          "a0_curtail_mwh": 930.7433,
+          "a0_curtail_rate_pct": 8.0037,
+          "a0_rounds": 3,
+          "ac_ok": true
+        },
+        {
+          "scale": 1.5,
+          "avail_mwh": 12459.571,
+          "a0_curtail_mwh": 1178.216,
+          "a0_curtail_rate_pct": 9.4563,
+          "a0_rounds": 3,
+          "ac_ok": true
+        },
+        {
+          "scale": 1.6,
+          "avail_mwh": 13290.209,
+          "a0_curtail_mwh": 1434.889,
+          "a0_curtail_rate_pct": 10.7966,
+          "a0_rounds": 5,
+          "ac_ok": true
+        },
+        {
+          "scale": 1.8,
+          "avail_mwh": 14951.485,
+          "a0_curtail_mwh": 2010.9998,
+          "a0_curtail_rate_pct": 13.4502,
+          "a0_rounds": 3,
+          "ac_ok": true
+        },
+        {
+          "scale": 2.0,
+          "avail_mwh": 16612.762,
+          "a0_curtail_mwh": 2587.2848,
+          "a0_curtail_rate_pct": 15.5741,
+          "a0_rounds": 3,
+          "ac_ok": true
+        }
+      ],
+      "chosen": {
+        "scale": 1.5,
+        "avail_mwh": 12459.571,
+        "a0_curtail_mwh": 1178.216,
+        "a0_curtail_rate_pct": 9.4563,
+        "a0_rounds": 3,
+        "ac_ok": true
+      },
+      "base_wind_capacity_mw": 400.0,
+      "base_pv_capacity_mw": 400.0,
+      "wind_capacity_mw": 600.0,
+      "pv_capacity_mw": 600.0,
+      "base_avail_mwh": 8306.381,
+      "avail_mwh": 12459.571,
+      "note": "独立登记变体：只改风光容量与逐时可用出力，网架/任务/参数不变；原生 case118 主表与压力表不受影响。"
+    },
+    "summary": [
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 1177.3327,
+        "curtail_rate_pct": 9.4492,
+        "emissions_tco2": 40109.5865,
+        "cost_usd": 3105554.097,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 3,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.997885,
+        "ac_min_bus_vm": 0.955,
+        "ac_max_bus_vm": 1.04,
+        "solve_elapsed_s": 3.236,
+        "scenario": "highRE",
+        "strategy": "A",
+        "avg_solve_s": 1.079,
+        "total_wall_s": 7.034,
+        "mip_gap": null,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 1177.7402,
+        "curtail_rate_pct": 9.4525,
+        "emissions_tco2": 40109.7593,
+        "cost_usd": 3086843.46,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 3,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.995707,
+        "ac_min_bus_vm": 0.955,
+        "ac_max_bus_vm": 1.04,
+        "solve_elapsed_s": 2.714,
+        "scenario": "highRE",
+        "strategy": "B-Linear",
+        "avg_solve_s": 0.905,
+        "total_wall_s": 12.664,
+        "mip_gap": null,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 1177.7113,
+        "curtail_rate_pct": 9.4523,
+        "emissions_tco2": 40109.7471,
+        "cost_usd": 3086838.749,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 3,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.995686,
+        "ac_min_bus_vm": 0.955,
+        "ac_max_bus_vm": 1.04,
+        "solve_elapsed_s": 2.685,
+        "scenario": "highRE",
+        "strategy": "B-AC",
+        "avg_solve_s": 0.895,
+        "total_wall_s": 12.794,
+        "mip_gap": null,
+        "limit_changes": "{}"
+      },
+      {
+        "status": "AC_PASS",
+        "solver_params": null,
+        "curtail_mwh": 1178.3115,
+        "curtail_rate_pct": 9.4571,
+        "emissions_tco2": 40110.0016,
+        "cost_usd": 3091296.625,
+        "task_complete_ratio": 1.0,
+        "ac_ok": true,
+        "rounds": 3,
+        "runtime_s": null,
+        "migrated_gpuh": 0.0,
+        "migration_cost_usd": 0.0,
+        "ac_max_loading": 0.990207,
+        "ac_min_bus_vm": 0.955,
+        "ac_max_bus_vm": 1.04,
+        "solve_elapsed_s": 11.935,
+        "scenario": "highRE",
+        "strategy": "C",
+        "avg_solve_s": 3.978,
+        "total_wall_s": 17.298,
+        "mip_gap": null,
+        "limit_changes": "{}"
+      }
+    ],
+    "shared": [
+      {
+        "scenario": "highRE",
+        "strategy": "A",
+        "rounds": 2,
+        "curtail_mwh": 1186.1045,
+        "curtail_rate_pct": 9.5196,
+        "ac_ok": true,
+        "ac_max_loading": 0.997832,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "highRE",
+        "strategy": "B-Linear",
+        "rounds": 2,
+        "curtail_mwh": 1186.1046,
+        "curtail_rate_pct": 9.5196,
+        "ac_ok": true,
+        "ac_max_loading": 0.995698,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "highRE",
+        "strategy": "B-AC",
+        "rounds": 2,
+        "curtail_mwh": 1186.1046,
+        "curtail_rate_pct": 9.5196,
+        "ac_ok": true,
+        "ac_max_loading": 0.995691,
+        "basis": "shared_limits"
+      },
+      {
+        "scenario": "highRE",
+        "strategy": "C",
+        "rounds": 2,
+        "curtail_mwh": 1186.1045,
+        "curtail_rate_pct": 9.5196,
+        "ac_ok": true,
+        "ac_max_loading": 0.990277,
+        "basis": "shared_limits"
+      }
+    ]
+  },
   "realistic": [
     {
       "status": "AC_PASS",
@@ -23607,7 +23903,7 @@
     }
   ],
   "verify": {
-    "created": "2026-12-10T23:09:23+0800",
+    "created": "2026-12-11T12:01:16+0800",
     "mode": "round3",
     "executions": [
       {
@@ -23991,6 +24287,14 @@
         "ok": true,
         "n_issues": 0,
         "issues": []
+      },
+      {
+        "file": "results/round3/case118_highRE/summary.csv",
+        "exists": true,
+        "rows": 4,
+        "ok": true,
+        "n_issues": 0,
+        "issues": []
       }
     ],
     "derived": [
@@ -24013,7 +24317,45 @@
       {
         "label": "shared_limit/monotonic_C<=A",
         "violations": [],
-        "n_cases": 4,
+        "n_cases": 5,
+        "all_ok": true
+      },
+      {
+        "label": "case118_highRE",
+        "scale": 1.5,
+        "avail_ratio": 1.5,
+        "avail_ratio_ok": true,
+        "runs": [
+          {
+            "file": "results/round3/case118_highRE/highRE_a_result.json",
+            "reported": 1177.332651,
+            "recomputed": 1177.332641,
+            "diff": -1e-05,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case118_highRE/highRE_bac_result.json",
+            "reported": 1177.711304,
+            "recomputed": 1177.711305,
+            "diff": 1e-06,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case118_highRE/highRE_blinear_result.json",
+            "reported": 1177.74018,
+            "recomputed": 1177.740179,
+            "diff": -1e-06,
+            "all_ok": true
+          },
+          {
+            "file": "results/round3/case118_highRE/highRE_c_result.json",
+            "reported": 1178.31151,
+            "recomputed": 1178.311509,
+            "diff": -1e-06,
+            "all_ok": true
+          }
+        ],
+        "shared_monotonic": true,
         "all_ok": true
       }
     ],
@@ -24037,6 +24379,10 @@
     "robust_wp2_summary": "results/round3/robust_wp2_summary.csv",
     "robust_wp1_10pct": "results/round3/robust_wp1_10pct.csv",
     "robust_wp1_summary": "results/round3/robust_wp1_summary.csv",
+    "case118_highRE": "results/round3/case118_highRE/summary.csv",
+    "case118_highRE_meta": "results/round3/case118_highRE/variant_meta.json",
+    "case118_highRE_shared": "results/round3/case118_highRE/shared_limit.csv",
+    "scenario118_highRE": "data/processed/scenario118_highRE.json",
     "realistic": "results/round3/realistic/summary.csv",
     "ees": "results/round3/ees/summary.csv",
     "sensitivity": "results/round3/sensitivity/sensitivity_all.csv",

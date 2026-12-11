@@ -208,18 +208,50 @@ stress & C & 0.000 & 0.000 & [0.000, 0.000] & 150.0 \\
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Robustness of the WP1 result on the 10\% NRMSE subset (42 paired samples): B-AC minus C curtailment under six solver/tie-break configurations. The gap is significant only under the declared \texttt{min\_migration} rule; under other tie-break rules it is statistically indistinguishable from zero or reverses sign.}
+\caption{Robustness of the WP1 result on the 10\% NRMSE subset (42 paired samples): B-AC minus C curtailment under six solver/tie-break configurations. The gap is significant only under the declared \texttt{min\_migration} rule; under other tie-break rules it is statistically indistinguishable from zero or reverses sign. The two count columns report AC-infeasible samples: the feasibility advantage does not belong to C.}
 \label{tab:robustwp1}
-\begin{tabular}{llrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-Solver & Tie-break & $B_{AC}$ (MWh) & C (MWh) & Paired diff & Share $B>C$ & $p$ & $n_{\neq 0}$ \\
+Solver & Tie-break & $B_{AC}$ (MWh) & C (MWh) & Paired diff & Share $B>C$ & $B_{AC}$ infeas. & C infeas. & $p$ & $n_{\neq 0}$ \\
 \midrule
-default & none & 16.609 & 16.147 & 0.461 & 0.214 & 0.57 & 0 \\
-default & min_migration & 15.967 & 12.066 & 3.901 & 0.548 & 2.3e-05 & 0 \\
-default & max_migration & 15.600 & 16.312 & -0.712 & 0.286 & 0.33 & 0 \\
-barrier & none & 16.536 & 16.437 & 0.099 & 0.238 & 0.41 & 0 \\
-barrier & min_migration & 15.878 & 11.847 & 4.031 & 0.548 & 6.2e-05 & 0 \\
-barrier & max_migration & 15.659 & 11.739 & 3.634 & 0.317 & 0.16 & 0 \\
+default & none & 16.609 & 16.147 & 0.461 & 0.214 & 0/42 & 5/42 & 0.57 & 0 \\
+default & min_migration & 15.967 & 12.066 & 3.901 & 0.548 & 0/42 & 0/42 & 2.3e-05 & 0 \\
+default & max_migration & 15.600 & 16.312 & -0.712 & 0.286 & 0/42 & 7/42 & 0.33 & 0 \\
+barrier & none & 16.536 & 16.437 & 0.099 & 0.238 & 0/42 & 4/42 & 0.41 & 0 \\
+barrier & min_migration & 15.878 & 11.847 & 4.031 & 0.548 & 0/42 & 1/42 & 6.2e-05 & 0 \\
+barrier & max_migration & 15.659 & 11.739 & 3.634 & 0.317 & 1/42 & 7/42 & 0.16 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Registered high-renewable variant of the IEEE 118-bus case ($\times$1.50 wind/PV capacity, 600 + 600 MW). The native 118 main/stress tables are unchanged. At this penetration the four strategies collapse to the same curtailment, i.e.\ the spill is set by the export corridor rather than by computing-load flexibility.}
+\label{tab:case118highre}
+\begin{tabular}{lrrrr}
+\toprule
+Case & Curtailment (MWh) & Rate (\%) & Rounds & AC \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: availability scaling scan (A group, no caps)}} \\
+$\times$1.20 & 9968 & 431.1 & 4.33\% & 4 \\
+$\times$1.30 & 10798 & 682.8 & 6.32\% & 3 \\
+$\times$1.40 & 11629 & 930.7 & 8.00\% & 3 \\
+$\times$1.50 & 12460 & 1178.2 & 9.46\% & 3 \\
+$\times$1.60 & 13290 & 1434.9 & 10.80\% & 5 \\
+$\times$1.80 & 14951 & 2011.0 & 13.45\% & 3 \\
+$\times$2.00 & 16613 & 2587.3 & 15.57\% & 3 \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel B: four strategies at the selected scale ($\times$1.50)}} \\
+A & 1177.33 & 9.449 & 3 & yes \\
+B-Linear & 1177.74 & 9.453 & 3 & yes \\
+B-AC & 1177.71 & 9.452 & 3 & yes \\
+C & 1178.31 & 9.457 & 3 & yes \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel C: common-limit cross-check}} \\
+A & 1186.10 & 9.520 & 2 & yes \\
+B-Linear & 1186.10 & 9.520 & 2 & yes \\
+B-AC & 1186.10 & 9.520 & 2 & yes \\
+C & 1186.10 & 9.520 & 2 & yes \\
 \bottomrule
 \end{tabular}
 \end{table}

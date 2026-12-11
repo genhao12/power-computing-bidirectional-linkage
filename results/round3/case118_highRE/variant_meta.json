@@ -1,0 +1,80 @@
+{
+  "created": "2026-12-11T11:57:59+0800",
+  "variant": "scenario118_highRE",
+  "base": "scenario118_main.json",
+  "scale": 1.5,
+  "selection_rule": "closest_to_10pct_within_5_15",
+  "scan": [
+    {
+      "scale": 1.2,
+      "avail_mwh": 9967.657,
+      "a0_curtail_mwh": 431.1162,
+      "a0_curtail_rate_pct": 4.3252,
+      "a0_rounds": 4,
+      "ac_ok": true
+    },
+    {
+      "scale": 1.3,
+      "avail_mwh": 10798.295,
+      "a0_curtail_mwh": 682.7885,
+      "a0_curtail_rate_pct": 6.3231,
+      "a0_rounds": 3,
+      "ac_ok": true
+    },
+    {
+      "scale": 1.4,
+      "avail_mwh": 11628.933,
+      "a0_curtail_mwh": 930.7433,
+      "a0_curtail_rate_pct": 8.0037,
+      "a0_rounds": 3,
+      "ac_ok": true
+    },
+    {
+      "scale": 1.5,
+      "avail_mwh": 12459.571,
+      "a0_curtail_mwh": 1178.216,
+      "a0_curtail_rate_pct": 9.4563,
+      "a0_rounds": 3,
+      "ac_ok": true
+    },
+    {
+      "scale": 1.6,
+      "avail_mwh": 13290.209,
+      "a0_curtail_mwh": 1434.889,
+      "a0_curtail_rate_pct": 10.7966,
+      "a0_rounds": 5,
+      "ac_ok": true
+    },
+    {
+      "scale": 1.8,
+      "avail_mwh": 14951.485,
+      "a0_curtail_mwh": 2010.9998,
+      "a0_curtail_rate_pct": 13.4502,
+      "a0_rounds": 3,
+      "ac_ok": true
+    },
+    {
+      "scale": 2.0,
+      "avail_mwh": 16612.762,
+      "a0_curtail_mwh": 2587.2848,
+      "a0_curtail_rate_pct": 15.5741,
+      "a0_rounds": 3,
+      "ac_ok": true
+    }
+  ],
+  "chosen": {
+    "scale": 1.5,
+    "avail_mwh": 12459.571,
+    "a0_curtail_mwh": 1178.216,
+    "a0_curtail_rate_pct": 9.4563,
+    "a0_rounds": 3,
+    "ac_ok": true
+  },
+  "base_wind_capacity_mw": 400.0,
+  "base_pv_capacity_mw": 400.0,
+  "wind_capacity_mw": 600.0,
+  "pv_capacity_mw": 600.0,
+  "base_avail_mwh": 8306.381,
+  "avail_mwh": 12459.571,
+  "note": "独立登记变体：只改风光容量与逐时可用出力，网架/任务/参数不变；原生 case118 主表与压力表不受影响。"
+}

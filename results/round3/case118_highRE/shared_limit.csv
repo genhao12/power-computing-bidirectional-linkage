@@ -1,0 +1,5 @@
+﻿scenario,strategy,rounds,curtail_mwh,curtail_rate_pct,ac_ok,ac_max_loading,basis
+highRE,A,2,1186.1045,9.5196,True,0.997832,shared_limits
+highRE,B-Linear,2,1186.1046,9.5196,True,0.995698,shared_limits
+highRE,B-AC,2,1186.1046,9.5196,True,0.995691,shared_limits
+highRE,C,2,1186.1045,9.5196,True,0.990277,shared_limits

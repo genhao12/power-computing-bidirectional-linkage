@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T23:09:23+0800",
+  "created": "2026-12-11T12:01:16+0800",
   "mode": "round3",
   "executions": [
     {
@@ -383,6 +383,14 @@
       "ok": true,
       "n_issues": 0,
       "issues": []
+    },
+    {
+      "file": "results/round3/case118_highRE/summary.csv",
+      "exists": true,
+      "rows": 4,
+      "ok": true,
+      "n_issues": 0,
+      "issues": []
     }
   ],
   "derived": [
@@ -405,7 +413,45 @@
     {
       "label": "shared_limit/monotonic_C<=A",
       "violations": [],
-      "n_cases": 4,
+      "n_cases": 5,
+      "all_ok": true
+    },
+    {
+      "label": "case118_highRE",
+      "scale": 1.5,
+      "avail_ratio": 1.5,
+      "avail_ratio_ok": true,
+      "runs": [
+        {
+          "file": "results/round3/case118_highRE/highRE_a_result.json",
+          "reported": 1177.332651,
+          "recomputed": 1177.332641,
+          "diff": -1e-05,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118_highRE/highRE_bac_result.json",
+          "reported": 1177.711304,
+          "recomputed": 1177.711305,
+          "diff": 1e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118_highRE/highRE_blinear_result.json",
+          "reported": 1177.74018,
+          "recomputed": 1177.740179,
+          "diff": -1e-06,
+          "all_ok": true
+        },
+        {
+          "file": "results/round3/case118_highRE/highRE_c_result.json",
+          "reported": 1178.31151,
+          "recomputed": 1178.311509,
+          "diff": -1e-06,
+          "all_ok": true
+        }
+      ],
+      "shared_monotonic": true,
       "all_ok": true
     }
   ],

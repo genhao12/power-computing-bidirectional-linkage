@@ -15,3 +15,7 @@ stress,A,5,7.3909,0.089,True,0.999166,shared_limits,ieee118
 stress,B-Linear,5,7.3909,0.089,True,0.997678,shared_limits,ieee118
 stress,B-AC,5,7.3909,0.089,True,0.997683,shared_limits,ieee118
 stress,C,5,7.3909,0.089,True,1.004398,shared_limits,ieee118
+highRE,A,2,1186.1045,9.5196,True,0.997832,shared_limits,ieee118_highRE
+highRE,B-Linear,2,1186.1046,9.5196,True,0.995698,shared_limits,ieee118_highRE
+highRE,B-AC,2,1186.1046,9.5196,True,0.995691,shared_limits,ieee118_highRE
+highRE,C,2,1186.1045,9.5196,True,0.990277,shared_limits,ieee118_highRE

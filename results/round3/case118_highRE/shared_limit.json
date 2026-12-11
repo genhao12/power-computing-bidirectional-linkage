@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "scenario": "highRE",
+      "strategy": "A",
+      "rounds": 2,
+      "curtail_mwh": 1186.1045,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.997832,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "B-Linear",
+      "rounds": 2,
+      "curtail_mwh": 1186.1046,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.995698,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "B-AC",
+      "rounds": 2,
+      "curtail_mwh": 1186.1046,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.995691,
+      "basis": "shared_limits"
+    },
+    {
+      "scenario": "highRE",
+      "strategy": "C",
+      "rounds": 2,
+      "curtail_mwh": 1186.1045,
+      "curtail_rate_pct": 9.5196,
+      "ac_ok": true,
+      "ac_max_loading": 0.990277,
+      "basis": "shared_limits"
+    }
+  ]
+}
