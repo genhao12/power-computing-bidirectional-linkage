@@ -1,12 +1,17 @@
 ﻿status,solver_params,curtail_mwh,curtail_rate_pct,emissions_tco2,cost_usd,task_complete_ratio,ac_ok,rounds,runtime_s,migrated_gpuh,migration_cost_usd,ac_max_loading,ac_min_bus_vm,ac_max_bus_vm,solve_elapsed_s,scenario,strategy,module,wall_s,solver,tie_break,migration_cost_usd_per_gpuh,ees_mwh_total,ees_per_site_mwh
-AC_PASS,null,2e-06,0.0,3132.8758,300566.539,1.0,True,4,,0.0,0.0,1.002802,1.01931,1.0608,9.301,ees_main,C,ees_cost,12.433,default,min_migration,0.0,0.0,
-AC_PASS,null,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,0.814,ees_000,A,ees_cost,2.316,default,min_migration,0.0,0.0,0.0
-AC_PASS,null,45.981395,5.5357,3160.8887,302480.156,1.0,True,2,,0.0,0.0,0.992076,1.01883,1.06073,2.451,ees_000,B-Linear,ees_cost,4.239,default,min_migration,0.0,0.0,0.0
-AC_PASS,null,49.842209,6.0005,3163.4831,302706.946,1.0,True,4,,0.0,0.0,1.004288,1.01876,1.05881,0.96,ees_020,A,ees_cost,2.928,default,min_migration,0.0,20.0,4.0
-AC_PASS,null,38.468335,4.6312,3157.0098,302263.659,1.0,True,2,,0.0,0.0,0.994981,1.01888,1.06042,2.489,ees_020,B-Linear,ees_cost,4.316,default,min_migration,0.0,20.0,4.0
-AC_PASS,null,44.242493,5.3263,3160.8253,302517.964,1.0,True,4,,-0.0,-0.0,0.99972,1.01879,1.05899,0.974,ees_040,A,ees_cost,3.115,default,min_migration,0.0,40.0,8.0
-AC_PASS,null,31.181947,3.754,3153.9249,302034.089,1.0,True,3,,0.0,0.0,0.996947,1.01902,1.06061,3.164,ees_040,B-Linear,ees_cost,5.933,default,min_migration,0.0,40.0,8.0
-AC_PASS,null,33.077415,3.9822,3155.5302,302157.495,1.0,True,3,,0.0,0.0,1.000206,1.0189,1.05903,0.823,ees_080,A,ees_cost,2.473,default,min_migration,0.0,80.0,16.0
-AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",16.726821,2.0137,3147.3582,301576.481,1.0,True,3,,0.0,0.0,0.99697,1.01928,1.06076,3.386,ees_080,B-Linear,ees_cost,16.4,default,min_migration,0.0,80.0,16.0
+AC_PASS,,55.486791,6.68,3166.1679,302902.03,1.0,True,3,,0.0,0.0,0.997504,1.01868,1.0591,0.814,ees_000,A,ees_cost,2.316,default,min_migration,0.0,0.0,0.0
+AC_PASS,,49.842209,6.0005,3163.4831,302706.946,1.0,True,4,,0.0,0.0,1.004288,1.01876,1.05881,0.96,ees_020,A,ees_cost,2.928,default,min_migration,0.0,20.0,4.0
+AC_PASS,,44.242493,5.3263,3160.8253,302517.964,1.0,True,4,,-0.0,-0.0,0.99972,1.01879,1.05899,0.974,ees_040,A,ees_cost,3.115,default,min_migration,0.0,40.0,8.0
+AC_PASS,,33.077415,3.9822,3155.5302,302157.495,1.0,True,3,,0.0,0.0,1.000206,1.0189,1.05903,0.823,ees_080,A,ees_cost,2.473,default,min_migration,0.0,80.0,16.0
 AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",22.653647,2.7273,3150.6297,301816.282,1.0,True,5,,0.0,0.0,0.997463,1.01893,1.05899,2.497,ees_120,A,ees_cost,7.372,default,min_migration,0.0,120.0,24.0
+AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",15.296163,1.8415,3148.1746,301637.633,1.0,True,5,,0.0,0.0,1.001864,1.01903,1.05908,2.105,ees_160,A,ees_cost,6.003,default,min_migration,0.0,160.0,32.0
+AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",4.479931,0.5393,3146.1867,301498.479,1.0,True,4,,-0.0,-0.0,1.0023,1.01907,1.05905,2.103,ees_220,A,ees_cost,5.393,default,min_migration,0.0,220.0,44.0
+AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",0.824657,0.0993,3145.4305,301452.089,1.0,True,4,,0.0,0.0,1.000741,1.01906,1.05911,1.043,ees_240,A,ees_cost,2.722,default,min_migration,0.0,240.0,48.0
+AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",8e-05,0.0,3144.7734,301410.837,1.0,True,4,,0.0,0.0,0.99925,1.01895,1.05909,1.062,ees_260,A,ees_cost,4.324,default,min_migration,0.0,260.0,52.0
+AC_PASS,,45.981395,5.5357,3160.8887,302480.156,1.0,True,2,,0.0,0.0,0.992076,1.01883,1.06073,2.451,ees_000,B-Linear,ees_cost,4.239,default,min_migration,0.0,0.0,0.0
+AC_PASS,,38.468335,4.6312,3157.0098,302263.659,1.0,True,2,,0.0,0.0,0.994981,1.01888,1.06042,2.489,ees_020,B-Linear,ees_cost,4.316,default,min_migration,0.0,20.0,4.0
+AC_PASS,,31.181947,3.754,3153.9249,302034.089,1.0,True,3,,0.0,0.0,0.996947,1.01902,1.06061,3.164,ees_040,B-Linear,ees_cost,5.933,default,min_migration,0.0,40.0,8.0
+AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",16.726821,2.0137,3147.3582,301576.481,1.0,True,3,,0.0,0.0,0.99697,1.01928,1.06076,3.386,ees_080,B-Linear,ees_cost,16.4,default,min_migration,0.0,80.0,16.0
 AC_PASS,"{""BarConvTol"": 1e-09, ""BarIterLimit"": 2000}",3.330661,0.401,3141.382,301154.885,1.0,True,3,,0.0,0.0,1.003585,1.01947,1.06111,8.775,ees_120,B-Linear,ees_cost,21.286,default,min_migration,0.0,120.0,24.0
+AC_PASS,,8.4e-05,0.0,3138.1474,300940.046,1.0,True,5,,0.0,0.0,0.991786,1.01952,1.06105,11.493,ees_140,B-Linear,ees_cost,16.895,default,min_migration,0.0,140.0,28.0
+AC_PASS,,2e-06,0.0,3132.8758,300566.539,1.0,True,4,,0.0,0.0,1.002802,1.01931,1.0608,9.301,ees_main,C,ees_cost,12.433,default,min_migration,0.0,0.0,

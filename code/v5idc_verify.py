@@ -438,6 +438,301 @@ def module_checks(cfg, scens, ck):
                 "robust_det/summary.csv")
 
 
+def _phase2_sample_rerun(cfg, net, w, nrmse, seed, strategies, ssp=False, S=10):
+    """独立重跑单个 WP1 样本（与 shard 相同代码路径与参数）。"""
+    import rolling, qaware as qa, round4 as R4, round4_models as R4M
+    base = R._scenario_from_window(cfg, net, w["tasks"], w["re_date"],
+                                   w["window_id"])[0]
+    a_rt = rolling.ac_loop(base, cfg, rolling._rates(base, "naive"), "fixed",
+                           tie_break=R4.TIE)
+    caps_rt = R._caps(a_rt, float(cfg["objective"]["cap_margin"]))
+    fcast = rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                   base["wind_capacity"], base["pv_capacity"],
+                                   nrmse, rho=float(cfg["forecast"]["rho"]),
+                                   seed=int(seed),
+                                   pv_night_floor=bool(cfg["forecast"]["pv_night_floor"]))
+    scen_da = rolling.scenario_with_avail(base, fcast["wind_avail"],
+                                          fcast["pv_avail"],
+                                          name=w["window_id"] + "_da")
+    lim = qa.add_qaware_limits(cfg, scen_da)
+    if lim:
+        scen_da["rate_mw_qaware"] = lim["rate_mw_qaware"]
+    a_da = rolling.ac_loop(scen_da, cfg, rolling._rates(scen_da, "naive"),
+                           "fixed", tie_break=R4.TIE)
+    caps_da = R._caps(a_da, float(cfg["objective"]["cap_margin"]))
+    out = rolling.run_sample(base, scen_da, cfg, caps_da=caps_da,
+                             caps_rt=caps_rt, tie_break=R4.TIE,
+                             strategies=strategies)
+    pred = {s: dict(curtail_mwh=out[s].get("curtail_mwh"),
+                    cost_usd=out[s].get("cost"),
+                    emissions_tco2=out[s].get("emissions_tco2"),
+                    ac_ok=bool(out[s].get("ac_ok")))
+            for s in strategies}
+    if ssp:
+        scens = R4._ssp_scenarios(cfg, scen_da, S)
+        plan = R4.TwoStagePlan(cfg, scen_da, scens, caps=caps_da,
+                               rate_plan=rolling._rates(scen_da, "qaware"),
+                               tie_break=R4.TIE, name="verify_ssp").solve()
+        if plan.get("solve_status") == "OPTIMAL":
+            res = rolling.ac_loop(base, cfg, rolling._rates(base, "naive"),
+                                  "flex", x_fix=np.asarray(plan["x"], dtype=float),
+                                  caps=caps_rt, tie_break=R4.TIE)
+            pred["B-SSP"] = dict(curtail_mwh=res.get("curtail_mwh"),
+                                  cost_usd=res.get("cost"),
+                                  emissions_tco2=res.get("emissions_tco2"),
+                                  ac_ok=bool(res.get("ac_ok")))
+        else:
+            pred["B-SSP"] = dict(curtail_mwh=None, cost_usd=None,
+                                  emissions_tco2=None, ac_ok=False)
+    return pred
+
+
+def _phase2_stats_recompute(cfg, ck):
+    """第二阶段统计复算 + 独立抽样重跑 + 分片完整性核对。"""
+    import v5idc_phase2 as P2
+    cfg = P2.cfg_wp1(threads=4)   # WP1 物理基线 + default_guard120s（与跑批一致）
+    root = common.path(V5)
+    # ---------------- WP1 主线
+    mp = os.path.join(root, "wp1_main", "pairs.csv")
+    if os.path.exists(mp):
+        df = pd.read_csv(mp, encoding="utf-8-sig")
+        summ = common.load_json(os.path.join(root, "wp1_main", "summary.json"))
+        ck.add_true("wp1_main: 126 samples × 4 strategies",
+                    len(df) == 126 * 4 and df["window_id"].nunique() == 14,
+                    "%d rows, %d windows" % (len(df), df["window_id"].nunique()),
+                    "wp1_main/pairs.csv")
+        ck.add_true("wp1_main: 3 NRMSE levels × 3 seeds × 14 windows",
+                    sorted(df["nrmse_pct"].unique().tolist()) == [5, 10, 15]
+                    and sorted(df["seed"].unique().tolist()) == [42, 43, 44],
+                    str(sorted(df["nrmse_pct"].unique().tolist())), "pairs.csv")
+        # 统计复算（bootstrap seed=42 确定性可复现）
+        re_stats = P2._stats_block(df, P2.STRATS)
+        maxd = 0.0
+        n_bad = 0
+        for s in P2.STRATS:
+            for m in P2.METRICS:
+                a = (summ["stats"].get(s) or {}).get(m) or {}
+                b = re_stats[s][m]
+                for k in ("mean", "median", "iqr", "ci_lo", "ci_hi",
+                          "zero_share", "n_ac_fail"):
+                    va, vb = a.get(k), b.get(k)
+                    if va is None or vb is None:
+                        continue
+                    dd = abs(float(va) - float(vb))
+                    maxd = max(maxd, dd)
+                    n_bad += int(dd > TOL)
+        ck.add("wp1_main: stats recompute max diff", maxd, 0.0, TOL,
+               "wp1_main/summary.json vs pairs.csv")
+        re_pairs = P2._paired_block(df, P2.STRATS)
+        maxp = 0.0
+        for key, rec in re_pairs.items():
+            st = (summ.get("paired") or {}).get(key) or {}
+            for k in ("mean", "median", "ci_lo", "ci_hi", "iqr", "p_two"):
+                if st.get(k) is None or rec.get(k) is None:
+                    continue
+                maxp = max(maxp, abs(float(st[k]) - float(rec[k])))
+        ck.add("wp1_main: paired stats recompute max diff", maxp, 0.0, TOL,
+               "wp1_main/summary.json vs pairs.csv")
+        # 分 NRMSE 统计复算（curtail 均值）
+        maxlv = 0.0
+        for lv in P2.LEVELS:
+            sub = df[df["nrmse_pct"] == round(100 * lv)]
+            for s in P2.STRATS:
+                v = sub[sub["strategy"] == s]["curtail_mwh"].dropna()
+                ref = (((summ.get("by_nrmse") or {}).get(str(round(100 * lv)))
+                        or {}).get("stats") or {}).get(s) or {}
+                mv = (ref.get("curtail_mwh") or {}).get("mean")
+                if mv is not None and len(v):
+                    maxlv = max(maxlv, abs(float(mv) - float(v.mean())))
+        ck.add("wp1_main: per-NRMSE mean recompute max diff", maxlv, 0.0, TOL,
+               "wp1_main/summary.json")
+        # 分解复算
+        dec = pd.read_csv(os.path.join(root, "wp1_main", "decomposition.csv"),
+                          encoding="utf-8-sig")
+        op = os.path.join(root, "wp1_main", "oracle.csv")
+        odf = pd.read_csv(op, encoding="utf-8-sig") if os.path.exists(op) else None
+        if odf is not None:
+            ck.add_true("wp1_main: C-perfect oracle covers 14 windows",
+                        len(odf) == 14, "%d rows" % len(odf), "oracle.csv")
+            maxdec = 0.0
+            for _, r in dec.iterrows():
+                sub = df if r["nrmse_pct"] == "all" else \
+                    df[df["nrmse_pct"] == int(r["nrmse_pct"])]
+                m = r["metric"]
+                evpi = float(sub[sub["strategy"] == "C-Rolling"][m].mean()) \
+                    - float(odf[m].mean())
+                maxdec = max(maxdec, abs(evpi - float(r["evpi"])))
+            ck.add("wp1_main: decomposition EVPI recompute max diff", maxdec,
+                   0.0, TOL, "decomposition.csv vs pairs/oracle")
+        # 独立重跑 1 个样本（ho_00/seed42/10%）
+        net, wins = P2.windows5(cfg)
+        w0 = next(ww for ww in wins if ww["window_id"] == "ho_00")
+        pred = _phase2_sample_rerun(cfg, net, w0, 0.10, 42, P2.STRATS)
+        maxrel = 0.0
+        for s, pr in pred.items():
+            row = df[(df["window_id"] == "ho_00") & (df["seed"] == 42)
+                     & (df["nrmse_pct"] == 10) & (df["strategy"] == s)]
+            if not len(row):
+                continue
+            for k, col in (("curtail_mwh", "curtail_mwh"), ("cost_usd", "cost_usd"),
+                           ("emissions_tco2", "emissions_tco2")):
+                v = pr.get(k)
+                if v is None or pd.isna(row[col].iloc[0]):
+                    continue
+                ref = float(row[col].iloc[0])
+                maxrel = max(maxrel, abs(float(v) - ref) / max(1.0, abs(ref)))
+        ck.add("wp1_main: independent sample re-run max relative diff", maxrel,
+               0.0, TOL, "ho_00/seed42/10% full pipeline rerun（相对容差）")
+        # 场景重建：预测误差精确 NRMSE 与 sigma 复现
+        import rolling
+        base = R._scenario_from_window(cfg, net, w0["tasks"], w0["re_date"],
+                                       w0["window_id"])[0]
+        fc = rolling.build_forecast(base["wind_avail"], base["pv_avail"],
+                                    base["wind_capacity"], base["pv_capacity"],
+                                    0.10, rho=float(cfg["forecast"]["rho"]),
+                                    seed=42, pv_night_floor=True)
+        row = df[(df["window_id"] == "ho_00") & (df["seed"] == 42)
+                 & (df["nrmse_pct"] == 10) & (df["strategy"] == "A")]
+        dsig = abs(float(fc["sigma"]) - float(row["sigma"].iloc[0])) if len(row) else 1.0
+        dnr = abs(100.0 * float(fc["nrmse_actual"]) - float(row["nrmse_actual"].iloc[0])) if len(row) else 1.0
+        ck.add("wp1_main: scenario rebuild sigma diff", dsig, 0.0, 1e-6,
+               "forecast rebuild")
+        ck.add("wp1_main: scenario rebuild NRMSE diff (%)", dnr, 0.0, 1e-4,
+               "forecast rebuild")
+    # ---------------- 6 组合稳健性
+    rp = os.path.join(root, "wp1_robust", "pairs.csv")
+    if os.path.exists(rp):
+        df = pd.read_csv(rp, encoding="utf-8-sig")
+        summ = common.load_json(os.path.join(root, "wp1_robust", "summary.json"))
+        combos = sorted(df["combo"].unique())
+        ck.add_true("wp1_robust: 6 combos × 42 samples × 3 strategies",
+                    len(combos) == 6 and len(df) == 6 * 42 * 3,
+                    "%d combos, %d rows" % (len(combos), len(df)),
+                    "wp1_robust/pairs.csv")
+        re = {}
+        maxd = 0.0
+        for cb in combos:
+            sub = df[df["combo"] == cb]
+            piv = sub.pivot_table(index=["window_id", "seed"],
+                                  columns="strategy", values="curtail_mwh",
+                                  aggfunc="first")
+            rec = P2._paired(piv["B-AC"].values, piv["C-Rolling"].values)
+            st = (summ.get("combos") or {}).get(cb) or {}
+            sp = (st.get("paired") or {}).get("curtail_mwh") or {}
+            for k in ("mean", "median", "ci_lo", "ci_hi", "p_two"):
+                if sp.get(k) is not None:
+                    maxd = max(maxd, abs(float(sp[k]) - float(rec[k])))
+        ck.add("wp1_robust: paired recompute max diff", maxd, 0.0, TOL,
+               "wp1_robust/summary.json vs pairs.csv")
+        wb = summ.get("wording_boundary") or {}
+        ck.add_true("wp1_robust: wording boundary computed",
+                    isinstance(wb.get("message"), str) and len(wb["message"]) > 10,
+                    wb.get("message", "")[:60], "wp1_robust/summary.json")
+        # 独立重跑 1 个样本（默认组合）
+        net, wins = P2.windows5(cfg)
+        w0 = next(ww for ww in wins if ww["window_id"] == "ho_00")
+        base = R._scenario_from_window(cfg, net, w0["tasks"], w0["re_date"],
+                                       w0["window_id"])[0]
+        a_rt = None
+        # 简化：直接重跑 B-AC/C（用 main 默认组合路径）
+        import rolling, qaware as qa
+        pred = _phase2_sample_rerun(cfg, net, w0, 0.10, 42, ("B-AC", "C-Rolling"))
+        maxrel = 0.0
+        for s, pr in pred.items():
+            row = df[(df["window_id"] == "ho_00") & (df["seed"] == 42)
+                     & (df["combo"] == "none|default_guard120s")
+                     & (df["strategy"] == s)]
+            if len(row) and pr.get("curtail_mwh") is not None:
+                ref = float(row["curtail_mwh"].iloc[0])
+                maxrel = max(maxrel, abs(float(pr["curtail_mwh"]) - ref)
+                             / max(1.0, abs(ref)))
+        ck.add("wp1_robust: independent sample re-run max relative diff", maxrel,
+               0.0, TOL, "ho_00/seed42 default combo")
+    # ---------------- ramp / ssp
+    for mod, strategies in (("wp1_ramp", ("A", "B-AC", "C-Rolling")),
+                            ("wp1_ssp", ("A", "B-AC", "C-Rolling", "B-SSP"))):
+        pp = os.path.join(root, mod, "pairs.csv")
+        if not os.path.exists(pp):
+            continue
+        df = pd.read_csv(pp, encoding="utf-8-sig")
+        summ = common.load_json(os.path.join(root, mod, "summary.json"))
+        ck.add_true("%s: 42 samples × %d strategies" % (mod, len(strategies)),
+                    df["window_id"].nunique() == 14
+                    and len(df[df["strategy"] == "C-Rolling"]) == 42,
+                    "%d windows" % df["window_id"].nunique(), pp)
+        re = P2._stats_block(df, strategies)
+        maxd = 0.0
+        for s in strategies:
+            for m in P2.METRICS:
+                a = (summ["stats"].get(s) or {}).get(m) or {}
+                b = re[s][m]
+                for k in ("mean", "median", "iqr", "ci_lo", "ci_hi",
+                          "zero_share", "n_ac_fail"):
+                    if a.get(k) is None:
+                        continue
+                    maxd = max(maxd, abs(float(a[k]) - float(b[k])))
+        ck.add("%s: stats recompute max diff" % mod, maxd, 0.0, TOL, pp)
+        re_pairs = P2._paired_block(df, strategies,
+                                    pairs=(("B-AC", "C-Rolling"),) if mod == "wp1_ramp"
+                                    else (("B-SSP", "B-AC"), ("B-SSP", "C-Rolling"),
+                                          ("B-AC", "C-Rolling")))
+        maxp = 0.0
+        for key, rec in re_pairs.items():
+            st = (summ.get("paired") or {}).get(key) or {}
+            for k in ("mean", "median", "ci_lo", "ci_hi", "p_two"):
+                if st.get(k) is not None and rec.get(k) is not None:
+                    maxp = max(maxp, abs(float(st[k]) - float(rec[k])))
+        ck.add("%s: paired recompute max diff" % mod, maxp, 0.0, TOL, pp)
+        # 独立重跑 1 个样本
+        net, wins = P2.windows5(cfg)
+        w0 = next(ww for ww in wins if ww["window_id"] == "ho_00")
+        if mod == "wp1_ramp":
+            import round4_models as R4M
+            base = R._scenario_from_window(cfg, net, w0["tasks"], w0["re_date"],
+                                           w0["window_id"])[0]
+            a_rt = R._static_run(base, "A", cfg, caps=None, tie_break=R4.TIE)
+            caps_rt = R._caps(a_rt, float(cfg["objective"]["cap_margin"]))
+            fc = R4M.ramp_forecast(base["wind_avail"], base["pv_avail"],
+                                   base["wind_capacity"], base["pv_capacity"],
+                                   0.10, rho=float(cfg["forecast"]["rho"]),
+                                   seed=42,
+                                   pv_night_floor=bool(cfg["forecast"]["pv_night_floor"]))
+            import v5idc_phase2 as _P2
+            scen_da, caps_da, out = _P2._sample_pipeline(
+                cfg, base, caps_rt, fc, ("A", "B-AC", "C-Rolling"))
+            pred = {s: dict(curtail_mwh=out[s].get("curtail_mwh"))
+                    for s in out}
+        else:
+            pred = _phase2_sample_rerun(cfg, net, w0, 0.10, 42,
+                                        ("A", "B-AC", "C-Rolling"),
+                                        ssp=True, S=int((summ.get("S") or 10)))
+        maxrel = 0.0
+        for s, pr in pred.items():
+            row = df[(df["window_id"] == "ho_00") & (df["seed"] == 42)
+                     & (df["strategy"] == s)]
+            if len(row) and pr.get("curtail_mwh") is not None:
+                ref = float(row["curtail_mwh"].iloc[0])
+                maxrel = max(maxrel, abs(float(pr["curtail_mwh"]) - ref)
+                             / max(1.0, abs(ref)))
+        ck.add("%s: independent sample re-run max relative diff" % mod, maxrel,
+               0.0, TOL, "ho_00/seed42 full pipeline rerun（相对容差）")
+    # ---------------- 储能补测（160/220/140）
+    es = os.path.join(root, "ees_and_cost", "ees_scan.csv")
+    if os.path.exists(es):
+        df = pd.read_csv(es, encoding="utf-8-sig")
+        for st, val in (("A", 160.0), ("A", 220.0), ("B-Linear", 140.0)):
+            has = ((df["strategy"] == st) & (df["ees_mwh_total"] == val)).any()
+            ck.add_true("ees_topup run present: %s %.0f MWh" % (st, val), bool(has),
+                        "present", es)
+        meta = common.load_json(os.path.join(root, "ees_and_cost",
+                                             "ees_and_cost_meta.json"))
+        eq = (meta.get("equivalent_ees_mwh") or {})
+        ck.add_true("ees_topup: exact equivalent capacity computed",
+                    eq.get("A") is not None or eq.get("B-Linear") is not None,
+                    json.dumps(eq, ensure_ascii=False),
+                    "ees_and_cost_meta.json")
+
+
 def freeze_check(ck):
     cmd = ["git", "diff", "--name-only", "%s..HEAD" % TAG, "--", "config",
            "results/round2", "results/round3", "results/round4"]
@@ -490,7 +785,15 @@ def main(argv=None):
             check_artifact(art, row, cfg, scens, ck, {})
     # 2) 模块级核对（summary/一致性/归档对照）
     module_checks(cfg, scens, ck)
-    # 3) 冻结区
+    # 3) 第二阶段统计复算 / 独立重跑 / 场景重建
+    phase2_ok = True
+    try:
+        _phase2_stats_recompute(cfg, ck)
+    except Exception as exc:  # noqa: BLE001
+        phase2_ok = False
+        ck.add_true("phase-2 verification block executed", False, str(exc),
+                    "v5idc_phase2 stats/rerun")
+    # 4) 冻结区
     freeze_check(ck)
     rep = ck.report()
     rep["elapsed_s"] = round(time.time() - t0, 1)

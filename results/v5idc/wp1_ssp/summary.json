@@ -1,0 +1,272 @@
+{
+  "scope": "5-IDC WP1 10% NRMSE 42 样本 · B-SSP S=10（gaussian AR(1) 场景）",
+  "solver": "default_guard120s + min_migration",
+  "S": 10,
+  "n_samples": 42,
+  "stats": {
+    "A": {
+      "curtail_mwh": {
+        "n": 42,
+        "mean": 34.9258,
+        "ci_lo": 17.5221,
+        "ci_hi": 54.3738,
+        "median": 1.7037,
+        "iqr": 42.3128,
+        "p95": 189.296,
+        "zero_share": 0.4286,
+        "n_ac_fail": 6,
+        "n_rows": 42
+      },
+      "cost_usd": {
+        "n": 42,
+        "mean": 302008.5049,
+        "ci_lo": 299983.0079,
+        "ci_hi": 303959.7302,
+        "median": 303048.0295,
+        "iqr": 6576.603,
+        "p95": 311852.5911,
+        "zero_share": 0.0,
+        "n_ac_fail": 6,
+        "n_rows": 42
+      },
+      "emissions_tco2": {
+        "n": 42,
+        "mean": 3155.1848,
+        "ci_lo": 3125.5515,
+        "ci_hi": 3183.7275,
+        "median": 3169.9437,
+        "iqr": 99.6796,
+        "p95": 3302.7998,
+        "zero_share": 0.0,
+        "n_ac_fail": 6,
+        "n_rows": 42
+      }
+    },
+    "B-AC": {
+      "curtail_mwh": {
+        "n": 42,
+        "mean": 23.8573,
+        "ci_lo": 10.4686,
+        "ci_hi": 39.0499,
+        "median": 0.0001,
+        "iqr": 19.8758,
+        "p95": 132.8493,
+        "zero_share": 0.3095,
+        "n_ac_fail": 0,
+        "n_rows": 42
+      },
+      "cost_usd": {
+        "n": 42,
+        "mean": 301563.9784,
+        "ci_lo": 299376.4048,
+        "ci_hi": 303653.6153,
+        "median": 302374.6705,
+        "iqr": 7122.7307,
+        "p95": 311862.7198,
+        "zero_share": 0.0,
+        "n_ac_fail": 0,
+        "n_rows": 42
+      },
+      "emissions_tco2": {
+        "n": 42,
+        "mean": 3147.2673,
+        "ci_lo": 3115.5512,
+        "ci_hi": 3177.611,
+        "median": 3158.6128,
+        "iqr": 102.5941,
+        "p95": 3296.5782,
+        "zero_share": 0.0,
+        "n_ac_fail": 0,
+        "n_rows": 42
+      }
+    },
+    "C-Rolling": {
+      "curtail_mwh": {
+        "n": 42,
+        "mean": 19.35,
+        "ci_lo": 6.8537,
+        "ci_hi": 34.5443,
+        "median": 0.0,
+        "iqr": 1.2713,
+        "p95": 130.1255,
+        "zero_share": 0.6429,
+        "n_ac_fail": 0,
+        "n_rows": 42
+      },
+      "cost_usd": {
+        "n": 42,
+        "mean": 301343.0131,
+        "ci_lo": 299092.3874,
+        "ci_hi": 303509.1925,
+        "median": 302229.15,
+        "iqr": 7125.576,
+        "p95": 311865.0468,
+        "zero_share": 0.0,
+        "n_ac_fail": 0,
+        "n_rows": 42
+      },
+      "emissions_tco2": {
+        "n": 42,
+        "mean": 3144.1403,
+        "ci_lo": 3111.5813,
+        "ci_hi": 3175.3955,
+        "median": 3157.1301,
+        "iqr": 102.9561,
+        "p95": 3295.5743,
+        "zero_share": 0.0,
+        "n_ac_fail": 0,
+        "n_rows": 42
+      }
+    },
+    "B-SSP": {
+      "curtail_mwh": {
+        "n": 42,
+        "mean": 16.485,
+        "ci_lo": 4.8629,
+        "ci_hi": 29.5054,
+        "median": 0.0001,
+        "iqr": 1.6629,
+        "p95": 125.0531,
+        "zero_share": 0.4762,
+        "n_ac_fail": 18,
+        "n_rows": 42
+      },
+      "cost_usd": {
+        "n": 42,
+        "mean": 301257.5611,
+        "ci_lo": 298920.817,
+        "ci_hi": 303493.4859,
+        "median": 302273.4825,
+        "iqr": 7140.4543,
+        "p95": 311876.679,
+        "zero_share": 0.0,
+        "n_ac_fail": 18,
+        "n_rows": 42
+      },
+      "emissions_tco2": {
+        "n": 42,
+        "mean": 3143.2608,
+        "ci_lo": 3109.4627,
+        "ci_hi": 3175.6506,
+        "median": 3157.3722,
+        "iqr": 102.2593,
+        "p95": 3295.7424,
+        "zero_share": 0.0,
+        "n_ac_fail": 18,
+        "n_rows": 42
+      }
+    }
+  },
+  "paired": {
+    "B-SSP_minus_B-AC_curtail_mwh": {
+      "n": 42,
+      "n_nonzero": 32,
+      "mean": -7.3723,
+      "median": -0.0001,
+      "ci_lo": -13.8352,
+      "ci_hi": -2.76,
+      "iqr": 4.1613,
+      "share_a_worse": 0.1429,
+      "p_two": 4.32629940863827e-05
+    },
+    "B-SSP_minus_B-AC_cost_usd": {
+      "n": 42,
+      "n_nonzero": 42,
+      "mean": -306.4173,
+      "median": -5.7805,
+      "ci_lo": -570.5285,
+      "ci_hi": -115.4056,
+      "iqr": 271.4182,
+      "share_a_worse": 0.3571,
+      "p_two": 0.003954921165131964
+    },
+    "B-SSP_minus_B-AC_emissions_tco2": {
+      "n": 42,
+      "n_nonzero": 37,
+      "mean": -4.0065,
+      "median": -0.1156,
+      "ci_lo": -7.9993,
+      "ci_hi": -1.1299,
+      "iqr": 2.4964,
+      "share_a_worse": 0.3095,
+      "p_two": 0.021410937414803422
+    },
+    "B-SSP_minus_C-Rolling_curtail_mwh": {
+      "n": 42,
+      "n_nonzero": 25,
+      "mean": -2.865,
+      "median": 0.0,
+      "ci_lo": -8.7476,
+      "ci_hi": 0.5561,
+      "iqr": 0.0001,
+      "share_a_worse": 0.4048,
+      "p_two": 0.7347031581881047
+    },
+    "B-SSP_minus_C-Rolling_cost_usd": {
+      "n": 42,
+      "n_nonzero": 42,
+      "mean": -85.452,
+      "median": 32.71,
+      "ci_lo": -332.4034,
+      "ci_hi": 62.0798,
+      "iqr": 74.3305,
+      "share_a_worse": 0.7857,
+      "p_two": 0.01133633516565169
+    },
+    "B-SSP_minus_C-Rolling_emissions_tco2": {
+      "n": 42,
+      "n_nonzero": 33,
+      "mean": -0.8795,
+      "median": 0.2108,
+      "ci_lo": -4.5599,
+      "ci_hi": 1.3568,
+      "iqr": 1.8089,
+      "share_a_worse": 0.5952,
+      "p_two": 0.042560390069586486
+    },
+    "B-AC_minus_C-Rolling_curtail_mwh": {
+      "n": 42,
+      "n_nonzero": 29,
+      "mean": 4.5073,
+      "median": 0.0001,
+      "ci_lo": 1.9512,
+      "ci_hi": 7.4813,
+      "iqr": 1.9131,
+      "share_a_worse": 0.6667,
+      "p_two": 1.6568699339900698e-05
+    },
+    "B-AC_minus_C-Rolling_cost_usd": {
+      "n": 42,
+      "n_nonzero": 42,
+      "mean": 220.9653,
+      "median": 62.608,
+      "ci_lo": 114.9419,
+      "ci_hi": 342.4519,
+      "iqr": 111.5763,
+      "share_a_worse": 0.881,
+      "p_two": 9.883024176815525e-09
+    },
+    "B-AC_minus_C-Rolling_emissions_tco2": {
+      "n": 42,
+      "n_nonzero": 34,
+      "mean": 3.127,
+      "median": 0.8188,
+      "ci_lo": 1.6438,
+      "ci_hi": 4.8773,
+      "iqr": 1.7779,
+      "share_a_worse": 0.7857,
+      "p_two": 2.4760752880719534e-06
+    }
+  },
+  "ssp_solve_s": {
+    "mean": 8.251,
+    "median": 7.829,
+    "max": 15.212
+  },
+  "ac_fail": {
+    "A": 6,
+    "B-AC": 0,
+    "C-Rolling": 0,
+    "B-SSP": 18
+  }
+}

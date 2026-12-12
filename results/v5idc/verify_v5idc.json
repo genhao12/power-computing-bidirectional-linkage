@@ -1,9 +1,9 @@
 {
-  "created": "2026-12-11T22:59:10+0800",
+  "created": "2026-12-12T15:33:43+0800",
   "grid": "ieee14_5idc",
   "frozen_tag": "v3-round4-3idc-frozen",
   "tol": 0.0001,
-  "n_checks": 1953,
+  "n_checks": 2049,
   "n_failed": 0,
   "all_ok": true,
   "checks": [
@@ -908,96 +908,6 @@
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
-      "check": "curtailment recompute: ees_main/C",
-      "got": 0.0,
-      "expected": 2e-06,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "emissions recompute: ees_main/C",
-      "got": 3132.8758103120003,
-      "expected": 3132.875806366388,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "cost recompute within pg-rounding bound: ees_main/C",
-      "got": "diff=4.110e-04, bound=2.788e-03",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "site compute energy recompute: ees_main/C",
-      "got": "max relative diff=2.25e-08 (GPU·h)",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "total compute energy (GPU·h): ees_main/C",
-      "got": 663040.0013333333,
-      "expected": 663040.0,
-      "tol": 0.5,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
-      "note": "demand conservation (±0.5 GPU·h)"
-    },
-    {
-      "check": "AC replay converged 24 h: ees_main/C",
-      "got": "24/24",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max loading vs stored: ees_main/C",
-      "got": 1.0028020737531698,
-      "expected": 1.002802066041613,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC min bus voltage vs stored: ees_main/C",
-      "got": 1.0193084728087531,
-      "expected": 1.0193084726714983,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max bus voltage vs stored: ees_main/C",
-      "got": 1.060800147398795,
-      "expected": 1.0608001476420261,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "hourly power balance (Σpg+RES = Σload): ees_main/C",
-      "got": 7037.697609,
-      "expected": 7037.697601,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
-      "note": "6-dp artifact rounding; AC losses covered by slack"
-    },
-    {
       "check": "curtailment recompute: ees_000/A",
       "got": 55.48679800000001,
       "expected": 55.486791,
@@ -1085,96 +995,6 @@
       "tol": 0.001,
       "ok": true,
       "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_a_timeseries.csv",
-      "note": "6-dp artifact rounding; AC losses covered by slack"
-    },
-    {
-      "check": "curtailment recompute: ees_000/B-Linear",
-      "got": 45.981397,
-      "expected": 45.981395,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "emissions recompute: ees_000/B-Linear",
-      "got": 3160.888701315,
-      "expected": 3160.888698354196,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "cost recompute within pg-rounding bound: ees_000/B-Linear",
-      "got": "diff=2.047e-04, bound=2.789e-03",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "site compute energy recompute: ees_000/B-Linear",
-      "got": "max relative diff=4.09e-08 (GPU·h)",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "total compute energy (GPU·h): ees_000/B-Linear",
-      "got": 663039.9959999999,
-      "expected": 663040.0,
-      "tol": 0.5,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
-      "note": "demand conservation (±0.5 GPU·h)"
-    },
-    {
-      "check": "AC replay converged 24 h: ees_000/B-Linear",
-      "got": "24/24",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max loading vs stored: ees_000/B-Linear",
-      "got": 0.9920763807872137,
-      "expected": 0.9920763781273446,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC min bus voltage vs stored: ees_000/B-Linear",
-      "got": 1.0188278554553662,
-      "expected": 1.018827855447882,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max bus voltage vs stored: ees_000/B-Linear",
-      "got": 1.0607305589097806,
-      "expected": 1.060730558688664,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "hourly power balance (Σpg+RES = Σload): ees_000/B-Linear",
-      "got": 7037.697603,
-      "expected": 7037.697597,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
@@ -1304,132 +1124,6 @@
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
-      "check": "curtailment recompute: ees_020/B-Linear",
-      "got": 38.468329000000004,
-      "expected": 38.468335,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "emissions recompute: ees_020/B-Linear",
-      "got": 3157.0097761290003,
-      "expected": 3157.009775004018,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "cost recompute within pg-rounding bound: ees_020/B-Linear",
-      "got": "diff=2.542e-04, bound=2.789e-03",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "site compute energy recompute: ees_020/B-Linear",
-      "got": "max relative diff=2.80e-08 (GPU·h)",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "total compute energy (GPU·h): ees_020/B-Linear",
-      "got": 663039.9986666667,
-      "expected": 663040.0,
-      "tol": 0.5,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": "demand conservation (±0.5 GPU·h)"
-    },
-    {
-      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
-      "got": 6.013157889839249e-06,
-      "expected": 0.0,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES net site power non-negative: ees_020/B-Linear",
-      "got": "min pdc_it=2.2219",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES terminal SOC = initial (MWh)",
-      "got": 2.0,
-      "expected": 2.0,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES SOC within bounds: ees_020/B-Linear",
-      "got": "range [0.800, 3.600] vs [0.800, 3.600]",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "AC replay converged 24 h: ees_020/B-Linear",
-      "got": "24/24",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max loading vs stored: ees_020/B-Linear",
-      "got": 0.9949811041184831,
-      "expected": 0.9949810864867532,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC min bus voltage vs stored: ees_020/B-Linear",
-      "got": 1.018882417538241,
-      "expected": 1.018882417294789,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max bus voltage vs stored: ees_020/B-Linear",
-      "got": 1.0604245283419884,
-      "expected": 1.0604245284234064,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "hourly power balance (Σpg+RES = Σload): ees_020/B-Linear",
-      "got": 7039.452652000001,
-      "expected": 7039.452652,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
-      "note": "6-dp artifact rounding; AC losses covered by slack"
-    },
-    {
       "check": "curtailment recompute: ees_040/A",
       "got": 44.242487,
       "expected": 44.242493,
@@ -1553,132 +1247,6 @@
       "tol": 0.001,
       "ok": true,
       "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_a_timeseries.csv",
-      "note": "6-dp artifact rounding; AC losses covered by slack"
-    },
-    {
-      "check": "curtailment recompute: ees_040/B-Linear",
-      "got": 31.181950000000008,
-      "expected": 31.181947,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "emissions recompute: ees_040/B-Linear",
-      "got": 3153.924928507,
-      "expected": 3153.924935848258,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "cost recompute within pg-rounding bound: ees_040/B-Linear",
-      "got": "diff=1.984e-04, bound=2.789e-03",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "site compute energy recompute: ees_040/B-Linear",
-      "got": "max relative diff=5.84e-08 (GPU·h)",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "total compute energy (GPU·h): ees_040/B-Linear",
-      "got": 663040.0106666666,
-      "expected": 663040.0,
-      "tol": 0.5,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": "demand conservation (±0.5 GPU·h)"
-    },
-    {
-      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
-      "got": -2.8973684251809573e-06,
-      "expected": 0.0,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES net site power non-negative: ees_040/B-Linear",
-      "got": "min pdc_it=2.2504",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES terminal SOC = initial (MWh)",
-      "got": 4.0,
-      "expected": 4.0,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES SOC within bounds: ees_040/B-Linear",
-      "got": "range [1.600, 7.200] vs [1.600, 7.200]",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "AC replay converged 24 h: ees_040/B-Linear",
-      "got": "24/24",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max loading vs stored: ees_040/B-Linear",
-      "got": 0.9969466873069216,
-      "expected": 0.9969466921910273,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC min bus voltage vs stored: ees_040/B-Linear",
-      "got": 1.019023720513467,
-      "expected": 1.0190237203749197,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max bus voltage vs stored: ees_040/B-Linear",
-      "got": 1.060606805274777,
-      "expected": 1.060606805555302,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "hourly power balance (Σpg+RES = Σload): ees_040/B-Linear",
-      "got": 7041.597633999999,
-      "expected": 7041.59765,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
@@ -1808,132 +1376,6 @@
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
-      "check": "curtailment recompute: ees_080/B-Linear",
-      "got": 16.726819999999996,
-      "expected": 16.726821,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "emissions recompute: ees_080/B-Linear",
-      "got": 3147.358228566,
-      "expected": 3147.3582363812293,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "cost recompute within pg-rounding bound: ees_080/B-Linear",
-      "got": "diff=3.386e-04, bound=2.789e-03",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "site compute energy recompute: ees_080/B-Linear",
-      "got": "max relative diff=5.45e-08 (GPU·h)",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "total compute energy (GPU·h): ees_080/B-Linear",
-      "got": 663040.0226666667,
-      "expected": 663040.0,
-      "tol": 0.5,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": "demand conservation (±0.5 GPU·h)"
-    },
-    {
-      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
-      "got": -1.1705263148087397e-05,
-      "expected": 0.0,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES net site power non-negative: ees_080/B-Linear",
-      "got": "min pdc_it=2.2943",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES terminal SOC = initial (MWh)",
-      "got": 8.0,
-      "expected": 8.0,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "EES SOC within bounds: ees_080/B-Linear",
-      "got": "range [3.200, 14.400] vs [3.200, 14.400]",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": ""
-    },
-    {
-      "check": "AC replay converged 24 h: ees_080/B-Linear",
-      "got": "24/24",
-      "expected": "True",
-      "tol": "exact",
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max loading vs stored: ees_080/B-Linear",
-      "got": 0.9969702457078157,
-      "expected": 0.9969702602467493,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC min bus voltage vs stored: ees_080/B-Linear",
-      "got": 1.019279972805923,
-      "expected": 1.0192799727958564,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "AC max bus voltage vs stored: ees_080/B-Linear",
-      "got": 1.060759033459134,
-      "expected": 1.0607590333526788,
-      "tol": 0.0001,
-      "ok": true,
-      "source": "PYPOWER replay",
-      "note": ""
-    },
-    {
-      "check": "hourly power balance (Σpg+RES = Σload): ees_080/B-Linear",
-      "got": 7045.108179,
-      "expected": 7045.108194,
-      "tol": 0.001,
-      "ok": true,
-      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
-      "note": "6-dp artifact rounding; AC losses covered by slack"
-    },
-    {
       "check": "curtailment recompute: ees_120/A",
       "got": 22.653645,
       "expected": 22.653647,
@@ -2060,6 +1502,978 @@
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
+      "check": "curtailment recompute: ees_160/A",
+      "got": 15.29616,
+      "expected": 15.296163,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_160/A",
+      "got": 3148.1746013800002,
+      "expected": 3148.174605215962,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_160/A",
+      "got": "diff=2.958e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_160/A",
+      "got": "max relative diff=8.61e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_160/A",
+      "got": 663039.9800000001,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": 1.2889473694599474e-05,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_160/A",
+      "got": "min pdc_it=2.2179",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 16.0,
+      "expected": 16.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_160/A",
+      "got": "range [6.400, 28.800] vs [6.400, 28.800]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_160/A",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_160/A",
+      "got": 1.0018638483119566,
+      "expected": 1.0018638564912299,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_160/A",
+      "got": 1.0190292795955171,
+      "expected": 1.0190292794246656,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_160/A",
+      "got": 1.0590796597511543,
+      "expected": 1.059079660091076,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_160/A",
+      "got": 7047.899452999999,
+      "expected": 7047.899453,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_160_a_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_220/A",
+      "got": 4.479930000000003,
+      "expected": 4.479931,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_220/A",
+      "got": 3146.1866672729993,
+      "expected": 3146.186663236697,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_220/A",
+      "got": "diff=2.300e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_220/A",
+      "got": "max relative diff=2.80e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_220/A",
+      "got": 663040.0053333334,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": -1.0107894723887512e-05,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_220/A",
+      "got": "min pdc_it=2.2509",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 22.0,
+      "expected": 22.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_220/A",
+      "got": "range [8.800, 39.600] vs [8.800, 39.600]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_220/A",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_220/A",
+      "got": 1.0022999761505051,
+      "expected": 1.002299972426224,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_220/A",
+      "got": 1.0190650044029876,
+      "expected": 1.0190650043341507,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_220/A",
+      "got": 1.0590500197448787,
+      "expected": 1.0590500197907429,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_220/A",
+      "got": 7055.402447,
+      "expected": 7055.402436,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_220_a_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_240/A",
+      "got": 0.8246509999999994,
+      "expected": 0.824657,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_240/A",
+      "got": 3145.4304428470004,
+      "expected": 3145.430452773311,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_240/A",
+      "got": "diff=7.454e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_240/A",
+      "got": "max relative diff=2.23e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_240/A",
+      "got": 663040.0040000001,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": 3.0605262679728185e-06,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_240/A",
+      "got": "min pdc_it=2.2718",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 24.0,
+      "expected": 24.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_240/A",
+      "got": "range [9.600, 43.200] vs [9.600, 43.200]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_240/A",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_240/A",
+      "got": 1.000741141548015,
+      "expected": 1.0007411404862072,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_240/A",
+      "got": 1.0190626720768148,
+      "expected": 1.019062672015803,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_240/A",
+      "got": 1.0591098382909445,
+      "expected": 1.0591098381621835,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_240/A",
+      "got": 7057.797419999999,
+      "expected": 7057.797434,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_240_a_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_260/A",
+      "got": 7.399999999790907e-05,
+      "expected": 8e-05,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_260/A",
+      "got": 3144.7734315590005,
+      "expected": 3144.773430624506,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_260/A",
+      "got": "diff=2.464e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_260/A",
+      "got": "max relative diff=8.86e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_260/A",
+      "got": 663040.0079999999,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": -2.786842117075139e-06,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_260/A",
+      "got": "min pdc_it=2.2522",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 26.0,
+      "expected": 26.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_260/A",
+      "got": "range [10.400, 45.932] vs [10.400, 46.800]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_260/A",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_260/A",
+      "got": 0.9992499658633934,
+      "expected": 0.9992499705830233,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_260/A",
+      "got": 1.0189519745409528,
+      "expected": 1.0189519745304363,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_260/A",
+      "got": 1.0590893067578264,
+      "expected": 1.0590893063549505,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_260/A",
+      "got": 7057.526982,
+      "expected": 7057.526976,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_260_a_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_000/B-Linear",
+      "got": 45.981397,
+      "expected": 45.981395,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_000/B-Linear",
+      "got": 3160.888701315,
+      "expected": 3160.888698354196,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_000/B-Linear",
+      "got": "diff=2.047e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_000/B-Linear",
+      "got": "max relative diff=4.09e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_000/B-Linear",
+      "got": 663039.9959999999,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "AC replay converged 24 h: ees_000/B-Linear",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_000/B-Linear",
+      "got": 0.9920763807872137,
+      "expected": 0.9920763781273446,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_000/B-Linear",
+      "got": 1.0188278554553662,
+      "expected": 1.018827855447882,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_000/B-Linear",
+      "got": 1.0607305589097806,
+      "expected": 1.060730558688664,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_000/B-Linear",
+      "got": 7037.697603,
+      "expected": 7037.697597,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_000_blinear_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_020/B-Linear",
+      "got": 38.468329000000004,
+      "expected": 38.468335,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_020/B-Linear",
+      "got": 3157.0097761290003,
+      "expected": 3157.009775004018,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_020/B-Linear",
+      "got": "diff=2.542e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_020/B-Linear",
+      "got": "max relative diff=2.80e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_020/B-Linear",
+      "got": 663039.9986666667,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": 6.013157889839249e-06,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_020/B-Linear",
+      "got": "min pdc_it=2.2219",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 2.0,
+      "expected": 2.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_020/B-Linear",
+      "got": "range [0.800, 3.600] vs [0.800, 3.600]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_020/B-Linear",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_020/B-Linear",
+      "got": 0.9949811041184831,
+      "expected": 0.9949810864867532,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_020/B-Linear",
+      "got": 1.018882417538241,
+      "expected": 1.018882417294789,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_020/B-Linear",
+      "got": 1.0604245283419884,
+      "expected": 1.0604245284234064,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_020/B-Linear",
+      "got": 7039.452652000001,
+      "expected": 7039.452652,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_020_blinear_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_040/B-Linear",
+      "got": 31.181950000000008,
+      "expected": 31.181947,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_040/B-Linear",
+      "got": 3153.924928507,
+      "expected": 3153.924935848258,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_040/B-Linear",
+      "got": "diff=1.984e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_040/B-Linear",
+      "got": "max relative diff=5.84e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_040/B-Linear",
+      "got": 663040.0106666666,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": -2.8973684251809573e-06,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_040/B-Linear",
+      "got": "min pdc_it=2.2504",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 4.0,
+      "expected": 4.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_040/B-Linear",
+      "got": "range [1.600, 7.200] vs [1.600, 7.200]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_040/B-Linear",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_040/B-Linear",
+      "got": 0.9969466873069216,
+      "expected": 0.9969466921910273,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_040/B-Linear",
+      "got": 1.019023720513467,
+      "expected": 1.0190237203749197,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_040/B-Linear",
+      "got": 1.060606805274777,
+      "expected": 1.060606805555302,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_040/B-Linear",
+      "got": 7041.597633999999,
+      "expected": 7041.59765,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_040_blinear_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_080/B-Linear",
+      "got": 16.726819999999996,
+      "expected": 16.726821,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_080/B-Linear",
+      "got": 3147.358228566,
+      "expected": 3147.3582363812293,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_080/B-Linear",
+      "got": "diff=3.386e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_080/B-Linear",
+      "got": "max relative diff=5.45e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_080/B-Linear",
+      "got": 663040.0226666667,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": -1.1705263148087397e-05,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_080/B-Linear",
+      "got": "min pdc_it=2.2943",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 8.0,
+      "expected": 8.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_080/B-Linear",
+      "got": "range [3.200, 14.400] vs [3.200, 14.400]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_080/B-Linear",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_080/B-Linear",
+      "got": 0.9969702457078157,
+      "expected": 0.9969702602467493,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_080/B-Linear",
+      "got": 1.019279972805923,
+      "expected": 1.0192799727958564,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_080/B-Linear",
+      "got": 1.060759033459134,
+      "expected": 1.0607590333526788,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_080/B-Linear",
+      "got": 7045.108179,
+      "expected": 7045.108194,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_080_blinear_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
       "check": "curtailment recompute: ees_120/B-Linear",
       "got": 3.3306559999999905,
       "expected": 3.330661,
@@ -2183,6 +2597,222 @@
       "tol": 0.001,
       "ok": true,
       "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_120_blinear_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_140/B-Linear",
+      "got": 7.599999999818863e-05,
+      "expected": 8.4e-05,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_140/B-Linear",
+      "got": 3138.1473986529995,
+      "expected": 3138.147389723593,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_140/B-Linear",
+      "got": "diff=5.225e-04, bound=2.789e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_140/B-Linear",
+      "got": "max relative diff=4.09e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_140/B-Linear",
+      "got": 663040.004,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "EES energy balance (ηΣchg = Σdis/η, MWh)",
+      "got": -2.452631591154386e-06,
+      "expected": 0.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES net site power non-negative: ees_140/B-Linear",
+      "got": "min pdc_it=2.2713",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES terminal SOC = initial (MWh)",
+      "got": 14.0,
+      "expected": 14.0,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "EES SOC within bounds: ees_140/B-Linear",
+      "got": "range [5.600, 25.200] vs [5.600, 25.200]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "AC replay converged 24 h: ees_140/B-Linear",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_140/B-Linear",
+      "got": 0.9917861926198832,
+      "expected": 0.9917862067908689,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_140/B-Linear",
+      "got": 1.0195173842963041,
+      "expected": 1.0195173842148906,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_140/B-Linear",
+      "got": 1.061045260417506,
+      "expected": 1.0610452604090586,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_140/B-Linear",
+      "got": 7046.483636000001,
+      "expected": 7046.483617,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_140_blinear_timeseries.csv",
+      "note": "6-dp artifact rounding; AC losses covered by slack"
+    },
+    {
+      "check": "curtailment recompute: ees_main/C",
+      "got": 0.0,
+      "expected": 2e-06,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "emissions recompute: ees_main/C",
+      "got": 3132.8758103120003,
+      "expected": 3132.875806366388,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "cost recompute within pg-rounding bound: ees_main/C",
+      "got": "diff=4.110e-04, bound=2.788e-03",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "site compute energy recompute: ees_main/C",
+      "got": "max relative diff=2.25e-08 (GPU·h)",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
+      "note": ""
+    },
+    {
+      "check": "total compute energy (GPU·h): ees_main/C",
+      "got": 663040.0013333333,
+      "expected": 663040.0,
+      "tol": 0.5,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
+      "note": "demand conservation (±0.5 GPU·h)"
+    },
+    {
+      "check": "AC replay converged 24 h: ees_main/C",
+      "got": "24/24",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max loading vs stored: ees_main/C",
+      "got": 1.0028020737531698,
+      "expected": 1.002802066041613,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC min bus voltage vs stored: ees_main/C",
+      "got": 1.0193084728087531,
+      "expected": 1.0193084726714983,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "AC max bus voltage vs stored: ees_main/C",
+      "got": 1.060800147398795,
+      "expected": 1.0608001476420261,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "PYPOWER replay",
+      "note": ""
+    },
+    {
+      "check": "hourly power balance (Σpg+RES = Σload): ees_main/C",
+      "got": 7037.697609,
+      "expected": 7037.697601,
+      "tol": 0.001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\artifacts\\ees_main_c_timeseries.csv",
       "note": "6-dp artifact rounding; AC losses covered by slack"
     },
     {
@@ -17262,7 +17892,7 @@
     },
     {
       "check": "EES scan present: A (5 capacities)",
-      "got": "5 rows",
+      "got": "9 rows",
       "expected": "True",
       "tol": "exact",
       "ok": true,
@@ -17271,7 +17901,7 @@
     },
     {
       "check": "EES curtailment non-increasing: A",
-      "got": "[55.487, 49.842, 44.242, 33.077, 22.654]",
+      "got": "[55.487, 49.842, 44.242, 33.077, 22.654, 15.296, 4.48, 0.825, 0.0]",
       "expected": "True",
       "tol": "exact",
       "ok": true,
@@ -17280,7 +17910,7 @@
     },
     {
       "check": "EES scan present: B-Linear (5 capacities)",
-      "got": "5 rows",
+      "got": "6 rows",
       "expected": "True",
       "tol": "exact",
       "ok": true,
@@ -17289,7 +17919,7 @@
     },
     {
       "check": "EES curtailment non-increasing: B-Linear",
-      "got": "[45.981, 38.468, 31.182, 16.727, 3.331]",
+      "got": "[45.981, 38.468, 31.182, 16.727, 3.331, 0.0]",
       "expected": "True",
       "tol": "exact",
       "ok": true,
@@ -17298,7 +17928,7 @@
     },
     {
       "check": "EES equivalent capacity field computed",
-      "got": "{\"A\": null, \"B-Linear\": null}",
+      "got": "{\"A\": 260.0, \"B-Linear\": 140.0}",
       "expected": "True",
       "tol": "exact",
       "ok": true,
@@ -17576,6 +18206,240 @@
       "note": ""
     },
     {
+      "check": "wp1_main: 126 samples × 4 strategies",
+      "got": "504 rows, 14 windows",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "wp1_main/pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: 3 NRMSE levels × 3 seeds × 14 windows",
+      "got": "[5, 10, 15]",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: stats recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "wp1_main/summary.json vs pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: paired stats recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "wp1_main/summary.json vs pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: per-NRMSE mean recompute max diff",
+      "got": 4.523809523249156e-05,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "wp1_main/summary.json",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: C-perfect oracle covers 14 windows",
+      "got": "14 rows",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "oracle.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: decomposition EVPI recompute max diff",
+      "got": 3.552713678800501e-15,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "decomposition.csv vs pairs/oracle",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: independent sample re-run max relative diff",
+      "got": 2.317634776817259e-07,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "ho_00/seed42/10% full pipeline rerun（相对容差）",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: scenario rebuild sigma diff",
+      "got": 9.943948175994421e-08,
+      "expected": 0.0,
+      "tol": 1e-06,
+      "ok": true,
+      "source": "forecast rebuild",
+      "note": ""
+    },
+    {
+      "check": "wp1_main: scenario rebuild NRMSE diff (%)",
+      "got": 1.7763568394002505e-15,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "forecast rebuild",
+      "note": ""
+    },
+    {
+      "check": "wp1_robust: 6 combos × 42 samples × 3 strategies",
+      "got": "6 combos, 756 rows",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "wp1_robust/pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_robust: paired recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "wp1_robust/summary.json vs pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_robust: wording boundary computed",
+      "got": "B-AC−C 弃电差在部分组合下方向/显著性不稳定：论文措辞需限定为“默认口径（min_migration+defaul",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "wp1_robust/summary.json",
+      "note": ""
+    },
+    {
+      "check": "wp1_robust: independent sample re-run max relative diff",
+      "got": 2.317634776817259e-07,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "ho_00/seed42 default combo",
+      "note": ""
+    },
+    {
+      "check": "wp1_ramp: 42 samples × 3 strategies",
+      "got": "14 windows",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\wp1_ramp\\pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_ramp: stats recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\wp1_ramp\\pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_ramp: paired recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\wp1_ramp\\pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_ramp: independent sample re-run max relative diff",
+      "got": 2.705831319721676e-07,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "ho_00/seed42 full pipeline rerun（相对容差）",
+      "note": ""
+    },
+    {
+      "check": "wp1_ssp: 42 samples × 4 strategies",
+      "got": "14 windows",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\wp1_ssp\\pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_ssp: stats recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\wp1_ssp\\pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_ssp: paired recompute max diff",
+      "got": 0.0,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\wp1_ssp\\pairs.csv",
+      "note": ""
+    },
+    {
+      "check": "wp1_ssp: independent sample re-run max relative diff",
+      "got": 3.9216182292873e-07,
+      "expected": 0.0,
+      "tol": 0.0001,
+      "ok": true,
+      "source": "ho_00/seed42 full pipeline rerun（相对容差）",
+      "note": ""
+    },
+    {
+      "check": "ees_topup run present: A 160 MWh",
+      "got": "present",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\ees_scan.csv",
+      "note": ""
+    },
+    {
+      "check": "ees_topup run present: A 220 MWh",
+      "got": "present",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\ees_scan.csv",
+      "note": ""
+    },
+    {
+      "check": "ees_topup run present: B-Linear 140 MWh",
+      "got": "present",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "R:\\绿电消纳的电力-算力双向联动调控方法\\results/v5idc\\ees_and_cost\\ees_scan.csv",
+      "note": ""
+    },
+    {
+      "check": "ees_topup: exact equivalent capacity computed",
+      "got": "{\"A\": 260.0, \"B-Linear\": 140.0}",
+      "expected": "True",
+      "tol": "exact",
+      "ok": true,
+      "source": "ees_and_cost_meta.json",
+      "note": ""
+    },
+    {
       "check": "frozen zone zero-change (git diff v3-round4-3idc-frozen..HEAD)",
       "got": "0 changed file(s): []",
       "expected": "True",
@@ -17585,5 +18449,5 @@
       "note": ""
     }
   ],
-  "elapsed_s": 44.2
+  "elapsed_s": 344.9
 }

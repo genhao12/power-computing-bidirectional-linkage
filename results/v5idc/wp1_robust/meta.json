@@ -1,0 +1,11 @@
+{
+  "sign_positive_all": false,
+  "p_lt_005_all": false,
+  "max_abs_diff_across_combos": 4.5073,
+  "message": "B-AC−C 弃电差在部分组合下方向/显著性不稳定：论文措辞需限定为“默认口径（min_migration+default_guard120s）下的显著差异”",
+  "created": "2026-12-12T15:26:11+0800",
+  "grid": "ieee14_5idc",
+  "tie_break": "min_migration",
+  "solver": "default_guard120s (default Gurobi + TimeLimit=120 s)",
+  "forbidden": "BarHomogeneous=1（Phase-1 诊断确认病态慢路径）"
+}

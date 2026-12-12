@@ -1,0 +1,20 @@
+{
+  "scope": "5-IDC WP1 14 窗口 × 3 种子 × 3 档 NRMSE（5/10/15%）",
+  "n_samples": 126,
+  "oracle_windows": 14,
+  "levels": [
+    5,
+    10,
+    15
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "created": "2026-12-12T15:26:10+0800",
+  "grid": "ieee14_5idc",
+  "tie_break": "min_migration",
+  "solver": "default_guard120s (default Gurobi + TimeLimit=120 s)",
+  "forbidden": "BarHomogeneous=1（Phase-1 诊断确认病态慢路径）"
+}

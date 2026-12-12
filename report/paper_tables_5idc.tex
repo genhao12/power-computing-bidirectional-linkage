@@ -1,0 +1,284 @@
+% 自动生成：code/v5idc_paper.py（纯 5-IDC + IEEE 118）
+% 生成时间：2026-12-12 15:27:51
+
+\begin{table}[t]
+\centering
+\small
+\caption{5-IDC deterministic main/stress results on the IEEE 14-bus grid: free AC feedback (all four strategies) and the shared tightened-limit cross-check. All cases are AC feasible; shared limits preserve $C\le A$ monotonicity.}
+\label{tab:v5det}
+\begin{tabular}{llrrrrrr}
+\toprule
+Condition & Strategy & Curtail (MWh) & Curtail shared (MWh) & Emissions (t) & Cost (USD) & AC & Rounds \\
+\midrule
+main & A (fixed tasks) & 55.4868 & 56.6919 & 3166.17 & 302902.0 & yes & 3 \\
+main & B-Linear & 45.9814 & 52.4345 & 3160.89 & 302480.2 & yes & 2 \\
+main & B-AC aware & 1.0711 & 8.6344 & 3133.52 & 300601.8 & yes & 2 \\
+main & C (bidirectional) & 0.0000 & 0.0001 & 3132.88 & 300566.5 & yes & 4 \\
+stress & A (fixed tasks) & 105.0508 & 110.8862 & 3196.58 & 304937.3 & yes & 4 \\
+stress & B-Linear & 105.3224 & 118.1007 & 3196.37 & 304970.2 & yes & 3 \\
+stress & B-AC aware & 10.4401 & 27.7704 & 3139.14 & 301018.5 & yes & 2 \\
+stress & C (bidirectional) & 5.5933 & 14.7357 & 3136.23 & 300828.0 & yes & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{5-IDC external single-signal baselines (B-TOU, average-carbon, MEF) under the unified open-loop semantics (qaware plan, frozen tasks, true-limit AC execution). The MEF plan concentrates computing load (peak/mean 3.26 vs 2.51) and becomes AC-infeasible, reproducing the marginal-signal peaking effect.}
+\label{tab:v5base}
+\begin{tabular}{llrrrrr}
+\toprule
+Condition & Strategy & DA curtail (MWh) & RT curtail (MWh) & Emissions (t) & Cost (USD) & AC \\
+\midrule
+main & A & -- & 55.4868 & 3166.17 & 302902.0 & yes \\
+main & B-TOU & 5.2910 & 3.9369 & 3135.26 & 300747.3 & yes \\
+main & B-Carbon-avg & 0.0000 & 0.0000 & 3132.88 & 300519.9 & yes \\
+main & B-Carbon-MEF & 0.0000 & 0.0000 & 3147.72 & 300488.9 & no \\
+main & C & -- & 0.0000 & 3132.88 & 300566.5 & yes \\
+stress & A & -- & 105.0508 & 3196.58 & 304937.3 & yes \\
+stress & B-TOU & 19.9114 & 18.4101 & 3144.45 & 301379.9 & yes \\
+stress & B-Carbon-avg & 6.4372 & 3.6712 & 3135.08 & 300695.8 & yes \\
+stress & B-Carbon-MEF & 6.4372 & 0.0000 & 3166.12 & 299232.6 & no \\
+stress & C & -- & 5.5933 & 3136.23 & 300828.0 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{5-IDC WP1 main experiment (14 windows $\times$ 3 seeds $\times$ 3 NRMSE levels; default_guard120s + min_migration). Curtailement means with bootstrap 95\% CIs (10,000 resamples); the last row per level is the paired $B_{AC}-C$ difference (median/IQR in the final column).}
+\label{tab:v5wp1}
+\begin{tabular}{llrrrr}
+\toprule
+NRMSE & Strategy & Mean (MWh) & 95\% CI & Median / IQR (MWh) \\
+\midrule
+5\% & A (fixed tasks) & 34.926 & [17.630, 54.847] & 1.704/42.313 \\
+5\% & B-Linear & 40.078 & [21.010, 61.275] & 5.381/33.718 \\
+5\% & B-AC aware & 21.259 & [8.430, 36.391] & 0.000/8.930 \\
+5\% & C (bidirectional) & 19.255 & [6.724, 34.480] & 0.000/1.245 \\
+5\% & $B_{AC}-C$ & 2.005 & [0.744, 3.480] & 0.000 ($p=1.29e-05$) \\
+10\% & A (fixed tasks) & 34.926 & [17.630, 54.847] & 1.704/42.313 \\
+10\% & B-Linear & 41.162 & [21.137, 63.669] & 3.390/34.806 \\
+10\% & B-AC aware & 23.857 & [10.473, 39.417] & 0.000/19.876 \\
+10\% & C (bidirectional) & 19.350 & [6.772, 34.681] & 0.000/1.271 \\
+10\% & $B_{AC}-C$ & 4.507 & [1.951, 7.481] & 0.000 ($p=1.66e-05$) \\
+15\% & A (fixed tasks) & 34.926 & [17.630, 54.847] & 1.704/42.313 \\
+15\% & B-Linear & 43.408 & [21.872, 67.707] & 3.115/36.221 \\
+15\% & B-AC aware & 26.878 & [12.508, 43.388] & 0.000/26.044 \\
+15\% & C (bidirectional) & 19.547 & [6.859, 34.969] & 0.000/1.278 \\
+15\% & $B_{AC}-C$ & 7.331 & [3.457, 11.876] & 0.000 ($p=4.28e-05$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{5-IDC WP1 pooled statistics (126 samples) for curtailment, total cost and emissions: mean, median, IQR, zero-share (\%), AC-infeasible count and 95th percentile.}
+\label{tab:v5wp1full}
+\begin{tabular}{llrrrrrr}
+\toprule
+Strategy & Metric & Mean & Median & IQR & Zero (\%) & AC fails & P95 \\
+\midrule
+A (fixed tasks) & MWh & 34.926 & 1.704 & 42.313 & 42.9 & 18 & 190.459 \\
+A (fixed tasks) & USD & 302008.505 & 303048.030 & 6576.603 & 0.0 & 18 & 311998.657 \\
+A (fixed tasks) & tCO$_2$ & 3155.185 & 3169.944 & 99.680 & 0.0 & 18 & 3305.151 \\
+B-Linear & MWh & 41.550 & 3.115 & 34.335 & 24.6 & 1 & 211.351 \\
+B-Linear & USD & 302295.655 & 302773.680 & 6419.619 & 0.0 & 1 & 312011.002 \\
+B-Linear & tCO$_2$ & 3158.073 & 3164.656 & 92.376 & 0.0 & 1 & 3299.259 \\
+B-AC aware & MWh & 23.998 & 0.000 & 16.393 & 33.3 & 0 & 134.226 \\
+B-AC aware & USD & 301569.493 & 302559.699 & 7141.420 & 0.0 & 0 & 312017.780 \\
+B-AC aware & tCO$_2$ & 3147.380 & 3161.208 & 102.838 & 0.0 & 0 & 3298.561 \\
+C (bidirectional) & MWh & 19.384 & 0.000 & 1.270 & 64.3 & 1 & 130.087 \\
+C (bidirectional) & USD & 301344.385 & 302229.150 & 7126.602 & 0.0 & 1 & 312015.713 \\
+C (bidirectional) & tCO$_2$ & 3144.159 & 3157.130 & 102.967 & 0.0 & 1 & 3297.716 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{5-IDC WP1 robustness check on the 10\% NRMSE subset (42 samples): 3 tie-breaks $\times$ 2 solvers. Paired $B_{AC}-C$ curtailment differences with bootstrap CIs and Wilcoxon p-values; the wording boundary of the paper is derived from these six combinations.}
+\label{tab:v5robust}
+\begin{tabular}{lrrrrrr}
+\toprule
+Combination & B-AC mean & C mean & Diff mean & Diff median & 95\% CI & $p$ \\
+\midrule
+max_migration / barrier & 22.883 & 23.023 & -0.140 & 0.000 & [-3.912, 3.185] & 0.709 \\
+max_migration / default_guard120s & 23.416 & 20.692 & 2.724 & 0.000 & [0.753, 4.942] & 0.0684 \\
+min_migration / barrier & 23.754 & 19.375 & 4.379 & 0.000 & [1.907, 7.229] & 1.5e-05 \\
+min_migration / default_guard120s & 23.857 & 19.350 & 4.507 & 0.000 & [1.951, 7.481] & 1.66e-05 \\
+none / barrier & 23.754 & 19.375 & 4.379 & 0.000 & [1.907, 7.229] & 1.5e-05 \\
+none / default_guard120s & 23.857 & 19.350 & 4.507 & 0.000 & [1.951, 7.481] & 1.66e-05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Error-model and stochastic-programming comparison on the 10\% NRMSE 42-sample subset: Gaussian AR(1), heavy-tail ramp error and the two-stage stochastic programme B-SSP (S = 10).}
+\label{tab:v5err}
+\begin{tabular}{lrrrrr}
+\toprule
+Error model / baseline & Strategy & Mean (MWh) & Median & IQR & Zero share \\
+\midrule
+Gaussian AR(1) & A (fixed tasks) & 34.926 & 1.704 & 42.313 & 0.4286 \\
+Gaussian AR(1) & B-Linear & 41.550 & 3.115 & 34.335 & 0.2460 \\
+Gaussian AR(1) & B-AC aware & 23.998 & 0.000 & 16.393 & 0.3333 \\
+Gaussian AR(1) & C (bidirectional) & 19.384 & 0.000 & 1.270 & 0.6429 \\
+Heavy-tail ramp & A (fixed tasks) & 34.926 & 1.704 & 42.313 & 0.4286 \\
+Heavy-tail ramp & B-AC aware & 25.344 & 0.865 & 21.101 & 0.2381 \\
+Heavy-tail ramp & C (bidirectional) & 19.252 & 0.000 & 1.218 & 0.6429 \\
+B-SSP S=10 & A (fixed tasks) & 34.926 & 1.704 & 42.313 & 0.4286 \\
+B-SSP S=10 & B-AC aware & 23.857 & 0.000 & 19.876 & 0.3095 \\
+B-SSP S=10 & C (bidirectional) & 19.350 & 0.000 & 1.271 & 0.6429 \\
+B-SSP S=10 & B-SSP & 16.485 & 0.000 & 1.663 & 0.4762 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Information $\times$ flexibility decomposition (curtailment, MWh): $C_{err}$ vs perfect-foresight $C_{perfect}$; EVPI $=C_{err}-C_{perfect}$; frozen cost $=B_{AC}-C_{err}$.}
+\label{tab:v5decomp}
+\begin{tabular}{lrrrr}
+\toprule
+NRMSE & $C_{err}$ & $C_{perfect}$ & EVPI & Frozen cost \\
+\midrule
+5\% & 19.255 & 19.808 & -0.553 & 2.005 \\
+10\% & 19.350 & 19.808 & -0.458 & 4.507 \\
+15\% & 19.547 & 19.808 & -0.261 & 7.331 \\
+all & 19.384 & 19.808 & -0.424 & 4.614 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Storage-equivalence scan on 5-IDC main condition: curtailment of A+EES and B-Linear+EES for increasing station-level storage. The equivalent capacity reaching the no-storage C level is 260.00 MWh for A and 140.00 MWh for B-Linear (linear interpolation).}
+\label{tab:v5ees}
+\begin{tabular}{lrrr}
+\toprule
+Total EES (MWh) & A+EES curtail (MWh) & B-Linear+EES curtail (MWh) \\
+\midrule
+0 & 55.487 & 45.981 \\
+20 & 49.842 & 38.468 \\
+40 & 44.242 & 31.182 \\
+80 & 33.077 & 16.727 \\
+120 & 22.654 & 3.331 \\
+140 & -- & 0.000 \\
+160 & 15.296 & -- \\
+220 & 4.480 & -- \\
+240 & 0.825 & -- \\
+260 & 0.000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Dynamic PUE(t) with exact daily mean 1.25 and base-load-share scan (main condition). Dynamic PUE changes the intraday IT profile only; the 25\% static row reproduces the frozen archive exactly.}
+\label{tab:v5pue}
+\begin{tabular}{lrrrrr}
+\toprule
+Condition / share & A & B-Linear & B-AC & C \\
+\midrule
+main & 54.532 & 69.212 & -- & 0.000 \\
+stress & 110.713 & -- & 0.000 & 0.000 \\
+15\% & 61.897 & 56.292 & 0.973 & 0.000 \\
+25\% & 55.487 & 45.981 & 1.071 & 0.000 \\
+35\% & 51.199 & 36.187 & 0.988 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Four-dimensional one-factor sensitivity on 5-IDC main condition (curtailment ranges in MWh and implied carbon price ranges in USD/tCO$_2$).}
+\label{tab:v5sens}
+\begin{tabular}{lrrrrr}
+\toprule
+Dimension & A range & B-Linear & B-AC & C & Implied carbon price \\
+\midrule
+branch_limit_scale & 34.85 -- 146.85 & 17.18 -- 148.94 & 0.00 -- 32.58 & 0.00 -- 24.76 & -79.9 -- 196.7 \\
+migratable_share & 55.49 -- 55.49 & 42.78 -- 45.98 & 1.02 -- 1.09 & 0.00 -- 0.00 & -79.9 -- -70.0 \\
+deadline_slack_h & 55.49 -- 55.49 & 45.98 -- 54.93 & 1.07 -- 2.54 & 0.00 -- 0.00 & -130.0 -- -70.1 \\
+re_penetration_scale & 0.88 -- 192.52 & 0.00 -- 152.32 & 0.00 -- 59.77 & 0.00 -- 60.26 & -89.0 -- -10.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Deterministic six-combination robustness (3 tie-breaks $\times$ 2 solvers): curtailment [min, max] and AC feasibility over the six combinations.}
+\label{tab:v5robdet}
+\begin{tabular}{llrrrrr}
+\toprule
+Condition & Strategy & Min (MWh) & Max (MWh) & Mean & AC feasible \\
+\midrule
+main & A (fixed tasks) & 55.487 & 55.511 & 55.499 & 6/6 \\
+main & B-Linear & 43.147 & 75.634 & 54.266 & 6/6 \\
+main & B-AC aware & 0.000 & 1.093 & 0.721 & 6/6 \\
+main & C (bidirectional) & 0.000 & 0.000 & 0.000 & 6/6 \\
+stress & A (fixed tasks) & 105.050 & 105.051 & 105.050 & 6/6 \\
+stress & B-Linear & 101.252 & 129.631 & 110.935 & 6/6 \\
+stress & B-AC aware & 3.744 & 10.440 & 8.124 & 6/6 \\
+stress & C (bidirectional) & 4.134 & 5.593 & 5.083 & 6/6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{5-IDC N-1 AC static-security screening of the final 24-h dispatch (non-radial branches outaged hour by hour; branch 7--8 excluded as radial). All N-1 flows converge and voltage limits are respected; thermal N-1 margins are exhausted independently of the strategy.}
+\label{tab:v5n1}
+\begin{tabular}{llrrrrr}
+\toprule
+Condition & Strategy & Conv. (\%) & $>100\%$ & $>110\%$ & V viol. (\%) & Worst loading \\
+\midrule
+main & A (fixed tasks) & 100.00 & 66.67 & 40.13 & 0.00 & 1.7839 \\
+main & B-Linear & 100.00 & 70.61 & 39.25 & 0.00 & 1.6905 \\
+main & B-AC aware & 100.00 & 72.59 & 38.38 & 0.00 & 1.6694 \\
+main & C (bidirectional) & 100.00 & 72.81 & 38.16 & 0.00 & 1.8680 \\
+stress & A (fixed tasks) & 100.00 & 77.19 & 42.32 & 0.00 & 1.8492 \\
+stress & B-Linear & 100.00 & 78.07 & 42.11 & 0.00 & 1.6748 \\
+stress & B-AC aware & 100.00 & 76.10 & 41.01 & 0.00 & 1.6364 \\
+stress & C (bidirectional) & 100.00 & 76.54 & 40.79 & 0.00 & 1.7922 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{IEEE 118-bus scale validation: native main/stress, scenario118_highRE and the shared tightened-limit cross-check.}
+\label{tab:v5118}
+\begin{tabular}{llrrrr}
+\toprule
+Scale/case & Strategy & Curtail (MWh) & Emissions (t) & Cost (USD) & AC \\
+\midrule
+118 & main / A (fixed tasks) & 3.781 & 41373.0 & 3214532.4 & yes \\
+118 & main / B-Linear & 2.768 & 41372.5 & 3200360.3 & yes \\
+118 & main / B-AC aware & 2.696 & 41372.5 & 3200356.5 & yes \\
+118 & main / C (bidirectional) & 4.450 & 41373.2 & 3200728.7 & yes \\
+118 & stress / A (fixed tasks) & 3.923 & 41373.0 & 3216309.5 & yes \\
+118 & stress / B-Linear & 2.602 & 41372.5 & 3202373.4 & yes \\
+118 & stress / B-AC aware & 2.587 & 41372.4 & 3202370.0 & yes \\
+118 & stress / C (bidirectional) & 0.000 & 41371.4 & 3202181.3 & yes \\
+118 highRE & A (fixed tasks) & 1177.333 & 40109.6 & 3105554.1 & yes \\
+118 highRE & B-Linear & 1177.740 & 40109.8 & 3086843.5 & yes \\
+118 highRE & B-AC aware & 1177.711 & 40109.7 & 3086838.7 & yes \\
+118 highRE & C (bidirectional) & 1178.312 & 40110.0 & 3091296.6 & yes \\
+118 shared & ieee118/main & A & 9.163 & -- & yes \\
+118 shared & ieee118/main & B-Linear & 9.163 & -- & yes \\
+118 shared & ieee118/main & B-AC & 9.163 & -- & yes \\
+118 shared & ieee118/main & C & 9.163 & -- & yes \\
+118 shared & ieee118/stress & A & 7.391 & -- & yes \\
+118 shared & ieee118/stress & B-Linear & 7.391 & -- & yes \\
+118 shared & ieee118/stress & B-AC & 7.391 & -- & yes \\
+118 shared & ieee118/stress & C & 7.391 & -- & yes \\
+118 shared & ieee118_highRE/highRE & A & 1186.104 & -- & yes \\
+118 shared & ieee118_highRE/highRE & B-Linear & 1186.105 & -- & yes \\
+118 shared & ieee118_highRE/highRE & B-AC & 1186.105 & -- & yes \\
+118 shared & ieee118_highRE/highRE & C & 1186.104 & -- & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

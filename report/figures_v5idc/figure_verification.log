@@ -1,0 +1,125 @@
+
+================================================================================
+5-IDC FIGURE VERIFICATION LOG
+================================================================================
+[PASS] fig_5idc_1 layout (no text overlap/clipping)       clean  source=matplotlib renderer bbox check
+[PASS] fig_5idc_1_overview PDF exists & >10 kB            57478  source=file size
+[PASS] fig_5idc_1_overview PDF TrueType embedded (fonttype=42, no Type3) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_5idc_1_overview PNG exists & 600 dpi           4233x1923 @ 600 dpi  source=PIL image metadata
+[PASS] fig_5idc_2 layout (no text overlap/clipping)       clean  source=matplotlib renderer bbox check
+[PASS] fig_5idc_2_spatiotemporal_migration PDF exists & >10 kB 61670  source=file size
+[PASS] fig_5idc_2_spatiotemporal_migration PDF TrueType embedded (fonttype=42, no Type3) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_5idc_2_spatiotemporal_migration PNG exists & 600 dpi 4233x2403 @ 600 dpi  source=PIL image metadata
+[PASS] fig_5idc_3 layout (no text overlap/clipping)       clean  source=matplotlib renderer bbox check
+[PASS] fig_5idc_3_ac_mechanism PDF exists & >10 kB        61751  source=file size
+[PASS] fig_5idc_3_ac_mechanism PDF TrueType embedded (fonttype=42, no Type3) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_5idc_3_ac_mechanism PNG exists & 600 dpi       4233x2523 @ 600 dpi  source=PIL image metadata
+[PASS] fig_4_5idc_wp1_ssp layout (no text overlap/clipping) clean  source=matplotlib renderer bbox check
+[PASS] fig_4_5idc_wp1_ssp PDF exists & >10 kB             79992  source=file size
+[PASS] fig_4_5idc_wp1_ssp PDF TrueType embedded (fonttype=42, no Type3) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_4_5idc_wp1_ssp PNG exists & 600 dpi            4233x1743 @ 600 dpi  source=PIL image metadata
+[PASS] fig_5_5idc_ees_pue_sens layout (no text overlap/clipping) clean  source=matplotlib renderer bbox check
+[PASS] fig_5_5idc_ees_pue_sens PDF exists & >10 kB        59452  source=file size
+[PASS] fig_5_5idc_ees_pue_sens PDF TrueType embedded (fonttype=42, no Type3) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_5_5idc_ees_pue_sens PNG exists & 600 dpi       4233x1683 @ 600 dpi  source=PIL image metadata
+[PASS] fig_6_5idc_mef_peaking layout (no text overlap/clipping) clean  source=matplotlib renderer bbox check
+[PASS] fig_6_5idc_mef_peaking PDF exists & >10 kB         57743  source=file size
+[PASS] fig_6_5idc_mef_peaking PDF TrueType embedded (fonttype=42, no Type3) FontFile2=3, Type3=0  source=pdf binary scan
+[PASS] fig_6_5idc_mef_peaking PNG exists & 600 dpi        4233x1743 @ 600 dpi  source=PIL image metadata
+[PASS] Recomputed curtailment vs full-precision result.json (MWh) value=3.000000007e-06 expected=0              tol=0.0001   source=case14_5idc/*_result.json (8 artifacts)
+[PASS] Recomputed emissions vs full-precision result.json (tCO2) value=5.154606242e-06 expected=0              tol=0.0001   source=case14_5idc/*_result.json (8 artifacts)
+[PASS] Recomputed cost within 6-dp pg rounding bound (USD) max raw diff=4.244e-04 USD, observed/bound=0.15  source=quadratic cost sensitivity to CSV 6-dp pg storage
+[PASS] summary.csv matches full-precision result.json (storage precision) curtail/emissions <=1e-4; cost <=1e-3 (CSV 3-dp) (all 8 artifacts)  source=case14_5idc/summary.csv vs *_result.json
+[PASS] summary.csv curtailment/emissions reproduced from timeseries max raw diff: curt=4.90e-05 MWh, emis=4.83e-05 tCO2  source=case14_5idc/summary.csv (stored precision)
+[PASS] AC replay: max loading & bus voltages match summary max loading diff=3.81e-07, max voltage diff=4.83e-06  source=PYPOWER replay vs summary ac_max_loading/ac_*_bus_vm
+[PASS] Energy conservation: IT energy per scenario (MWh)  value=5.999999985e-06 expected=0              tol=0.0001   source=5 sites x 24 h, all 8 artifacts
+[PASS] paper_numbers case14_5idc_main_a_curtail_mwh       value=55.4868        expected=55.4868        tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_main_a_curtail_mwh value=56.6919        expected=56.6919        tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: main/A (free & shared)                free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_main_b_linear_curtail_mwh value=45.9814        expected=45.9814        tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_main_b_linear_curtail_mwh value=52.4345        expected=52.4345        tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: main/B-Linear (free & shared)         free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_main_b_ac_curtail_mwh    value=1.0711         expected=1.0711         tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_main_b_ac_curtail_mwh value=8.6344         expected=8.6344         tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: main/B-AC (free & shared)             free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_main_c_curtail_mwh       value=0              expected=0              tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_main_c_curtail_mwh value=0.0001         expected=0.0001         tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: main/C (free & shared)                free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_stress_a_curtail_mwh     value=105.0508       expected=105.0508       tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_stress_a_curtail_mwh value=110.8862       expected=110.8862       tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: stress/A (free & shared)              free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_stress_b_linear_curtail_mwh value=105.3224       expected=105.3224       tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_stress_b_linear_curtail_mwh value=118.1007       expected=118.1007       tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: stress/B-Linear (free & shared)       free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_stress_b_ac_curtail_mwh  value=10.4401        expected=10.4401        tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_stress_b_ac_curtail_mwh value=27.7704        expected=27.7704        tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: stress/B-AC (free & shared)           free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] paper_numbers case14_5idc_stress_c_curtail_mwh     value=5.5933         expected=5.5933         tol=1e-08    source=report/paper_numbers.json
+[PASS] paper_numbers case14_5idc_shared_stress_c_curtail_mwh value=14.7357        expected=14.7357        tol=1e-08    source=report/paper_numbers.json
+[PASS] AC feasible: stress/C (free & shared)              free+shared ac_ok=True  source=summary.csv & shared_limit.csv
+[PASS] stress C vs A curtailment reduction (%)            value=94.6756236     expected=94.7           tol=0.05     source=case14_5idc/summary.csv
+[PASS] shared-limit monotonicity C <= A (main)            C=0.0001 <= A=56.6919  source=case14_5idc/shared_limit.csv
+[PASS] shared-limit monotonicity C <= A (stress)          C=14.7357 <= A=110.8862  source=case14_5idc/shared_limit.csv
+[PASS] C main emission reduction (tCO2)                   value=33.2921        expected=33.29          tol=0.005    source=summary.csv
+[PASS] C main cost reduction (USD)                        value=2335.491       expected=2335.5         tol=0.05     source=summary.csv
+[PASS] C stress emission reduction (tCO2)                 value=60.3465        expected=60.35          tol=0.005    source=summary.csv
+[PASS] C stress cost reduction (USD)                      value=4109.274       expected=4109.3         tol=0.05     source=summary.csv
+[PASS] main net spatial migration sum (MWh)               value=7e-06          expected=0              tol=0.0001   source=site IT power C-A, main
+[PASS] stress net spatial migration sum (MWh)             value=2.999999987e-06 expected=0              tol=0.0001   source=site IT power C-A, stress
+[PASS] main max |per-site migration| (MWh)                value=4.000000002e-06 expected=0              tol=0.001    source=main: temporal-only shift
+[PASS] stress Bus 8 net migration (MWh)                   value=60.957298      expected=60.957         tol=0.001    source=case14_5idc/stress timeseries
+[PASS] stress Bus 14 net migration (MWh)                  value=-12.040174     expected=-12.04         tol=0.001    source=case14_5idc/stress timeseries
+[PASS] stress migration direction: + at PV Bus 8, - at weak-end Bus 14 Bus8=+60.957, Bus14=-12.040  source=case14_5idc/stress timeseries
+[PASS] available wind+PV total (main, MWh)                value=830.63808      expected=830.638        tol=0.0001   source=case14_5idc/main_timeseries.csv
+[PASS] available wind+PV total (stress, MWh)              value=830.63808      expected=830.638        tol=0.0001   source=case14_5idc/stress_timeseries.csv
+[PASS] stress branch 14 tightened limit (MVA)             value=20.6194381     expected=20.6194        tol=0.0001   source=scenario14_5idc_stress.json rate
+[PASS] stress branch 14 base limit (MVA)                  value=22.91048678    expected=22.9105        tol=0.0001   source=scenario14_5idc_stress.json rate_base
+[PASS] branch 14 x0.90 tightening ratio                   value=0.9            expected=0.9            tol=1e-06    source=scenario14_5idc_stress.json
+[PASS] branch 14 is the binding max-loading branch (stress) A: max branch 14 (1.0024); B-Linear: max branch 14 (1.0034); B-AC: max branch 14 (0.9999); C: max branch 14 (0.9967)  source=PYPOWER replay
+[PASS] branch 14 max loading, A (%)                       value=100.2445765    expected=100.2446       tol=0.001    source=PYPOWER replay
+[PASS] branch 14 max loading, C (%)                       value=99.66880385    expected=99.6688        tol=0.001    source=PYPOWER replay
+[PASS] branch 17 max loading, A (%)                       value=90.21507146    expected=90.22          tol=0.01     source=PYPOWER replay
+[PASS] branch 17 (9-14) is the tighter Bus-14 feeder than branch 20 branch 17 loading > branch 20 in all strategies  source=PYPOWER replay
+[PASS] Bus 14 voltage within 0.90-1.10 p.u. (stress, all strategies) A: [1.0228, 1.0319]; B-Linear: [1.0245, 1.0360]; B-AC: [1.0256, 1.0366]; C: [1.0257, 1.0363]  source=PYPOWER replay
+[PASS] C stress residual curtailment < A/B-AC             C=5.593 MWh  source=case14_5idc/stress_c_timeseries.csv
+[PASS] C stress residual curtailment (MWh)                value=5.593293       expected=5.5933         tol=0.0001   source=case14_5idc/stress_c_timeseries.csv
+[PASS] Gaussian WP1 A mean curtail (MWh)                  value=34.9258        expected=34.9258        tol=0.0001   source=results/v5idc/wp1_main/summary.json
+[PASS] Gaussian WP1 B-Linear mean curtail (MWh)           value=41.5495        expected=41.5495        tol=0.0001   source=results/v5idc/wp1_main/summary.json
+[PASS] Gaussian WP1 B-AC mean curtail (MWh)               value=23.9982        expected=23.9982        tol=0.0001   source=results/v5idc/wp1_main/summary.json
+[PASS] Gaussian WP1 C-Rolling mean curtail (MWh)          value=19.3838        expected=19.3838        tol=0.0001   source=results/v5idc/wp1_main/summary.json
+[PASS] WP1 C-Rolling mean at 5% (MWh)                     value=19.2546        expected=19.2546        tol=0.0001   source=wp1_main summary
+[PASS] WP1 C-Rolling mean at 10% (MWh)                    value=19.35          expected=19.35          tol=0.0001   source=wp1_main summary
+[PASS] WP1 C-Rolling mean at 15% (MWh)                    value=19.5468        expected=19.5468        tol=0.0001   source=wp1_main summary
+[PASS] WP1: C-Rolling mean < B-AC mean < A mean（curtailment） C=19.384, B-AC=23.998, A=34.926  source=wp1_main summary
+[PASS] B-SSP mean curtail (MWh)                           value=16.485         expected=16.485         tol=0.0001   source=wp1_ssp summary
+[PASS] B-SSP-B-AC paired mean (MWh)                       value=-7.3723        expected=-7.3723        tol=0.0001   source=wp1_ssp summary
+[PASS] B-SSP mean solve time (s)                          value=8.251          expected=8.251          tol=0.01     source=wp1_ssp summary
+[PASS] B-SSP AC-fail count A recorded                     6  source=wp1_ssp summary
+[PASS] B-SSP AC-fail count B-AC recorded                  0  source=wp1_ssp summary
+[PASS] B-SSP AC-fail count C-Rolling recorded             0  source=wp1_ssp summary
+[PASS] B-SSP AC-fail count B-SSP recorded                 18  source=wp1_ssp summary
+[PASS] Heavy-tail B-AC-C paired mean (MWh)                value=6.0918         expected=6.0918         tol=0.0001   source=wp1_ramp summary
+[PASS] Gaussian and ramp error models: same sign of B-AC-C gauss=2.005, ramp=6.092  source=wp1_main & wp1_ramp summaries
+[PASS] EES equivalent capacity A (MWh)                    value=260            expected=260            tol=0.05     source=ees_and_cost_meta
+[PASS] EES equivalent capacity B-Linear (MWh)             value=140            expected=140            tol=0.05     source=ees_and_cost_meta
+[PASS] 25% static A curtailment (MWh)                     value=55.486791      expected=55.4868        tol=0.0001   source=pue_baseload/base_scan.csv
+[PASS] Dynamic PUE main C curtailment (MWh)               value=0              expected=0              tol=0.0001   source=pue_summary.csv
+[PASS] MEF mean main (t/MWh)                              value=0.775055       expected=0.775055       tol=0.0001   source=baselines_meta.json
+[PASS] MEF plan peak (MW)                                 value=67.586507      expected=67.5865        tol=0.0001   source=baselines_meta.json
+[PASS] MEF plan peak/mean > avg-CI plan                   MEF 3.26 vs avg 2.51  source=baselines_meta.json
+[PASS] MEF plan AC infeasible                             ac_ok=False  source=baselines/summary.csv
+[PASS] output exists: fig_1_5idc_overview.pdf             pdf  source=report/figures_v5idc/
+[PASS] output exists: fig_1_5idc_overview.png             png  source=report/figures_v5idc/
+[PASS] output exists: fig_2_5idc_spatiotemporal.pdf       pdf  source=report/figures_v5idc/
+[PASS] output exists: fig_2_5idc_spatiotemporal.png       png  source=report/figures_v5idc/
+[PASS] output exists: fig_3_5idc_ac_mechanism.pdf         pdf  source=report/figures_v5idc/
+[PASS] output exists: fig_3_5idc_ac_mechanism.png         png  source=report/figures_v5idc/
+[PASS] output exists: fig_4_5idc_wp1_ssp.pdf              pdf  source=report/figures_v5idc/
+[PASS] output exists: fig_4_5idc_wp1_ssp.png              png  source=report/figures_v5idc/
+[PASS] output exists: fig_5_5idc_ees_pue_sens.pdf         pdf  source=report/figures_v5idc/
+[PASS] output exists: fig_5_5idc_ees_pue_sens.png         png  source=report/figures_v5idc/
+[PASS] output exists: fig_6_5idc_mef_peaking.pdf          pdf  source=report/figures_v5idc/
+[PASS] output exists: fig_6_5idc_mef_peaking.png          png  source=report/figures_v5idc/
+--------------------------------------------------------------------------------
+SUMMARY: 118 checks, 0 failed, tolerance = 1e-04
+================================================================================

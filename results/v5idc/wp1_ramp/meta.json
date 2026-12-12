@@ -1,0 +1,9 @@
+{
+  "scope": "5-IDC WP1 10% NRMSE 42 样本 · 非高斯厚尾+爬坡滞后误差",
+  "n_samples": 42,
+  "created": "2026-12-12T15:26:11+0800",
+  "grid": "ieee14_5idc",
+  "tie_break": "min_migration",
+  "solver": "default_guard120s (default Gurobi + TimeLimit=120 s)",
+  "forbidden": "BarHomogeneous=1（Phase-1 诊断确认病态慢路径）"
+}
